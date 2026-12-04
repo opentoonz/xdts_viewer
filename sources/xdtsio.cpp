@@ -14,6 +14,8 @@ QString XdtsFrameDataItem::SYMBOL_TICK_1    = "SYMBOL_TICK_1";
 QString XdtsFrameDataItem::SYMBOL_TICK_2    = "SYMBOL_TICK_2";
 QString XdtsFrameDataItem::SYMBOL_NULL_CELL = "SYMBOL_NULL_CELL";
 QString XdtsFrameDataItem::SYMBOL_HYPHEN    = "SYMBOL_HYPHEN";
+QString XdtsFrameDataItem::CEL_MARK_1       = "CEL_MARK_1";
+QString XdtsFrameDataItem::CEL_MARK_2       = "CEL_MARK_2";
 
 namespace {
 static QByteArray identifierStr("exchangeDigitalTimeSheet Save Data");
@@ -45,16 +47,43 @@ void XdtsHeader::write(QJsonObject& json) const {
 
 //-----------------------------------------------------------------------------
 
+namespace {
+// Maps a special instruction string for id=1 (CEL_MARK_1/2) to the mark drawn
+// on the cell number. Unknown strings are ignored (no mark).
+// id=1の特別な指示文字列（CEL_MARK_1/2）を、セル番号に描く記号へ変換する。
+// 未知の文字列は無視する（記号なし）。
+FrameOptionId celMarkToOption(const QString& str) {
+  if (str == XdtsFrameDataItem::CEL_MARK_1) return FrameOption_KeyFrame;
+  if (str == XdtsFrameDataItem::CEL_MARK_2) return FrameOption_ReferenceFrame;
+  return FrameOption_None;
+}
+
+// Translates an "options" string of the PONOC customized format into the
+// corresponding official id=1 string. Other strings are returned unchanged.
+// ポノック改変版フォーマットの"options"の文字列を、対応する公式のid=1用の
+// 文字列へ読み替える。それ以外の文字列はそのまま返す。
+QString legacyOptionToCelMark(const QString& option) {
+  if (option == "OPTION_KEYFRAME") return XdtsFrameDataItem::CEL_MARK_1;
+  if (option == "OPTION_REFERENCEFRAME") return XdtsFrameDataItem::CEL_MARK_2;
+  return option;
+}
+}  // namespace
+
 void XdtsFrameDataItem::read(const QJsonObject& json) {
   m_id                   = DataId(qRound(json["id"].toDouble()));
   QJsonArray valuesArray = json["values"].toArray();
   for (int vIndex = 0; vIndex < valuesArray.size(); ++vIndex) {
     m_values.append(valuesArray[vIndex].toString());
   }
+  // "options" exists only in files written by the PONOC customized format;
+  // translate it to the official id=1 strings here so that everything after
+  // reading works with CEL_MARK_x only.
+  // "options"はポノック改変版フォーマットのファイルにのみ存在する。読み込み時に
+  // 公式のid=1用の文字列へ読み替え、以降はCEL_MARK_xだけで扱えるようにする。
   if (json.contains("options")) {
     QJsonArray optionsArray = json["options"].toArray();
     for (int vIndex = 0; vIndex < optionsArray.size(); ++vIndex) {
-      m_options.append(optionsArray[vIndex].toString());
+      m_options.append(legacyOptionToCelMark(optionsArray[vIndex].toString()));
     }
   }
 }
@@ -83,14 +112,16 @@ FrameData XdtsFrameDataItem::getFrameData() const {
                                            // if (m_values.isEmpty()) return 0;
   QString val = m_values.at(0);
 
+  // id=1: the value is a special instruction string (CEL_MARK_x) and carries
+  // no cell number; it is merged with the id=0 item of the same frame in
+  // XdtsTrackFrameItem::frameFdata().
+  // id=1:
+  // 値は特別な指示文字列（CEL_MARK_x）でセル番号を持たない。同じフレームの
+  // id=0の要素とは XdtsTrackFrameItem::frameFdata() で統合される。
+  if (m_id == CelMark) return {QString(), celMarkToOption(val)};
+
   FrameOptionId option = FrameOption_None;
-  if (!m_options.isEmpty()) {
-    QString optionStr = m_options.at(0);
-    if (optionStr == "OPTION_KEYFRAME")
-      option = FrameOption_KeyFrame;
-    else if (optionStr == "OPTION_REFERENCEFRAME")
-      option = FrameOption_ReferenceFrame;
-  }
+  if (!m_options.isEmpty()) option = celMarkToOption(m_options.at(0));
 
   /*
   if (val == "SYMBOL_NULL_CELL")
@@ -134,7 +165,19 @@ void XdtsTrackFrameItem::write(QJsonObject& json) const {
 //-----------------------------------------------------------------------------
 
 QPair<int, FrameData> XdtsTrackFrameItem::frameFdata() const {
-  return QPair<int, FrameData>(m_frame, m_data[0].getFrameData());
+  // In the official format the cell number (id=0) and the mark (id=1) are
+  // separate items of the same frame, so merge them instead of looking at
+  // m_data[0] only: take the first non-empty cell number and the first mark.
+  // 公式フォーマットではセル番号(id=0)と記号(id=1)は同じフレームの別要素に
+  // なるため、m_data[0]だけを見ずに統合する: 最初の空でないセル番号と
+  // 最初の記号を採用する。
+  FrameData merged = {QString(), FrameOption_None};
+  for (const XdtsFrameDataItem& item : m_data) {
+    FrameData fdata = item.getFrameData();
+    if (merged.frame.isEmpty()) merged.frame = fdata.frame;
+    if (merged.option == FrameOption_None) merged.option = fdata.option;
+  }
+  return QPair<int, FrameData>(m_frame, merged);
 }
 
 //-----------------------------------------------------------------------------

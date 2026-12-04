@@ -53,8 +53,8 @@ public:
 //"description": "Frame instruction information",
 class XdtsFrameDataItem {
   //"description": "Instruction type(*2)",
-  //*2 Currently only supports instructions with id=0.
-  enum DataId { Default = 0 } m_id;
+  //*2 Currently supports instructions with id=0 and id=1.
+  enum DataId { Default = 0, CelMark = 1 } m_id;
 
   //"description": "Instruction value(*3)",
   QList<QString> m_values;
@@ -77,8 +77,12 @@ class XdtsFrameDataItem {
   //  string When the camerawork lasts for multiple frames, specify the
   //  character string "SYMBOL_HYPHEN" up to the end frame.
   //  (value element numbers: 1)
+  // [id=1]
+  // [Field name: Cell]
+  //  Enter the special instruction string(*5)
+  //  (value element numbers: 1)
 
-  //(*4) Special instruction character strings
+  //(*4) Special instruction character strings for id=0
   // [Character string]  [Instruction]           [Valid field]
   // SYMBOL_TICK_1       Inbetween symbol(○)     Cell
   // SYMBOL_TICK_2       Reverse sheet symbol(●) Cell
@@ -86,12 +90,29 @@ class XdtsFrameDataItem {
   // SYMBOL_HYPHEN       Continue previous       All fields
   //                     field instruction
 
+  //(*5) Special instruction character strings for id=1
+  // [Character string]  [Instruction]                  [Valid field]
+  // CEL_MARK_1          Key drawing mark(○)            Cell
+  // CEL_MARK_2          Inbetween reference mark(△)    Cell
+
   //------------------
   // new parameter introduced in PONOC customized version
   QList<QString> m_options;
   // [Character string]     [Instruction]                  [Valid field]
   // OPTION_KEYFRAME        原画フレーム（番号を〇で囲む）     セル
   // OPTION_REFERENCEFRAME  作画参考フレーム（番号を△で囲む） セル
+  // The official format now provides the same marks as id=1 instructions(*5).
+  // The strings above are still accepted for files written by the customized
+  // version, but they are translated when read (OPTION_KEYFRAME ->
+  // CEL_MARK_1, OPTION_REFERENCEFRAME -> CEL_MARK_2), so m_options holds
+  // CEL_MARK_x strings and the rest of the code only deals with the official
+  // ones. (write() is not used by the viewer; it writes m_options as held.)
+  // 公式フォーマットが同じ記号をid=1の指示(*5)として提供するようになった。
+  // 上記の文字列は改変版が出力したファイルのために引き続き受け付けるが、
+  // 読み込み時に読み替える（OPTION_KEYFRAME -> CEL_MARK_1、
+  // OPTION_REFERENCEFRAME -> CEL_MARK_2）。そのためm_optionsにはCEL_MARK_x
+  // が入り、以降のコードは公式の文字列だけを扱えばよい。
+  // （write()はビューワでは使われない。m_optionsは保持している値のまま出力する）
   //------------------
 
   // TFrameId str2Fid(const QString&) const;
@@ -100,6 +121,8 @@ class XdtsFrameDataItem {
 public:
   // enum { SYMBOL_TICK_1 = -100, SYMBOL_TICK_2 = -200 };
   static QString SYMBOL_TICK_1, SYMBOL_TICK_2, SYMBOL_NULL_CELL, SYMBOL_HYPHEN;
+  // special instruction strings for id=1(*5)
+  static QString CEL_MARK_1, CEL_MARK_2;
 
   XdtsFrameDataItem() : m_id(Default) {}
   XdtsFrameDataItem(QString fId) : m_id(Default) { m_values.append(fId); }
