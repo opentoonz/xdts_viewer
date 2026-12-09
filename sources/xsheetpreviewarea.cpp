@@ -1348,9 +1348,11 @@ int XSheetPDFTemplate::param(const std::string& id, int defaultValue) {
     for (auto area : m_columns.keys())
       colsInScene = std::max(colsInScene, m_columns[area].size());
 
-    // 表示エリアを拡張する。原画動画ペアの場合は、一方しかデータが無くても両方拡張する。
-    if (id == KeyColAmount && (m_info.exportAreas.contains(Area_Actions) ||
-                               MyParams::instance()->isAreaSpecified())) {
+    // 表示エリアを拡張する。ファイル名のサフィックスやExport Areaに関わらず、
+    // 一方しかデータが無くても両方拡張する。
+    // Expand both areas regardless of the file suffix or the Export Area,
+    // even if only one of them has data.
+    if (id == KeyColAmount) {
       // 紙原画の場合は拡張しない（原画欄でなく、動画欄に空欄を増やす）
       if (MyParams::instance()->isScannedGengaSheet())
         return m_params.value(id, defaultValue);
@@ -1364,17 +1366,14 @@ int XSheetPDFTemplate::param(const std::string& id, int defaultValue) {
         return std::max(
             colsInScene,
             std::max(gengaLevelsCount, m_params.value(id, defaultValue)));
-      } else if (m_info.exportAreas.contains(Area_Cells) ||
-                 MyParams::instance()->isAreaSpecified()) {
+      } else {
         colsInScene -= param(ExtraCellsColAmount, 0);
         return std::max(colsInScene, m_params.value(id, defaultValue));
       }
     } else if (id == BodyWidth) {
       int width = m_params.value(BodyWidth, defaultValue);
       // Actions area
-      if (!MyParams::instance()->isScannedGengaSheet() &&
-          (m_info.exportAreas.contains(Area_Actions) ||
-           MyParams::instance()->isAreaSpecified())) {
+      if (!MyParams::instance()->isScannedGengaSheet()) {
         int exColAmount = colsInScene - m_params.value(KeyColAmount);
         if (exColAmount > 0) width += exColAmount * param(KeyColWidth);
       }
@@ -1384,8 +1383,7 @@ int XSheetPDFTemplate::param(const std::string& id, int defaultValue) {
         int exColAmount =
             param(CellsColAmount) - m_params.value(CellsColAmount);
         if (exColAmount > 0) width += exColAmount * param(CellsColWidth);
-      } else if (m_info.exportAreas.contains(Area_Cells) ||
-                 MyParams::instance()->isAreaSpecified()) {
+      } else {
         int exColAmount = colsInScene - param(ExtraCellsColAmount, 0) -
                           m_params.value(CellsColAmount);
         if (exColAmount > 0) width += exColAmount * param(CellsColWidth);
