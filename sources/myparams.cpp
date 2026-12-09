@@ -549,6 +549,16 @@ void MyParams::saveFormatSettings() {
   setFormatDirty(false);
 }
 
+namespace {
+// Settings key of the file suffix for each workflow.
+// ワークフローごとのファイル名サフィックスの設定キー。
+QString suffixSettingsKey(WorkFlowType type) {
+  static const char* names[WorkFlowTypeCount] = {"Genga", "Douga", "LO",
+                                                 "RoughGen"};
+  return QString("FileSuffix_") + names[type];
+}
+}  // namespace
+
 bool MyParams::loadUserSettingsIfExists() {
   if (!QFileInfo(PathUtils::getUserSettingsPath()).exists()) return false;
   QSettings settings(PathUtils::getUserSettingsPath(), QSettings::IniFormat);
@@ -575,6 +585,13 @@ bool MyParams::loadUserSettingsIfExists() {
   m_approvalName = settings.value("ApprovalName", m_approvalName).toString();
   m_emptyFrameForAE =
       settings.value("EmptyFrameForAE", m_emptyFrameForAE).toInt();
+  // An empty value is ignored (the current suffix is kept).
+  // 空の値は無視する（現在のサフィックスをそのまま使う）。
+  for (int i = 0; i < WorkFlowTypeCount; i++) {
+    WorkFlowType type = (WorkFlowType)i;
+    QString suffix    = settings.value(suffixSettingsKey(type)).toString();
+    if (!suffix.isEmpty()) m_suffixes.insert(type, suffix);
+  }
   settings.endGroup();
 
   settings.beginGroup("UserEnvironment");
@@ -683,6 +700,9 @@ void MyParams::saveUserSettings() {
   settings.setValue("UserStampFolderPath", m_userStampFolderPath);
   settings.setValue("ApprovalName", m_approvalName);
   settings.setValue("EmptyFrameForAE", m_emptyFrameForAE);
+  for (int i = 0; i < WorkFlowTypeCount; i++)
+    settings.setValue(suffixSettingsKey((WorkFlowType)i),
+                      m_suffixes.value((WorkFlowType)i));
   settings.endGroup();
 
   // user environment
