@@ -5,9 +5,6 @@ on: [push, pull_request]
 jobs:
   Windows:
     runs-on: windows-2022
-    env:
-      QT_ROOT: ${{github.workspace}}/3rdparty/qt
-      QT_URL: https://github.com/shun-iwasawa/qt5/releases/download/v5.15.2_wintab/Qt5.15.2_wintab.zip
     steps:
     - uses: actions/checkout@v4
 
@@ -17,28 +14,19 @@ jobs:
        key: ${{ runner.os }}-vcpkg-${{ env.vcpkg_ref }}-${{ github.sha }}
        restore-keys: ${{ runner.os }}-vcpkg-${{ env.vcpkg_ref }}-
 
-    - name: Cache Qt
-      id: cache-qt
-      uses: actions/cache@v4
-      with:
-        path: ${{env.QT_ROOT}}
-        key: ${{ runner.os }}-QtCache
-
     - name: Install Qt
-      run: |
-        # fix up paths to be forward slashes consistently
-        QT_ROOT=$(echo $QT_ROOT | sed 's/\\/\//g')
-        mkdir -p $QT_ROOT
-        curl --progress-bar -L -o $QT_ROOT/Qt.zip $QT_URL
-        7z -o$QT_ROOT x $QT_ROOT/Qt.zip -y -bd
-        rm -f $QT_ROOT/Qt.zip
-      shell: bash
+      uses: jurplel/install-qt-action@v4
+      with:
+        version: '6.12.1'
+        arch: win64_msvc2022_64
+        modules: qtimageformats
+        cache: true
 
     - name: Build
       run: |
         mkdir build | Out-Null
         cd build
-        $env:QT_PATH = '${{ env.QT_ROOT }}/Qt5.15.2_wintab/5.15.2_wintab/msvc2019_64'
+        $env:QT_PATH = $env:QT_ROOT_DIR -replace '\\', '/'
         cmake ../sources -G 'Visual Studio 17 2022' -Ax64 -DQTDIR="$env:QT_PATH"
         cmake --build . --config Release
 
@@ -52,7 +40,7 @@ jobs:
         cd xdts_viewer
         cp -Recurse ../../xdts_viewer_resources xdts_viewer_resources
         cp ../../build/Release/* .
-        ${{ env.QT_ROOT }}/Qt5.15.2_wintab/5.15.2_wintab/msvc2019_64/bin/windeployqt.exe xdts_viewer.exe
+        & "$env:QT_ROOT_DIR/bin/windeployqt.exe" xdts_viewer.exe
 
     - uses: actions/upload-artifact@v4
       with:
