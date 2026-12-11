@@ -1,0 +1,6 @@
+# Commits to be skipped by git blame.
+# git blameで読み飛ばすコミット。
+# Local setting / ローカルでの設定: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# migrate codebase to utf8 (#55)
+945535c8a8f3a78be4055d8adc89a41e4f836a59
