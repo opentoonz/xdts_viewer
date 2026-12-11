@@ -50,8 +50,8 @@ void XdtsHeader::write(QJsonObject& json) const {
 namespace {
 // Maps a special instruction string for id=1 (CEL_MARK_1/2) to the mark drawn
 // on the cell number. Unknown strings are ignored (no mark).
-// id=1‚Ì“Á•Ê‚Èw¦•¶š—ñiCEL_MARK_1/2j‚ğAƒZƒ‹”Ô†‚É•`‚­‹L†‚Ö•ÏŠ·‚·‚éB
-// –¢’m‚Ì•¶š—ñ‚Í–³‹‚·‚éi‹L†‚È‚µjB
+// id=1ã®ç‰¹åˆ¥ãªæŒ‡ç¤ºæ–‡å­—åˆ—ï¼ˆCEL_MARK_1/2ï¼‰ã‚’ã€ã‚»ãƒ«ç•ªå·ã«æãè¨˜å·ã¸å¤‰æ›ã™ã‚‹ã€‚
+// æœªçŸ¥ã®æ–‡å­—åˆ—ã¯ç„¡è¦–ã™ã‚‹ï¼ˆè¨˜å·ãªã—ï¼‰ã€‚
 FrameOptionId celMarkToOption(const QString& str) {
   if (str == XdtsFrameDataItem::CEL_MARK_1) return FrameOption_KeyFrame;
   if (str == XdtsFrameDataItem::CEL_MARK_2) return FrameOption_ReferenceFrame;
@@ -60,8 +60,8 @@ FrameOptionId celMarkToOption(const QString& str) {
 
 // Translates an "options" string of the PONOC customized format into the
 // corresponding official id=1 string. Other strings are returned unchanged.
-// ƒ|ƒmƒbƒN‰ü•Ï”ÅƒtƒH[ƒ}ƒbƒg‚Ì"options"‚Ì•¶š—ñ‚ğA‘Î‰‚·‚éŒö®‚Ìid=1—p‚Ì
-// •¶š—ñ‚Ö“Ç‚İ‘Ö‚¦‚éB‚»‚êˆÈŠO‚Ì•¶š—ñ‚Í‚»‚Ì‚Ü‚Ü•Ô‚·B
+// ãƒãƒãƒƒã‚¯æ”¹å¤‰ç‰ˆãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã®"options"ã®æ–‡å­—åˆ—ã‚’ã€å¯¾å¿œã™ã‚‹å…¬å¼ã®id=1ç”¨ã®
+// æ–‡å­—åˆ—ã¸èª­ã¿æ›¿ãˆã‚‹ã€‚ãã‚Œä»¥å¤–ã®æ–‡å­—åˆ—ã¯ãã®ã¾ã¾è¿”ã™ã€‚
 QString legacyOptionToCelMark(const QString& option) {
   if (option == "OPTION_KEYFRAME") return XdtsFrameDataItem::CEL_MARK_1;
   if (option == "OPTION_REFERENCEFRAME") return XdtsFrameDataItem::CEL_MARK_2;
@@ -78,8 +78,8 @@ void XdtsFrameDataItem::read(const QJsonObject& json) {
   // "options" exists only in files written by the PONOC customized format;
   // translate it to the official id=1 strings here so that everything after
   // reading works with CEL_MARK_x only.
-  // "options"‚Íƒ|ƒmƒbƒN‰ü•Ï”ÅƒtƒH[ƒ}ƒbƒg‚Ìƒtƒ@ƒCƒ‹‚É‚Ì‚İ‘¶İ‚·‚éB“Ç‚İ‚İ‚É
-  // Œö®‚Ìid=1—p‚Ì•¶š—ñ‚Ö“Ç‚İ‘Ö‚¦AˆÈ~‚ÍCEL_MARK_x‚¾‚¯‚Åˆµ‚¦‚é‚æ‚¤‚É‚·‚éB
+  // "options"ã¯ãƒãƒãƒƒã‚¯æ”¹å¤‰ç‰ˆãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã®ãƒ•ã‚¡ã‚¤ãƒ«ã«ã®ã¿å­˜åœ¨ã™ã‚‹ã€‚èª­ã¿è¾¼ã¿æ™‚ã«
+  // å…¬å¼ã®id=1ç”¨ã®æ–‡å­—åˆ—ã¸èª­ã¿æ›¿ãˆã€ä»¥é™ã¯CEL_MARK_xã ã‘ã§æ‰±ãˆã‚‹ã‚ˆã†ã«ã™ã‚‹ã€‚
   if (json.contains("options")) {
     QJsonArray optionsArray = json["options"].toArray();
     for (int vIndex = 0; vIndex < optionsArray.size(); ++vIndex) {
@@ -116,8 +116,8 @@ FrameData XdtsFrameDataItem::getFrameData() const {
   // no cell number; it is merged with the id=0 item of the same frame in
   // XdtsTrackFrameItem::frameFdata().
   // id=1:
-  // ’l‚Í“Á•Ê‚Èw¦•¶š—ñiCEL_MARK_xj‚ÅƒZƒ‹”Ô†‚ğ‚½‚È‚¢B“¯‚¶ƒtƒŒ[ƒ€‚Ì
-  // id=0‚Ì—v‘f‚Æ‚Í XdtsTrackFrameItem::frameFdata() ‚Å“‡‚³‚ê‚éB
+  // å€¤ã¯ç‰¹åˆ¥ãªæŒ‡ç¤ºæ–‡å­—åˆ—ï¼ˆCEL_MARK_xï¼‰ã§ã‚»ãƒ«ç•ªå·ã‚’æŒãŸãªã„ã€‚åŒã˜ãƒ•ãƒ¬ãƒ¼ãƒ ã®
+  // id=0ã®è¦ç´ ã¨ã¯ XdtsTrackFrameItem::frameFdata() ã§çµ±åˆã•ã‚Œã‚‹ã€‚
   if (m_id == CelMark) return {QString(), celMarkToOption(val)};
 
   FrameOptionId option = FrameOption_None;
@@ -168,9 +168,9 @@ QPair<int, FrameData> XdtsTrackFrameItem::frameFdata() const {
   // In the official format the cell number (id=0) and the mark (id=1) are
   // separate items of the same frame, so merge them instead of looking at
   // m_data[0] only: take the first non-empty cell number and the first mark.
-  // Œö®ƒtƒH[ƒ}ƒbƒg‚Å‚ÍƒZƒ‹”Ô†(id=0)‚Æ‹L†(id=1)‚Í“¯‚¶ƒtƒŒ[ƒ€‚Ì•Ê—v‘f‚É
-  // ‚È‚é‚½‚ßAm_data[0]‚¾‚¯‚ğŒ©‚¸‚É“‡‚·‚é: Å‰‚Ì‹ó‚Å‚È‚¢ƒZƒ‹”Ô†‚Æ
-  // Å‰‚Ì‹L†‚ğÌ—p‚·‚éB
+  // å…¬å¼ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã§ã¯ã‚»ãƒ«ç•ªå·(id=0)ã¨è¨˜å·(id=1)ã¯åŒã˜ãƒ•ãƒ¬ãƒ¼ãƒ ã®åˆ¥è¦ç´ ã«
+  // ãªã‚‹ãŸã‚ã€m_data[0]ã ã‘ã‚’è¦‹ãšã«çµ±åˆã™ã‚‹: æœ€åˆã®ç©ºã§ãªã„ã‚»ãƒ«ç•ªå·ã¨
+  // æœ€åˆã®è¨˜å·ã‚’æ¡ç”¨ã™ã‚‹ã€‚
   FrameData merged = {QString(), FrameOption_None};
   for (const XdtsFrameDataItem& item : m_data) {
     FrameData fdata = item.getFrameData();

@@ -24,7 +24,7 @@ BrushUndo::BrushUndo(const QImage& before, const QImage& after,
 }
 
 void BrushUndo::setImage(bool isUndo) {
-  // Œ»Ý‚Ìƒy[ƒW‚ªƒJƒŒƒ“ƒg‚©‚Ç‚¤‚©‚Åã‘‚«‚·‚é‘ŠŽè‚ð•Ï‚¦‚é
+  // ç¾åœ¨ã®ãƒšãƒ¼ã‚¸ãŒã‚«ãƒ¬ãƒ³ãƒˆã‹ã©ã†ã‹ã§ä¸Šæ›¸ãã™ã‚‹ç›¸æ‰‹ã‚’å¤‰ãˆã‚‹
   if (m_page == MyParams::instance()->currentPage()) {
     QImage img = m_view->scribbleImage();
     QPainter p(&img);
@@ -176,7 +176,7 @@ bool EraserTool::onActivate() {
 StampTool::StampTool() : Tool(Tool_Stamp), m_stampId(0), m_validFlag(false) {}
 
 void StampTool::onPress(const QPointF& pos, Qt::KeyboardModifiers modifiers) {
-  // ƒNƒŠƒbƒNŽž‚Ì‹““®ì‚é
+  // ã‚¯ãƒªãƒƒã‚¯æ™‚ã®æŒ™å‹•ä½œã‚‹
   QPixmap stampPm = m_stampImgs[m_stampId].second;
   QPointF p       = pos / m_view->scaleFactor();
   int margin      = 3;

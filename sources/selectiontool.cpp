@@ -140,7 +140,7 @@ public:
     m_tool->select(m_path);
   }
 };
-// ‘I‘ğ‚Ì‰ğœ‚ÌUndo
+// é¸æŠã®è§£é™¤ã®Undo
 class SelectionReleaseUndo : public QUndoCommand {
   SelectionTool* m_tool;
   QRect m_selectedRect, m_currentRect;
@@ -162,27 +162,27 @@ public:
 
   void undo() {
     if (!m_selectedImg.isNull()) {
-      // ‘O‚ÌŠG‚ğ“\‚è•t‚¯
+      // å‰ã®çµµã‚’è²¼ã‚Šä»˜ã‘
       m_tool->pasteImage(m_currentRect, m_beforePasteImg, true,
                          m_currentRect.size() != m_selectedRect.size());
-      // ‘I‘ğ‰æ‘œ‚ğ–ß‚·
+      // é¸æŠç”»åƒã‚’æˆ»ã™
       m_tool->setSelectedImage(m_selectedImg);
     }
     if (m_path.isEmpty())
-      // Rect‚ğ‘I‘ğó‘Ô‚É–ß‚·
+      // Rectã‚’é¸æŠçŠ¶æ…‹ã«æˆ»ã™
       m_tool->select(m_selectedRect, m_currentRect);
     else
       m_tool->select(m_path);
   }
   void redo() {
     if (!m_selectedImg.isNull()) {
-      // ‘I‘ğ”ÍˆÍ‚ğ“\‚è•t‚¯
+      // é¸æŠç¯„å›²ã‚’è²¼ã‚Šä»˜ã‘
       m_tool->pasteImage(m_currentRect, m_selectedImg, false,
                          m_currentRect.size() != m_selectedRect.size());
-      // ‘I‘ğ‰æ‘œ‚ğƒNƒŠƒA
+      // é¸æŠç”»åƒã‚’ã‚¯ãƒªã‚¢
       m_tool->setSelectedImage(QImage());
     }
-    // ‘I‘ğ‰ğœ
+    // é¸æŠè§£é™¤
     m_tool->clearSelection();
   }
 };
@@ -234,7 +234,7 @@ public:
   QRect onDrag(QPoint p, QRect r,
                const Qt::KeyboardModifiers modifiers) override {
     if (modifiers & Qt::ShiftModifier) {
-      // ˆÚ“®—Ê‚Ì‘å‚«‚¢•û‚ÉƒXƒiƒbƒv
+      // ç§»å‹•é‡ã®å¤§ãã„æ–¹ã«ã‚¹ãƒŠãƒƒãƒ—
       QPoint dif = p - m_pos;
       if (std::abs(dif.x()) > std::abs(dif.y()))
         p.setY(m_pos.y());
@@ -287,13 +287,13 @@ void SelectionTool::onPress(const QPointF& pos,
     // std::cout << "start from " << p.x() << ", " << p.y() << std::endl;
   } else {
     assert(!m_currentRect.isNull());
-    // ƒNƒŠƒbƒNˆÊ’u‚É‚æ‚Á‚Ä‘€ì‚ğ•Ï‚¦‚é
+    // ã‚¯ãƒªãƒƒã‚¯ä½ç½®ã«ã‚ˆã£ã¦æ“ä½œã‚’å¤‰ãˆã‚‹
 
-    // ‘I‘ğ”ÍˆÍ“à‚ğƒNƒŠƒbƒN‚µ‚½‚Æ‚«AˆÚ“®ƒ‚[ƒh
+    // é¸æŠç¯„å›²å†…ã‚’ã‚¯ãƒªãƒƒã‚¯ã—ãŸã¨ãã€ç§»å‹•ãƒ¢ãƒ¼ãƒ‰
     if (m_mouseOver == Over_Body) {
       m_dragTool = new SelectionDragTranslate(m_currentRect);
     } else if (m_mouseOver >= Over_TopLeft && m_mouseOver <= Over_BottomRight) {
-      // ”½‘Î‘¤‚Ì“_
+      // åå¯¾å´ã®ç‚¹
       QPoint handlePos, pivotPos;
       switch (m_mouseOver) {
       case Over_TopLeft:
@@ -319,9 +319,9 @@ void SelectionTool::onPress(const QPointF& pos,
     if (m_dragTool) {
       m_dragTool->onClick(p);
     }
-    // ‚»‚êˆÈŠO‚ğƒNƒŠƒbƒN‚µ‚½‚Æ‚«A‰æ‘œ‚ÌŠm’è
+    // ãã‚Œä»¥å¤–ã‚’ã‚¯ãƒªãƒƒã‚¯ã—ãŸã¨ãã€ç”»åƒã®ç¢ºå®š
     else {
-      // “o˜^redo‚ªÀs‚³‚ê‚é
+      // ç™»éŒ²æ™‚redoãŒå®Ÿè¡Œã•ã‚Œã‚‹
       MyParams::instance()->undoStack()->push(new SelectionReleaseUndo(
           this, m_selectedRect, m_currentRect, m_freeHandPath, m_selectedImage,
           m_view->scribbleImage().copy(m_currentRect)));
@@ -363,7 +363,7 @@ void SelectionTool::onMove(const QPointF& pos) {
       {Over_BottomRight, m_currentRect.bottomRight()}};
   m_mouseOver = Over_None;
   for (auto hId : handles.keys()) {
-    // ‰æ–Êã‚ÌˆÊ’u
+    // ç”»é¢ä¸Šã®ä½ç½®
     QPointF handlePos = QPointF(handles.value(hId)) * m_view->scaleFactor();
     if ((handlePos - pos).manhattanLength() <= 5.) {
       m_mouseOver = hId;
@@ -402,7 +402,7 @@ void SelectionTool::onRelease(const QPointF& pos, QImage&, const QPointF&) {
   if (m_dragStartPos.isNull() && m_freeHandPath.isEmpty() && !m_dragTool)
     return;
   if (m_currentRect.isNull()) {
-    // “o˜^redo‚ªÀs‚³‚ê‚é
+    // ç™»éŒ²æ™‚redoãŒå®Ÿè¡Œã•ã‚Œã‚‹
     if (m_mode == Rect) {
       MyParams::instance()->undoStack()->push(new SelectionRectSelectUndo(
           this, m_selectedRect, m_view->scribbleImage().copy(m_selectedRect)));
@@ -416,7 +416,7 @@ void SelectionTool::onRelease(const QPointF& pos, QImage&, const QPointF&) {
     m_dragTool->onRelease();
     delete m_dragTool;
     m_dragTool = nullptr;
-    // “o˜^redo‚ªÀs‚³‚ê‚é
+    // ç™»éŒ²æ™‚redoãŒå®Ÿè¡Œã•ã‚Œã‚‹
     MyParams::instance()->undoStack()->push(new SelectionDragToolUndo(
         this, m_selectedRect, m_currentRect, m_freeHandPath));
   }
@@ -529,12 +529,12 @@ void SelectionTool::pasteImage(const QRect& rect, const QImage& img,
     painter.setRenderHint(QPainter::SmoothPixmapTransform, true);
     painter.setRenderHint(QPainter::Antialiasing, true);
   }
-  // Á‹ƒ‚[ƒh
+  // æ¶ˆå»ãƒ¢ãƒ¼ãƒ‰
   if (img.isNull()) {
     painter.setCompositionMode(QPainter::CompositionMode_DestinationOut);
     painter.fillRect(rect, Qt::black);
   }
-  // ‚Í‚è‚Â‚¯
+  // ã¯ã‚Šã¤ã‘
   else {
     if (replace) painter.setCompositionMode(QPainter::CompositionMode_Source);
     painter.drawImage(rect, img);
@@ -548,7 +548,7 @@ void SelectionTool::pasteImage(const QRect& rect, const QImage& img,
 void SelectionTool::clearImage(const QPainterPath& path) {
   QImage scribbleImg = m_view->scribbleImage().copy();
   QPainter painter(&scribbleImg);
-  // Á‹ƒ‚[ƒh
+  // æ¶ˆå»ãƒ¢ãƒ¼ãƒ‰
   painter.setCompositionMode(QPainter::CompositionMode_DestinationOut);
   painter.fillPath(path, Qt::black);
 
@@ -559,9 +559,9 @@ void SelectionTool::clearImage(const QPainterPath& path) {
 }
 
 //---------------------------------------
-// •ÒWƒRƒ}ƒ“ƒh
+// ç·¨é›†ã‚³ãƒãƒ³ãƒ‰
 //---------------------------------------
-// ƒy[ƒXƒg‚ÌUndo
+// ãƒšãƒ¼ã‚¹ãƒˆã®Undo
 class SelectionPasteUndo : public QUndoCommand {
   SelectionTool* m_tool;
   QRect m_rect;
@@ -583,7 +583,7 @@ public:
   }
 };
 
-// ‘I‘ğ‚ÌÁ‹‚ÌUndo
+// é¸æŠã®æ¶ˆå»ã®Undo
 class SelectionDeleteUndo : public QUndoCommand {
   SelectionTool* m_tool;
   QRect m_selectedRect, m_currentRect;
@@ -600,30 +600,30 @@ public:
       , m_path(path) {}
 
   void undo() {
-    // ‘I‘ğƒc[ƒ‹‚ÉØ‚è‘Ö‚¦
+    // é¸æŠãƒ„ãƒ¼ãƒ«ã«åˆ‡ã‚Šæ›¿ãˆ
     MyParams::instance()->setCurrentTool(Tool_Selection);
     if (!m_selectedImg.isNull()) {
-      // ‘I‘ğ‰æ‘œ‚ğ–ß‚·
+      // é¸æŠç”»åƒã‚’æˆ»ã™
       m_tool->setSelectedImage(m_selectedImg);
     }
     if (m_path.isEmpty())
-      // Rect‚ğ‘I‘ğó‘Ô‚É–ß‚·
+      // Rectã‚’é¸æŠçŠ¶æ…‹ã«æˆ»ã™
       m_tool->select(m_selectedRect, m_currentRect);
     else
       m_tool->select(m_path);
   }
   void redo() {
     if (!m_selectedImg.isNull()) {
-      // ‘I‘ğ‰æ‘œ‚ğƒNƒŠƒA
+      // é¸æŠç”»åƒã‚’ã‚¯ãƒªã‚¢
       m_tool->setSelectedImage(QImage());
     }
-    // ‘I‘ğ‰ğœ
+    // é¸æŠè§£é™¤
     m_tool->clearSelection();
   }
 };
 
 //---------------------------------------
-// ‘I‘ğ‚Ì“h‚è‚Â‚Ô‚µ‚ÌUndo
+// é¸æŠã®å¡—ã‚Šã¤ã¶ã—ã®Undo
 class SelectionFillUndo : public QUndoCommand {
   SelectionTool* m_tool;
   QColor m_color;
@@ -692,9 +692,9 @@ void SelectionTool::onCut() {
 }
 
 void SelectionTool::onCopy() {
-  // ‘I‘ğ‚µ‚Ä‚¢‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+  // é¸æŠã—ã¦ã„ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
   if (m_selectedRect.isNull()) return;
-  // ƒNƒŠƒbƒvƒ{[ƒh‚É“ü‚ê‚é‰æ‘œ‚ÍcurrentRect‚ÉƒŠƒTƒCƒY‚µ‚½‚à‚Ì
+  // ã‚¯ãƒªãƒƒãƒ—ãƒœãƒ¼ãƒ‰ã«å…¥ã‚Œã‚‹ç”»åƒã¯currentRectã«ãƒªã‚µã‚¤ã‚ºã—ãŸã‚‚ã®
   QClipboard* clipboard = QGuiApplication::clipboard();
   clipboard->setImage(m_selectedImage.scaled(
       m_currentRect.size(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
@@ -709,36 +709,36 @@ void SelectionTool::onPaste() {
   pasteImage(image);
 }
 
-// TODO: rect‚ğˆø”‚É‚Å‚«‚é‚æ‚¤‚É‚µ‚æ‚¤
+// TODO: rectã‚’å¼•æ•°ã«ã§ãã‚‹ã‚ˆã†ã«ã—ã‚ˆã†
 void SelectionTool::pasteImage(const QImage& image, QRect rect) {
   if (rect.isNull()) rect = QRect(QPoint(), image.size());
   rect.moveCenter(m_view->mouseCoord().toPoint());
 
-  // ‰½‚©‘I‘ğ‚³‚ê‚Ä‚éê‡
+  // ä½•ã‹é¸æŠã•ã‚Œã¦ã‚‹å ´åˆ
   if (!m_currentRect.isNull()) {
     QUndoCommand* uc = new QUndoCommand();
-    // ‚Ü‚¸‘I‘ğ‚ğŠm’è‰ğœ
+    // ã¾ãšé¸æŠã‚’ç¢ºå®šè§£é™¤
     new SelectionReleaseUndo(this, m_selectedRect, m_currentRect,
                              m_freeHandPath, m_selectedImage,
                              m_view->scribbleImage().copy(m_currentRect), uc);
     new SelectionPasteUndo(this, rect, image.copy(), uc);
     MyParams::instance()->undoStack()->push(uc);
   } else
-    // “o˜^redo‚ªÀs‚³‚ê‚é
+    // ç™»éŒ²æ™‚redoãŒå®Ÿè¡Œã•ã‚Œã‚‹
     MyParams::instance()->undoStack()->push(
         new SelectionPasteUndo(this, rect, image.copy()));
 }
 
 void SelectionTool::onDelete() {
-  // ‘I‘ğ‚µ‚Ä‚¢‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+  // é¸æŠã—ã¦ã„ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
   if (m_selectedRect.isNull()) return;
-  // “o˜^redo‚ªÀs‚³‚ê‚é
+  // ç™»éŒ²æ™‚redoãŒå®Ÿè¡Œã•ã‚Œã‚‹
   MyParams::instance()->undoStack()->push(new SelectionDeleteUndo(
       this, m_selectedRect, m_currentRect, m_freeHandPath, m_selectedImage));
 }
 
 void SelectionTool::onKeyPress(QKeyEvent* event) {
-  // ‘I‘ğ‚µ‚Ä‚¢‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+  // é¸æŠã—ã¦ã„ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
   if (m_selectedRect.isNull()) return;
   QPoint offset;
   switch (event->key()) {
@@ -757,7 +757,7 @@ void SelectionTool::onKeyPress(QKeyEvent* event) {
   // release selection
   case Qt::Key_Enter:
   case Qt::Key_Return:
-    // “o˜^redo‚ªÀs‚³‚ê‚é
+    // ç™»éŒ²æ™‚redoãŒå®Ÿè¡Œã•ã‚Œã‚‹
     MyParams::instance()->undoStack()->push(new SelectionReleaseUndo(
         this, m_selectedRect, m_currentRect, m_freeHandPath, m_selectedImage,
         m_view->scribbleImage().copy(m_currentRect)));
@@ -772,23 +772,23 @@ void SelectionTool::onKeyPress(QKeyEvent* event) {
   if (offset.isNull()) return;
 
   m_currentRect.translate(offset);
-  // “o˜^redo‚ªÀs‚³‚ê‚é
+  // ç™»éŒ²æ™‚redoãŒå®Ÿè¡Œã•ã‚Œã‚‹
   MyParams::instance()->undoStack()->push(new SelectionDragToolUndo(
       this, m_selectedRect, m_currentRect, m_freeHandPath));
   event->accept();
 }
 
 void SelectionTool::onFill() {
-  // ‘I‘ğ‚µ‚Ä‚¢‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+  // é¸æŠã—ã¦ã„ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
   if (m_currentRect.isNull()) return;
   QColor color = MyParams::instance()->currentColor();
-  // “o˜^redo‚ªÀs‚³‚ê‚é
+  // ç™»éŒ²æ™‚redoãŒå®Ÿè¡Œã•ã‚Œã‚‹
   MyParams::instance()->undoStack()->push(new SelectionFillUndo(
       this, color, m_selectedRect, m_freeHandPath, m_selectedImage));
 }
 
 void SelectionTool::onRemoveMatte() {
-  // ‘I‘ğ‚µ‚Ä‚¢‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+  // é¸æŠã—ã¦ã„ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
   if (m_currentRect.isNull()) return;
   QImage orgImg = m_selectedImage.copy();
 

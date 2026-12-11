@@ -32,7 +32,7 @@ namespace {
 // Fixed identifiers shared by every process of this app so they can find
 // each other. Kept in one place rather than as class statics to avoid
 // static-initialization-order concerns.
-// ŠeƒvƒƒZƒX‚ªŒİ‚¢‚ğŒ©‚Â‚¯‚ç‚ê‚é‚æ‚¤‚É‚·‚é‚½‚ß‚ÌŒÅ’è¯•ÊqB
+// å„ãƒ—ãƒ­ã‚»ã‚¹ãŒäº’ã„ã‚’è¦‹ã¤ã‘ã‚‰ã‚Œã‚‹ã‚ˆã†ã«ã™ã‚‹ãŸã‚ã®å›ºå®šè­˜åˆ¥å­ã€‚
 const QString kSharedMemoryKey =
     QStringLiteral("XDTSViewer.SingleInstance.Lock");
 const QString kServerName = QStringLiteral("XDTSViewer.SingleInstance.IPC");
@@ -93,14 +93,14 @@ InstanceManager::Role InstanceManager::bootstrap(const QStringList& args,
       // reached the OS-level buffer. A brief pause here gives the
       // mothership's event loop time to actually read the frame before
       // this process's handle goes away.
-      // ‚±‚ÌƒvƒƒZƒX‚Íreturn’¼Œã‚ÉI—¹‚·‚éiForwardedƒ[ƒ‹‚Ímain.cpp‚Å
-      // a.exec()©‘Ì‚ğŒÄ‚Î‚È‚¢‚½‚ßj‚½‚ßAã‚Ìwrite’¼Œã‚É‚Ù‚Ú‘¦À‚ÉƒpƒCƒv
-      // ƒnƒ“ƒhƒ‹‚ª•Â‚¶‚ç‚ê‚éBWindows‚Å‚ÍA•êŠÍ‘¤‚Ì”ñ“¯Šú“Ç‚İæ‚è‚Æ‚±‚ê‚ª
-      // ‹H‚É‹£‡‚·‚é‚±‚Æ‚ª‚ ‚é: uØ’fv‚Ì’Ê’m‚ªuƒf[ƒ^“’…v‚Ì’Ê’m‚æ‚è
-      // æ‚É”z‘—‚³‚ê‚é‚ÆAOSƒŒƒxƒ‹‚Ìƒoƒbƒtƒ@‚É‚Í“Í‚¢‚Ä‚¢‚½‘‚«‚İ‚ª
-      // Ã‚©‚É¸‚í‚ê‚é‚±‚Æ‚ª‚ ‚éB‚±‚±‚ÅˆêŒÄ‹z’u‚­‚±‚Æ‚ÅA‚±‚ÌƒvƒƒZƒX‚Ì
-      // ƒnƒ“ƒhƒ‹‚ªÁ‚¦‚é‘O‚É•êŠÍ‚ÌƒCƒxƒ“ƒgƒ‹[ƒv‚ªŠmÀ‚ÉƒtƒŒ[ƒ€‚ğ“Ç‚İ
-      // æ‚ê‚é‚æ‚¤‚É‚·‚éB
+      // ã“ã®ãƒ—ãƒ­ã‚»ã‚¹ã¯returnç›´å¾Œã«çµ‚äº†ã™ã‚‹ï¼ˆForwardedãƒ­ãƒ¼ãƒ«ã¯main.cppã§
+      // a.exec()è‡ªä½“ã‚’å‘¼ã°ãªã„ãŸã‚ï¼‰ãŸã‚ã€ä¸Šã®writeç›´å¾Œã«ã»ã¼å³åº§ã«ãƒ‘ã‚¤ãƒ—
+      // ãƒãƒ³ãƒ‰ãƒ«ãŒé–‰ã˜ã‚‰ã‚Œã‚‹ã€‚Windowsã§ã¯ã€æ¯è‰¦å´ã®éåŒæœŸèª­ã¿å–ã‚Šã¨ã“ã‚ŒãŒ
+      // ç¨€ã«ç«¶åˆã™ã‚‹ã“ã¨ãŒã‚ã‚‹: ã€Œåˆ‡æ–­ã€ã®é€šçŸ¥ãŒã€Œãƒ‡ãƒ¼ã‚¿åˆ°ç€ã€ã®é€šçŸ¥ã‚ˆã‚Š
+      // å…ˆã«é…é€ã•ã‚Œã‚‹ã¨ã€OSãƒ¬ãƒ™ãƒ«ã®ãƒãƒƒãƒ•ã‚¡ã«ã¯å±Šã„ã¦ã„ãŸæ›¸ãè¾¼ã¿ãŒ
+      // é™ã‹ã«å¤±ã‚ã‚Œã‚‹ã“ã¨ãŒã‚ã‚‹ã€‚ã“ã“ã§ä¸€å‘¼å¸ç½®ãã“ã¨ã§ã€ã“ã®ãƒ—ãƒ­ã‚»ã‚¹ã®
+      // ãƒãƒ³ãƒ‰ãƒ«ãŒæ¶ˆãˆã‚‹å‰ã«æ¯è‰¦ã®ã‚¤ãƒ™ãƒ³ãƒˆãƒ«ãƒ¼ãƒ—ãŒç¢ºå®Ÿã«ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’èª­ã¿
+      // å–ã‚Œã‚‹ã‚ˆã†ã«ã™ã‚‹ã€‚
       if (sent) QThread::msleep(50);
       socket.disconnectFromServer();
       m_role = Role::Forwarded;
@@ -112,10 +112,10 @@ InstanceManager::Role InstanceManager::bootstrap(const QStringList& args,
   // gone by the time we tried to connect (e.g. it just exited). Retry
   // becoming the mothership once; otherwise fall back to legacy
   // single-window behavior so the app still opens.
-  // ‹H‚ÈƒP[ƒX: QSharedMemory‚ÍŠù‘¶‚Ì•êŠÍ‚Ì‘¶İ‚ğ¦‚µ‚½‚ªAÚ‘±‚ğ‚İ‚½
-  // “_‚ÅŠù‚ÉI—¹‚µ‚Ä‚¢‚éê‡i—á:’¼‘O‚ÉI—¹‚µ‚½“™jB‚à‚¤ˆê“x•êŠÍ‚Ö‚Ì
-  // ¸Ši‚ğ‚İA‚»‚ê‚à¸”s‚·‚ê‚Î’²®‚È‚µ‚Ì’P“ÆƒEƒBƒ“ƒhƒE“®ì‚ÉƒtƒH[ƒ‹
-  // ƒoƒbƒN‚µAƒAƒvƒŠ‚ª‹N“®‚Å‚«‚È‚­‚È‚é‚±‚Æ‚ğ”ğ‚¯‚éB
+  // ç¨€ãªã‚±ãƒ¼ã‚¹: QSharedMemoryã¯æ—¢å­˜ã®æ¯è‰¦ã®å­˜åœ¨ã‚’ç¤ºã—ãŸãŒã€æ¥ç¶šã‚’è©¦ã¿ãŸ
+  // æ™‚ç‚¹ã§æ—¢ã«çµ‚äº†ã—ã¦ã„ã‚‹å ´åˆï¼ˆä¾‹:ç›´å‰ã«çµ‚äº†ã—ãŸç­‰ï¼‰ã€‚ã‚‚ã†ä¸€åº¦æ¯è‰¦ã¸ã®
+  // æ˜‡æ ¼ã‚’è©¦ã¿ã€ãã‚Œã‚‚å¤±æ•—ã™ã‚Œã°èª¿æ•´ãªã—ã®å˜ç‹¬ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦å‹•ä½œã«ãƒ•ã‚©ãƒ¼ãƒ«
+  // ãƒãƒƒã‚¯ã—ã€ã‚¢ãƒ—ãƒªãŒèµ·å‹•ã§ããªããªã‚‹ã“ã¨ã‚’é¿ã‘ã‚‹ã€‚
   if (tryAcquireLock()) {
     startMothership(requestedPath);
     return m_role;
@@ -136,10 +136,10 @@ bool InstanceManager::tryAcquireLock() {
     // attach+detach once to release it, then retry. On Windows the OS
     // already releases the segment as soon as the owning process dies, so
     // this branch normally means another mothership is genuinely alive.
-    // Linux/macOS‚Å‚ÍƒNƒ‰ƒbƒVƒ…‚µ‚½ƒvƒƒZƒX‚ªc—¯ƒZƒOƒƒ“ƒg‚ğc‚·‚±‚Æ‚ª
-    // ‚ ‚é‚½‚ßAˆê“xattach+detach‚µ‚Ä‰ğ•ú‚ğ‚İ‚Ä‚©‚çÄs‚·‚éBWindows
-    // ‚Å‚ÍƒvƒƒZƒXI—¹‚ÉOS‚ª©“®‰ğ•ú‚·‚é‚½‚ßA’Êí‚±‚Ì•ªŠò‚É“ü‚é‚Ì‚Í
-    // •Ê‚Ì•êŠÍ‚ª–{“–‚É‰Ò“­’†‚Ìê‡‚Ì‚İ‚Æ‚È‚éB
+    // Linux/macOSã§ã¯ã‚¯ãƒ©ãƒƒã‚·ãƒ¥ã—ãŸãƒ—ãƒ­ã‚»ã‚¹ãŒæ®‹ç•™ã‚»ã‚°ãƒ¡ãƒ³ãƒˆã‚’æ®‹ã™ã“ã¨ãŒ
+    // ã‚ã‚‹ãŸã‚ã€ä¸€åº¦attach+detachã—ã¦è§£æ”¾ã‚’è©¦ã¿ã¦ã‹ã‚‰å†è©¦è¡Œã™ã‚‹ã€‚Windows
+    // ã§ã¯ãƒ—ãƒ­ã‚»ã‚¹çµ‚äº†æ™‚ã«OSãŒè‡ªå‹•è§£æ”¾ã™ã‚‹ãŸã‚ã€é€šå¸¸ã“ã®åˆ†å²ã«å…¥ã‚‹ã®ã¯
+    // åˆ¥ã®æ¯è‰¦ãŒæœ¬å½“ã«ç¨¼åƒä¸­ã®å ´åˆã®ã¿ã¨ãªã‚‹ã€‚
     if (m_lock->attach()) m_lock->detach();
     if (m_lock->create(1)) return true;
   }
@@ -166,21 +166,21 @@ void InstanceManager::startMothership(const QString& initialPath) {
   // (killing the QLocalServer and orphaning every worker) the moment that
   // dialog closes. This process's lifetime is instead driven explicitly by
   // onServerSocketDisconnected() (quits once m_workers is empty).
-  // •êŠÍ‚ÍMyWindow‚ğ‚½‚¸A—Bˆê•\¦‚³‚ê‚¤‚é‚Ì‚ÍCSP“¯Šú—p‚Ìˆê“I‚È
-  // ƒ_ƒCƒAƒƒO‚Ì‚İBQt‚ÌŠù’è‚Å‚ ‚équitOnLastWindowClosed=true‚Ì‚Ü‚Ü‚¾‚ÆA
-  // ‚»‚Ìƒ_ƒCƒAƒƒO‚ª•Â‚¶‚½uŠÔ‚ÉƒvƒƒZƒX‘S‘Ì‚ªI—¹‚µ‚Ä‚µ‚Ü‚¢
-  // iQLocalServer‚àÁ‚¦A‘Sƒ[ƒJ[‚ªŒÇ—§‚·‚éjB‚±‚ÌƒvƒƒZƒX‚Ìõ–½‚Í
-  // ‘ã‚í‚è‚ÉonServerSocketDisconnected()im_workers‚ª‹ó‚É‚È‚Á‚½‚çI—¹j‚Å
-  // –¾¦“I‚É§Œä‚·‚éB
+  // æ¯è‰¦ã¯MyWindowã‚’æŒãŸãšã€å”¯ä¸€è¡¨ç¤ºã•ã‚Œã†ã‚‹ã®ã¯CSPåŒæœŸç”¨ã®ä¸€æ™‚çš„ãª
+  // ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®ã¿ã€‚Qtã®æ—¢å®šã§ã‚ã‚‹quitOnLastWindowClosed=trueã®ã¾ã¾ã ã¨ã€
+  // ãã®ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ãŒé–‰ã˜ãŸç¬é–“ã«ãƒ—ãƒ­ã‚»ã‚¹å…¨ä½“ãŒçµ‚äº†ã—ã¦ã—ã¾ã„
+  // ï¼ˆQLocalServerã‚‚æ¶ˆãˆã€å…¨ãƒ¯ãƒ¼ã‚«ãƒ¼ãŒå­¤ç«‹ã™ã‚‹ï¼‰ã€‚ã“ã®ãƒ—ãƒ­ã‚»ã‚¹ã®å¯¿å‘½ã¯
+  // ä»£ã‚ã‚Šã«onServerSocketDisconnected()ï¼ˆm_workersãŒç©ºã«ãªã£ãŸã‚‰çµ‚äº†ï¼‰ã§
+  // æ˜ç¤ºçš„ã«åˆ¶å¾¡ã™ã‚‹ã€‚
   qApp->setQuitOnLastWindowClosed(false);
 
   // The mothership has no window, but on macOS every process that starts a
   // Cocoa event loop still gets a Dock icon by default; hide it so the app
   // doesn't show two Dock icons (one for this process, one for the worker
   // window it spawns).
-  // •êŠÍ‚ÍƒEƒBƒ“ƒhƒE‚ğ‚½‚È‚¢‚ªAmacOS‚Å‚ÍCocoa‚ÌƒCƒxƒ“ƒgƒ‹[ƒv‚ğŠJn‚µ‚½
-  // ŠeƒvƒƒZƒX‚ÍŠù’è‚ÅDockƒAƒCƒRƒ“‚ğ‚ÂB‹N“®‚·‚éƒ[ƒJ[ƒEƒBƒ“ƒhƒE‚Ì
-  // ƒAƒCƒRƒ“‚Æ•À‚ñ‚Å2‚Â•\¦‚³‚ê‚È‚¢‚æ‚¤A‚±‚±‚Å‰B‚·B
+  // æ¯è‰¦ã¯ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’æŒãŸãªã„ãŒã€macOSã§ã¯Cocoaã®ã‚¤ãƒ™ãƒ³ãƒˆãƒ«ãƒ¼ãƒ—ã‚’é–‹å§‹ã—ãŸ
+  // å„ãƒ—ãƒ­ã‚»ã‚¹ã¯æ—¢å®šã§Dockã‚¢ã‚¤ã‚³ãƒ³ã‚’æŒã¤ã€‚èµ·å‹•ã™ã‚‹ãƒ¯ãƒ¼ã‚«ãƒ¼ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®
+  // ã‚¢ã‚¤ã‚³ãƒ³ã¨ä¸¦ã‚“ã§2ã¤è¡¨ç¤ºã•ã‚Œãªã„ã‚ˆã†ã€ã“ã“ã§éš ã™ã€‚
 #ifdef __MACOS__
   hideDockIcon();
 #endif
@@ -197,12 +197,12 @@ void InstanceManager::startMothership(const QString& initialPath) {
   // mothership would keep holding the shared-memory lock and the IPC pipe.
   // quit() called before exec() is ignored, so post it to run as soon as
   // exec() starts instead.
-  // Å‰‚Ì—v‹‚ªƒ[ƒJ[‚ğ1‚Â‚à‹N“®‚¹‚¸‚ÉI‚í‚Á‚½ê‡i—á:ã‚ÌCSP“¯Šú
-  // ƒ_ƒCƒAƒƒO‚ğƒ†[ƒU[‚ªƒLƒƒƒ“ƒZƒ‹‚µ‚½ê‡jA‚±‚Ì•s‰Â‹ƒvƒƒZƒX‚É‚Í
-  // ŠÇ—‘ÎÛ‚ª‚È‚­Ac—¯‚³‚¹‚Ä‚Í‚È‚ç‚È‚¢Bã‚ÌsetQuitOnLastWindowClosed
-  // (false)‚É‚æ‚è]—ˆ‚ÌˆÃ–ÙI—¹‚à–³Œø‰»‚³‚ê‚Ä‚¨‚èAc—¯‚µ‚½•êŠÍ‚Í‹¤—L
-  // ƒƒ‚ƒŠƒƒbƒN‚ÆIPCƒpƒCƒv‚ğˆ¬‚è‘±‚¯‚Ä‚µ‚Ü‚¤Bexec()‘O‚Ìquit()‚Í–³‹
-  // ‚³‚ê‚é‚½‚ßAexec()ŠJn’¼Œã‚ÉÀs‚³‚ê‚é‚æ‚¤“Š”Ÿ‚µ‚Ä‚¨‚­B
+  // æœ€åˆã®è¦æ±‚ãŒãƒ¯ãƒ¼ã‚«ãƒ¼ã‚’1ã¤ã‚‚èµ·å‹•ã›ãšã«çµ‚ã‚ã£ãŸå ´åˆï¼ˆä¾‹:ä¸Šã®CSPåŒæœŸ
+  // ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’ãƒ¦ãƒ¼ã‚¶ãƒ¼ãŒã‚­ãƒ£ãƒ³ã‚»ãƒ«ã—ãŸå ´åˆï¼‰ã€ã“ã®ä¸å¯è¦–ãƒ—ãƒ­ã‚»ã‚¹ã«ã¯
+  // ç®¡ç†å¯¾è±¡ãŒãªãã€æ®‹ç•™ã•ã›ã¦ã¯ãªã‚‰ãªã„ã€‚ä¸Šã®setQuitOnLastWindowClosed
+  // (false)ã«ã‚ˆã‚Šå¾“æ¥ã®æš—é»™çµ‚äº†ã‚‚ç„¡åŠ¹åŒ–ã•ã‚Œã¦ãŠã‚Šã€æ®‹ç•™ã—ãŸæ¯è‰¦ã¯å…±æœ‰
+  // ãƒ¡ãƒ¢ãƒªãƒ­ãƒƒã‚¯ã¨IPCãƒ‘ã‚¤ãƒ—ã‚’æ¡ã‚Šç¶šã‘ã¦ã—ã¾ã†ã€‚exec()å‰ã®quit()ã¯ç„¡è¦–
+  // ã•ã‚Œã‚‹ãŸã‚ã€exec()é–‹å§‹ç›´å¾Œã«å®Ÿè¡Œã•ã‚Œã‚‹ã‚ˆã†æŠ•å‡½ã—ã¦ãŠãã€‚
   if (!m_spawnedAnyWorker && m_workers.isEmpty())
     QTimer::singleShot(0, qApp, &QCoreApplication::quit);
 }
@@ -247,9 +247,9 @@ void InstanceManager::onServerSocketReadyRead() {
       // Covers the case where this socket belongs to a worker just spawned
       // for a CSP link (performCspSync() couldn't notify it directly since
       // it wasn't registered yet at that point).
-      // performCspSync()‚ªCSP˜AŒg‚Ì‚½‚ß‚É‹N“®‚µ‚½‚Î‚©‚è‚Ìƒ[ƒJ[‚ÍA‚»‚Ì
-      // “_‚Å‚Í–¢“o˜^‚Ì‚½‚ß’¼Ú’Ê’m‚Å‚«‚È‚¢B‚»‚ÌƒP[ƒX‚ğ‚±‚±‚ÅƒJƒo[
-      // ‚·‚éB
+      // performCspSync()ãŒCSPé€£æºã®ãŸã‚ã«èµ·å‹•ã—ãŸã°ã‹ã‚Šã®ãƒ¯ãƒ¼ã‚«ãƒ¼ã¯ã€ãã®
+      // æ™‚ç‚¹ã§ã¯æœªç™»éŒ²ã®ãŸã‚ç›´æ¥é€šçŸ¥ã§ããªã„ã€‚ãã®ã‚±ãƒ¼ã‚¹ã‚’ã“ã“ã§ã‚«ãƒãƒ¼
+      // ã™ã‚‹ã€‚
       if (!m_linkedDestPath.isEmpty() && registeredPath == m_linkedDestPath) {
         m_linkedWorkerSocket = socket;
         sendFrame(socket, Command::LinkStatusChanged, QStringLiteral("1"));
@@ -264,15 +264,15 @@ void InstanceManager::onServerSocketReadyRead() {
       // and deletes `socket`, so resuming the loop below after the dialog
       // would touch freed memory and hang/crash the mothership (which then
       // silently stops serving IPC while its pipe still accepts connects).
-      // ’Z–½‚Ì“]‘—ƒvƒƒZƒX‚ªƒI[ƒvƒ“—v‹‚ğ’†Œp‚µ‚Ä‚¨‚èA‘—M’¼Œã‚É©•ª‚©‚ç
-      // Ø’f‚µ‚Ä‚­‚éB‚±‚±‚Å’¼Úˆ—‚¹‚¸AƒCƒxƒ“ƒgƒ‹[ƒv‚Ö’x‰„‚³‚¹‚é:
-      // handleOpenRequest()‚Íƒ‚[ƒ_ƒ‹‚ÈCSPƒ_ƒCƒAƒƒO‚ğ•\¦‚·‚é‚±‚Æ‚ª‚ ‚èA
-      // ‚»‚Ìƒ_ƒCƒAƒƒO‚ÌƒlƒXƒg‚µ‚½ƒCƒxƒ“ƒgƒ‹[ƒv‚ªA‚±‚ÌƒXƒƒbƒg‚ÌÀs’†‚É
-      // ‚Ü‚³‚É‚±‚Ìƒ\ƒPƒbƒg‚Ìdisconnected()‚ğ”z‘—‚µ‚Ä‚µ‚Ü‚¤B‚·‚é‚Æ
-      // onServerSocketDisconnected()‚ª`buffer`‚ğ”jŠü‚µ`socket`‚ğíœ‚·‚é
-      // ‚½‚ßAƒ_ƒCƒAƒƒOŒã‚É‰º‚Ìƒ‹[ƒv‚ğÄŠJ‚·‚é‚Æ‰ğ•úÏ‚İƒƒ‚ƒŠ‚ÉG‚êA
-      // •êŠÍ‚ªƒnƒ“ƒO^ƒNƒ‰ƒbƒVƒ…‚·‚éiƒpƒCƒv‚ÍÚ‘±‚ğó‚¯•t‚¯‚½‚Ü‚ÜA
-      // IPC‚Ö‚Ì‰“š‚¾‚¯‚ª’¾–Ù‚·‚éjB
+      // çŸ­å‘½ã®è»¢é€ãƒ—ãƒ­ã‚»ã‚¹ãŒã‚ªãƒ¼ãƒ—ãƒ³è¦æ±‚ã‚’ä¸­ç¶™ã—ã¦ãŠã‚Šã€é€ä¿¡ç›´å¾Œã«è‡ªåˆ†ã‹ã‚‰
+      // åˆ‡æ–­ã—ã¦ãã‚‹ã€‚ã“ã“ã§ç›´æ¥å‡¦ç†ã›ãšã€ã‚¤ãƒ™ãƒ³ãƒˆãƒ«ãƒ¼ãƒ—ã¸é…å»¶ã•ã›ã‚‹:
+      // handleOpenRequest()ã¯ãƒ¢ãƒ¼ãƒ€ãƒ«ãªCSPãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’è¡¨ç¤ºã™ã‚‹ã“ã¨ãŒã‚ã‚Šã€
+      // ãã®ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®ãƒã‚¹ãƒˆã—ãŸã‚¤ãƒ™ãƒ³ãƒˆãƒ«ãƒ¼ãƒ—ãŒã€ã“ã®ã‚¹ãƒ­ãƒƒãƒˆã®å®Ÿè¡Œä¸­ã«
+      // ã¾ã•ã«ã“ã®ã‚½ã‚±ãƒƒãƒˆã®disconnected()ã‚’é…é€ã—ã¦ã—ã¾ã†ã€‚ã™ã‚‹ã¨
+      // onServerSocketDisconnected()ãŒ`buffer`ã‚’ç ´æ£„ã—`socket`ã‚’å‰Šé™¤ã™ã‚‹
+      // ãŸã‚ã€ãƒ€ã‚¤ã‚¢ãƒ­ã‚°å¾Œã«ä¸‹ã®ãƒ«ãƒ¼ãƒ—ã‚’å†é–‹ã™ã‚‹ã¨è§£æ”¾æ¸ˆã¿ãƒ¡ãƒ¢ãƒªã«è§¦ã‚Œã€
+      // æ¯è‰¦ãŒãƒãƒ³ã‚°ï¼ã‚¯ãƒ©ãƒƒã‚·ãƒ¥ã™ã‚‹ï¼ˆãƒ‘ã‚¤ãƒ—ã¯æ¥ç¶šã‚’å—ã‘ä»˜ã‘ãŸã¾ã¾ã€
+      // IPCã¸ã®å¿œç­”ã ã‘ãŒæ²ˆé»™ã™ã‚‹ï¼‰ã€‚
       const QString requestedPath = path;
       QTimer::singleShot(0, this, [this, requestedPath]() {
         handleOpenRequest(requestedPath);
@@ -303,8 +303,8 @@ void InstanceManager::onServerSocketDisconnected() {
   }
 
   // This window closing also breaks the CSP link if it was the linked one.
-  // ‚±‚ÌƒEƒBƒ“ƒhƒE‚ª•Â‚¶‚é‚±‚Æ‚ÅA‚»‚ê‚ªCSP˜AŒg‚Ì•R‚Ã‚¯æ‚¾‚Á‚½ê‡‚Í
-  // •R‚Ã‚¯‚à‰ğœ‚³‚ê‚éB
+  // ã“ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒé–‰ã˜ã‚‹ã“ã¨ã§ã€ãã‚ŒãŒCSPé€£æºã®ç´ã¥ã‘å…ˆã ã£ãŸå ´åˆã¯
+  // ç´ã¥ã‘ã‚‚è§£é™¤ã•ã‚Œã‚‹ã€‚
   if (m_linkedWorkerSocket == socket) {
     m_linkedWorkerSocket = nullptr;
     m_linkedDestPath.clear();
@@ -350,9 +350,9 @@ void InstanceManager::connectAsWorker() {
   // later sendFrame() calls (registration, notifyPathChanged) silently no-op;
   // the window still opens and behaves normally, it just won't participate
   // in reload/activate coordination.
-  // Ú‘±‚É¸”s‚µ‚½ê‡i‹N“®’¼Œã‚É•êŠÍ‚ªI—¹‚µ‚½“™jA‚±‚ÌƒEƒBƒ“ƒhƒE‚Í
-  // ˆÈŒã‚Ìreload/activate’Ê’m‚ğó‚¯æ‚ê‚È‚­‚È‚é‚ªAƒEƒBƒ“ƒhƒE©‘Ì‚Í’Êí
-  // ’Ê‚èŠJ‚¢‚Ä“®ì‚·‚éB
+  // æ¥ç¶šã«å¤±æ•—ã—ãŸå ´åˆï¼ˆèµ·å‹•ç›´å¾Œã«æ¯è‰¦ãŒçµ‚äº†ã—ãŸç­‰ï¼‰ã€ã“ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã¯
+  // ä»¥å¾Œã®reload/activateé€šçŸ¥ã‚’å—ã‘å–ã‚Œãªããªã‚‹ãŒã€ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦è‡ªä½“ã¯é€šå¸¸
+  // é€šã‚Šé–‹ã„ã¦å‹•ä½œã™ã‚‹ã€‚
 }
 
 void InstanceManager::notifyPathChanged(const QStringList& paths) {
@@ -379,19 +379,19 @@ bool InstanceManager::eventFilter(QObject* watched, QEvent* event) {
         // side this is indistinguishable from a Windows forwarder's
         // Command::Open, so it goes through the exact same
         // already-open-elsewhere-vs-spawn-a-new-worker logic.
-        // Šù‘¶‚Ì•êŠÍ‚Ö‚Ì‘±“I‚ÈÚ‘±‚ğÄ—˜—p‚·‚é: •êŠÍ‘¤‚©‚çŒ©‚ê‚Î
-        // ‚±‚ê‚ÍWindows‚Ì“]‘—ƒvƒƒZƒX‚É‚æ‚éCommand::Open‚Æ‹æ•Ê‚ª
-        // ‚Â‚©‚È‚¢‚½‚ßAŠù‘¶‚Ìu‘¼‚ÅŠJ‚¢‚Ä‚¢‚é‚©EV‹Kƒ[ƒJ[‚ğ
-        // ‹N“®‚·‚é‚©v‚Ì”»’èƒƒWƒbƒN‚ª‚»‚Ì‚Ü‚Ü“K—p‚³‚ê‚éB
+        // æ—¢å­˜ã®æ¯è‰¦ã¸ã®æŒç¶šçš„ãªæ¥ç¶šã‚’å†åˆ©ç”¨ã™ã‚‹: æ¯è‰¦å´ã‹ã‚‰è¦‹ã‚Œã°
+        // ã“ã‚Œã¯Windowsã®è»¢é€ãƒ—ãƒ­ã‚»ã‚¹ã«ã‚ˆã‚‹Command::Openã¨åŒºåˆ¥ãŒ
+        // ã¤ã‹ãªã„ãŸã‚ã€æ—¢å­˜ã®ã€Œä»–ã§é–‹ã„ã¦ã„ã‚‹ã‹ãƒ»æ–°è¦ãƒ¯ãƒ¼ã‚«ãƒ¼ã‚’
+        // èµ·å‹•ã™ã‚‹ã‹ã€ã®åˆ¤å®šãƒ­ã‚¸ãƒƒã‚¯ãŒãã®ã¾ã¾é©ç”¨ã•ã‚Œã‚‹ã€‚
         sendFrame(m_workerSocket, Command::Open, path);
       }
       // Role::Standalone: no mothership exists to route this to (IPC setup
       // failed entirely); there is no reasonable fallback, so the request
       // is silently dropped, same as it would have been before this filter
       // existed.
-      // Role::Standalone: “]‘—æ‚Ì•êŠÍ‚ª‘¶İ‚µ‚È‚¢iIPC‚Ì‰Šú‰»©‘Ì‚ª
-      // ¸”s‚µ‚Ä‚¢‚éj‚½‚ßA‘Ã“–‚È‘ã‘Öè’i‚ª‚È‚­A‚±‚ÌƒtƒBƒ‹ƒ^“±“ü‘O‚Æ
-      // “¯—l‚É—v‹‚ğÃ‚©‚É–³‹‚·‚éB
+      // Role::Standalone: è»¢é€å…ˆã®æ¯è‰¦ãŒå­˜åœ¨ã—ãªã„ï¼ˆIPCã®åˆæœŸåŒ–è‡ªä½“ãŒ
+      // å¤±æ•—ã—ã¦ã„ã‚‹ï¼‰ãŸã‚ã€å¦¥å½“ãªä»£æ›¿æ‰‹æ®µãŒãªãã€ã“ã®ãƒ•ã‚£ãƒ«ã‚¿å°å…¥å‰ã¨
+      // åŒæ§˜ã«è¦æ±‚ã‚’é™ã‹ã«ç„¡è¦–ã™ã‚‹ã€‚
     }
     return true;
   }
@@ -424,9 +424,9 @@ bool InstanceManager::sendFrame(QLocalSocket* socket, Command cmd,
   // boundaries, so a 4-byte size header precedes each payload. This also
   // keeps the protocol safe for paths containing unusual characters, unlike
   // a delimiter-based scheme.
-  // QLocalSocket‚ÍƒoƒCƒgƒXƒgƒŠ[ƒ€‚Å‚ ‚èƒƒbƒZ[ƒW‚Ì‹æØ‚è‚ğ•ÛØ‚µ‚È‚¢
-  // ‚½‚ßAŠeƒyƒCƒ[ƒh‚Ì‘O‚É4ƒoƒCƒg‚Ì’·‚³ƒwƒbƒ_‚ğ•t—^‚·‚éiƒtƒŒ[ƒ~ƒ“ƒOjB
-  // ‹æØ‚è•¶š•û®‚ÆˆÙ‚È‚èAƒpƒX‚É“Áê‚È•¶š‚ªŠÜ‚Ü‚ê‚Ä‚¢‚Ä‚àˆÀ‘SB
+  // QLocalSocketã¯ãƒã‚¤ãƒˆã‚¹ãƒˆãƒªãƒ¼ãƒ ã§ã‚ã‚Šãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã®åŒºåˆ‡ã‚Šã‚’ä¿è¨¼ã—ãªã„
+  // ãŸã‚ã€å„ãƒšã‚¤ãƒ­ãƒ¼ãƒ‰ã®å‰ã«4ãƒã‚¤ãƒˆã®é•·ã•ãƒ˜ãƒƒãƒ€ã‚’ä»˜ä¸ã™ã‚‹ï¼ˆãƒ•ãƒ¬ãƒ¼ãƒŸãƒ³ã‚°ï¼‰ã€‚
+  // åŒºåˆ‡ã‚Šæ–‡å­—æ–¹å¼ã¨ç•°ãªã‚Šã€ãƒ‘ã‚¹ã«ç‰¹æ®Šãªæ–‡å­—ãŒå«ã¾ã‚Œã¦ã„ã¦ã‚‚å®‰å…¨ã€‚
   QByteArray payload;
   payload.append(static_cast<char>(cmd));
   payload.append(path.toUtf8());
@@ -442,11 +442,11 @@ bool InstanceManager::sendFrame(QLocalSocket* socket, Command cmd,
   // leaving nothing buffered to flush. waitForBytesWritten() has nothing to
   // wait for in that case and can return false immediately -- that must not
   // be mistaken for a failure, which is why bytesToWrite() is checked first.
-  // write()‚Íƒ[ƒJƒ‹ƒ\ƒPƒbƒgŒü‚¯‚Ì¬‚³‚ÈƒƒbƒZ[ƒW‚Å‚ ‚ê‚Î“¯Šú“I‚ÉŠ®—¹
-  // ‚·‚é‚±‚Æ‚ª‘½‚­A‚»‚Ìê‡ƒtƒ‰ƒbƒVƒ…‚·‚×‚«ƒf[ƒ^‚Íc‚Á‚Ä‚¢‚È‚¢B‚»‚Ì
-  // ó‘Ô‚Å‚ÍwaitForBytesWritten()‚É‚Í‘Ò‚Â‚×‚«‚à‚Ì‚ª‚È‚­‘¦À‚Éfalse‚ğ
-  // •Ô‚µ‚¤‚é‚ªA‚»‚ê‚ğ‘—M¸”s‚ÆŒë”F‚µ‚Ä‚Í‚¢‚¯‚È‚¢‚½‚ßAæ‚É
-  // bytesToWrite()‚ğŠm”F‚·‚éB
+  // write()ã¯ãƒ­ãƒ¼ã‚«ãƒ«ã‚½ã‚±ãƒƒãƒˆå‘ã‘ã®å°ã•ãªãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã§ã‚ã‚Œã°åŒæœŸçš„ã«å®Œäº†
+  // ã™ã‚‹ã“ã¨ãŒå¤šãã€ãã®å ´åˆãƒ•ãƒ©ãƒƒã‚·ãƒ¥ã™ã¹ããƒ‡ãƒ¼ã‚¿ã¯æ®‹ã£ã¦ã„ãªã„ã€‚ãã®
+  // çŠ¶æ…‹ã§ã¯waitForBytesWritten()ã«ã¯å¾…ã¤ã¹ãã‚‚ã®ãŒãªãå³åº§ã«falseã‚’
+  // è¿”ã—ã†ã‚‹ãŒã€ãã‚Œã‚’é€ä¿¡å¤±æ•—ã¨èª¤èªã—ã¦ã¯ã„ã‘ãªã„ãŸã‚ã€å…ˆã«
+  // bytesToWrite()ã‚’ç¢ºèªã™ã‚‹ã€‚
   if (socket->bytesToWrite() == 0) return true;
   return socket->waitForBytesWritten(1000) || socket->bytesToWrite() == 0;
 }
@@ -479,10 +479,10 @@ namespace {
 // worked around in MyWindow::reloadAndActivate() (mywindow.cpp): a Z-order
 // change via the native HWND's topmost flag isn't subject to that
 // restriction, unlike activateWindow()/SetForegroundWindow().
-// •êŠÍƒvƒƒZƒX‚É‚ÍƒEƒBƒ“ƒhƒE‚ª‚È‚­AƒAƒNƒeƒBƒuƒvƒƒZƒX‚Å‚à‚È‚¢‚½‚ßA
-// mywindow.cpp‚ÌreloadAndActivate()‚Æ“¯‚¶WindowsƒtƒHƒAƒOƒ‰ƒEƒ“ƒhƒƒbƒN‚Ì
-// §ŒÀ‚ğó‚¯‚éBactivateWindow()/SetForegroundWindow‚ÆˆÙ‚È‚èAƒlƒCƒeƒBƒu
-// HWND‚ÌÅ‘O–Êƒtƒ‰ƒO‚É‚æ‚éZ‡˜‚Ì•ÏX‚Í‚±‚Ì§ŒÀ‚ğó‚¯‚È‚¢B
+// æ¯è‰¦ãƒ—ãƒ­ã‚»ã‚¹ã«ã¯ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒãªãã€ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãƒ—ãƒ­ã‚»ã‚¹ã§ã‚‚ãªã„ãŸã‚ã€
+// mywindow.cppã®reloadAndActivate()ã¨åŒã˜Windowsãƒ•ã‚©ã‚¢ã‚°ãƒ©ã‚¦ãƒ³ãƒ‰ãƒ­ãƒƒã‚¯ã®
+// åˆ¶é™ã‚’å—ã‘ã‚‹ã€‚activateWindow()/SetForegroundWindowã¨ç•°ãªã‚Šã€ãƒã‚¤ãƒ†ã‚£ãƒ–
+// HWNDã®æœ€å‰é¢ãƒ•ãƒ©ã‚°ã«ã‚ˆã‚‹Zé †åºã®å¤‰æ›´ã¯ã“ã®åˆ¶é™ã‚’å—ã‘ãªã„ã€‚
 void forceToForeground(QWidget* widget) {
 #ifdef WIN32
   widget->show();
@@ -494,8 +494,8 @@ void forceToForeground(QWidget* widget) {
 
 // Reads src's raw bytes and writes them to dst as-is (no XDTS
 // parse/re-serialize), overwriting dst if it already exists.
-// src‚Ì¶ƒoƒCƒg‚ğ‚»‚Ì‚Ü‚Üdst‚Ö‘‚«‚ŞiXDTS‚Ì‰ğÍEÄƒVƒŠƒAƒ‰ƒCƒY‚Í
-// s‚í‚È‚¢jBdst‚ªŠù‚É‘¶İ‚·‚éê‡‚Íã‘‚«‚·‚éB
+// srcã®ç”Ÿãƒã‚¤ãƒˆã‚’ãã®ã¾ã¾dstã¸æ›¸ãè¾¼ã‚€ï¼ˆXDTSã®è§£æãƒ»å†ã‚·ãƒªã‚¢ãƒ©ã‚¤ã‚ºã¯
+// è¡Œã‚ãªã„ï¼‰ã€‚dstãŒæ—¢ã«å­˜åœ¨ã™ã‚‹å ´åˆã¯ä¸Šæ›¸ãã™ã‚‹ã€‚
 bool copyFileOverwrite(const QString& src, const QString& dst) {
   QFile in(src);
   if (!in.open(QIODevice::ReadOnly)) return false;
@@ -510,12 +510,12 @@ bool copyFileOverwrite(const QString& src, const QString& dst) {
 }  // namespace
 
 // CSP always writes its export to this same fixed path (see
-// "WindowsƒfƒWƒ^ƒ‹ƒ^ƒCƒ€ƒV[ƒg˜AŒg•û–@.pdf"). Computed once via
+// "Windowsãƒ‡ã‚¸ã‚¿ãƒ«ã‚¿ã‚¤ãƒ ã‚·ãƒ¼ãƒˆé€£æºæ–¹æ³•.pdf"). Computed once via
 // QDir::tempPath(), which matches the GetTempPath() API the document
 // describes.
-// CSP‚Íí‚É‚±‚ÌŒÅ’èƒpƒX‚Ö‘‚«o‚·i"WindowsƒfƒWƒ^ƒ‹ƒ^ƒCƒ€ƒV[ƒg˜AŒg•û–@.pdf"
-// QÆjBƒhƒLƒ…ƒƒ“ƒg‚É‹LÚ‚ÌGetTempPath() API‚É‘Î‰‚·‚éQDir::tempPath()‚Å
-// ˆê“x‚¾‚¯ŒvZ‚·‚éB
+// CSPã¯å¸¸ã«ã“ã®å›ºå®šãƒ‘ã‚¹ã¸æ›¸ãå‡ºã™ï¼ˆ"Windowsãƒ‡ã‚¸ã‚¿ãƒ«ã‚¿ã‚¤ãƒ ã‚·ãƒ¼ãƒˆé€£æºæ–¹æ³•.pdf"
+// å‚ç…§ï¼‰ã€‚ãƒ‰ã‚­ãƒ¥ãƒ¡ãƒ³ãƒˆã«è¨˜è¼‰ã®GetTempPath() APIã«å¯¾å¿œã™ã‚‹QDir::tempPath()ã§
+// ä¸€åº¦ã ã‘è¨ˆç®—ã™ã‚‹ã€‚
 bool InstanceManager::isCspExchangePath(const QString& path) const {
   static const QString kCspExchangePath = PathUtils::canonicalizePath(
       QDir::tempPath() + "/ExchangeDigitalTimeSheet/animation.xdts");
@@ -535,8 +535,8 @@ bool InstanceManager::getXdtsMetadata(const QString& path, int& layerCount,
 
 // One representative path per distinct open window (a paired genga/douga
 // window contributes two entries to m_workers for the same socket).
-// ŠJ‚¢‚Ä‚¢‚éƒEƒBƒ“ƒhƒE1‚Â‚É‚Â‚«‘ã•\ƒpƒX‚ğ1‚Â•Ô‚·iŒ´‰æ^“®‰æƒyƒA‚Ì
-// ƒEƒBƒ“ƒhƒE‚Í“¯‚¶ƒ\ƒPƒbƒg‚É‘Î‚µm_workers‚É2ƒGƒ“ƒgƒŠ‚ğ‚Â‚½‚ßjB
+// é–‹ã„ã¦ã„ã‚‹ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦1ã¤ã«ã¤ãä»£è¡¨ãƒ‘ã‚¹ã‚’1ã¤è¿”ã™ï¼ˆåŸç”»ï¼å‹•ç”»ãƒšã‚¢ã®
+// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã¯åŒã˜ã‚½ã‚±ãƒƒãƒˆã«å¯¾ã—m_workersã«2ã‚¨ãƒ³ãƒˆãƒªã‚’æŒã¤ãŸã‚ï¼‰ã€‚
 QStringList InstanceManager::currentlyOpenDestPaths() const {
   QStringList result;
   QSet<QLocalSocket*> seen;
@@ -565,8 +565,8 @@ void InstanceManager::handleCspSyncRequest(const QString& animationXdtsPath) {
   if (hasActiveLink) {
     int oldLayerCount, oldDuration;
     bool ok = getXdtsMetadata(m_linkedDestPath, oldLayerCount, oldDuration);
-    // ƒŒƒCƒ„[”‚ª2ˆÈãA‚Ü‚½‚Íduration‚ª6ƒtƒŒ[ƒ€ˆÈãˆÙ‚È‚éê‡‚Í
-    // •Ê‚ÌCSPƒvƒƒWƒFƒNƒg‚Ì‰Â”\«‚ª‚ ‚é‚Æ‚İ‚È‚µAŠm”F‚ğ‹²‚ŞB
+    // ãƒ¬ã‚¤ãƒ¤ãƒ¼æ•°ãŒ2ä»¥ä¸Šã€ã¾ãŸã¯durationãŒ6ãƒ•ãƒ¬ãƒ¼ãƒ ä»¥ä¸Šç•°ãªã‚‹å ´åˆã¯
+    // åˆ¥ã®CSPãƒ—ãƒ­ã‚¸ã‚§ã‚¯ãƒˆã®å¯èƒ½æ€§ãŒã‚ã‚‹ã¨ã¿ãªã—ã€ç¢ºèªã‚’æŒŸã‚€ã€‚
     bool differsSignificantly = !ok ||
                                 qAbs(newLayerCount - oldLayerCount) >= 2 ||
                                 qAbs(newDuration - oldDuration) >= 6;
@@ -640,8 +640,8 @@ void InstanceManager::performCspSync(QString destPath,
 
   // Tell the previously linked window (if it's a different one, and still
   // open) that it's no longer linked.
-  // ˆÈ‘O•R‚Ã‚¢‚Ä‚¢‚½ƒEƒBƒ“ƒhƒEidestPath‚ÆˆÙ‚È‚èA‚Ü‚¾ŠJ‚¢‚Ä‚¢‚éê‡j‚ÖA
-  // •R‚Ã‚¯‚ª‰ğœ‚³‚ê‚½‚±‚Æ‚ğ’Ê’m‚·‚éB
+  // ä»¥å‰ç´ã¥ã„ã¦ã„ãŸã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ï¼ˆdestPathã¨ç•°ãªã‚Šã€ã¾ã é–‹ã„ã¦ã„ã‚‹å ´åˆï¼‰ã¸ã€
+  // ç´ã¥ã‘ãŒè§£é™¤ã•ã‚ŒãŸã“ã¨ã‚’é€šçŸ¥ã™ã‚‹ã€‚
   if (previousLinkedSocket && previousLinkedSocket != targetSocket) {
     sendFrame(previousLinkedSocket, Command::LinkStatusChanged, QString());
   }
@@ -654,9 +654,9 @@ void InstanceManager::performCspSync(QString destPath,
     // The new worker isn't registered yet; the Command::Register handler
     // in onServerSocketReadyRead() will notify it (and set
     // m_linkedWorkerSocket) once it connects.
-    // V‚µ‚¢ƒ[ƒJ[‚Í‚Ü‚¾–¢“o˜^‚Ì‚½‚ßAonServerSocketReadyRead()“à‚Ì
-    // Command::Registerƒnƒ“ƒhƒ‰‚ªAÚ‘±‚É‰ü‚ß‚Ä’Ê’m‚·‚é
-    // im_linkedWorkerSocket‚à‚»‚±‚Åİ’è‚³‚ê‚éjB
+    // æ–°ã—ã„ãƒ¯ãƒ¼ã‚«ãƒ¼ã¯ã¾ã æœªç™»éŒ²ã®ãŸã‚ã€onServerSocketReadyRead()å†…ã®
+    // Command::Registerãƒãƒ³ãƒ‰ãƒ©ãŒã€æ¥ç¶šæ™‚ã«æ”¹ã‚ã¦é€šçŸ¥ã™ã‚‹
+    // ï¼ˆm_linkedWorkerSocketã‚‚ãã“ã§è¨­å®šã•ã‚Œã‚‹ï¼‰ã€‚
     m_linkedWorkerSocket = nullptr;
     spawnWorker(destPath);
   }

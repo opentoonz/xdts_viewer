@@ -248,7 +248,7 @@ QColor MixupTable::getColumnColor(const QModelIndex& index,
 }
 
 void MixupTable::dragEnterEvent(QDragEnterEvent* e) {
-  // “¯‚¶Row‚Å‚È‚¢‚Æƒhƒƒbƒv‚Å‚«‚È‚¢‚æ‚¤‚É‚·‚é
+  // åŒã˜Rowã§ãªã„ã¨ãƒ‰ãƒ­ãƒƒãƒ—ã§ããªã„ã‚ˆã†ã«ã™ã‚‹
   int dragItemRow = selectedIndexes()[0].row();
 
   for (int row = 1; row < rowCount(); row++) {
@@ -383,9 +383,9 @@ MixupKeyDialog::MixupKeyDialog(QWidget* parent, Qt::WindowFlags f)
             SLOT(onSelectionChanged()));
   }
 
-  // Œ´‰æ—“/“®‰æ—“‚É—¼•ûƒf[ƒ^‚ª‚ ‚éê‡
+  // åŸç”»æ¬„/å‹•ç”»æ¬„ã«ä¸¡æ–¹ãƒ‡ãƒ¼ã‚¿ãŒã‚ã‚‹å ´åˆ
   if (columns.size() == 2) {
-    // •\¦ƒZƒ‹‚ªˆê®“¯‚¶‚È‚çƒL[ƒtƒŒ[ƒ€‚ğƒVƒFƒA‰Â”\
+    // è¡¨ç¤ºã‚»ãƒ«ãŒä¸€å¼åŒã˜ãªã‚‰ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’ã‚·ã‚§ã‚¢å¯èƒ½
     if (colNames.values()[0] == colNames.values()[1])
     {
       m_shareKeysCheckbox =
@@ -408,7 +408,7 @@ MixupKeyDialog::MixupKeyDialog(QWidget* parent, Qt::WindowFlags f)
     connect(m_tableTab, SIGNAL(tabBarClicked(int)), m_tableStack,
             SLOT(setCurrentIndex(int)));
 
-    // ƒVƒFƒA‚µ‚Ä‚¢‚é‚È‚çƒ^ƒu‚ğ”ñ•\¦‚É‚·‚é
+    // ã‚·ã‚§ã‚¢ã—ã¦ã„ã‚‹ãªã‚‰ã‚¿ãƒ–ã‚’éè¡¨ç¤ºã«ã™ã‚‹
     if (m_shareKeysCheckbox && m_shareKeysCheckbox->isChecked()) {
       m_tableStack->setCurrentIndex(0);
       m_tableTab->hide();
@@ -419,7 +419,7 @@ MixupKeyDialog::MixupKeyDialog(QWidget* parent, Qt::WindowFlags f)
   mainLay->setMargin(10);
   mainLay->setSpacing(10);
   {
-    // Œ´‰æ—“/“®‰æ—“‚É—¼•ûƒf[ƒ^‚ª‚ ‚éê‡
+    // åŸç”»æ¬„/å‹•ç”»æ¬„ã«ä¸¡æ–¹ãƒ‡ãƒ¼ã‚¿ãŒã‚ã‚‹å ´åˆ
     if (columns.size() == 1)
       mainLay->addWidget(m_tables.values()[0], 1);
     else if (columns.size() == 2) {
@@ -489,7 +489,7 @@ void MixupKeyDialog::onDeleteKey() {
       dynamic_cast<const FrameItem*>(table->item(row, 0));
   int frame = frameItem->frame();
 
-  // Šm”Fƒ_ƒCƒAƒƒO
+  // ç¢ºèªãƒ€ã‚¤ã‚¢ãƒ­ã‚°
   QString questionMsg =
       tr("Deleting Mix-up Columns Keyframe at Frame %1. Are You Sure?")
           .arg(QString::number(frame + 1));
@@ -514,7 +514,7 @@ void MixupKeyDialog::onSelectionChanged() {
 
 void MixupKeyDialog::onShareKeysClicked(bool share) {
   if (share) {
-    // ON‚É‚·‚é‚Æ‚«A‘o•û‚ÌƒL[ƒtƒŒ[ƒ€‚ªˆÙ‚È‚éê‡‚Éˆê•ûi“®‰æ—“j‚ğÁ‚µ‚Ä‚à‚æ‚¢‚©Šm”F‚·‚é
+    // ONã«ã™ã‚‹ã¨ãã€åŒæ–¹ã®ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ãŒç•°ãªã‚‹å ´åˆã«ä¸€æ–¹ï¼ˆå‹•ç”»æ¬„ï¼‰ã‚’æ¶ˆã—ã¦ã‚‚ã‚ˆã„ã‹ç¢ºèªã™ã‚‹
     if (MyParams::instance()->mixUpColumnsKeyframes(Area_Actions) !=
             MyParams::instance()->mixUpColumnsKeyframes(Area_Cells) &&
         !MyParams::instance()->mixUpColumnsKeyframes(Area_Cells).isEmpty()) {
@@ -530,24 +530,24 @@ void MixupKeyDialog::onShareKeysClicked(bool share) {
       }
     }
 
-    // ƒL[ƒtƒŒ[ƒ€î•ñ‚ğˆê–{‰»
+    // ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ æƒ…å ±ã‚’ä¸€æœ¬åŒ–
     MyParams::instance()->unifyOrSeparateMixupColumnsKeyframes(true);
-    // table‚ÌArea’l‚ğUnspecified‚É‚·‚é
+    // tableã®Areaå€¤ã‚’Unspecifiedã«ã™ã‚‹
     dynamic_cast<MixupTable*>(m_tableStack->widget(0))
         ->setArea(Area_Unspecified);
-    // ƒ^ƒuƒo[‰B‚·
+    // ã‚¿ãƒ–ãƒãƒ¼éš ã™
     m_tableTab->hide();
-    // ƒXƒ^ƒbƒN‚ÌIndex‚ğ0‚É‚·‚é
+    // ã‚¹ã‚¿ãƒƒã‚¯ã®Indexã‚’0ã«ã™ã‚‹
     m_tableStack->setCurrentIndex(0);
     dynamic_cast<MixupTable*>(m_tableStack->widget(0))->updateTable();
   } else {
-    // OFF‚É‚·‚é‚Æ‚«
-    //  ƒL[ƒtƒŒ[ƒ€î•ñ‚ğ•ªŠò
+    // OFFã«ã™ã‚‹ã¨ã
+    //  ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ æƒ…å ±ã‚’åˆ†å²
     MyParams::instance()->unifyOrSeparateMixupColumnsKeyframes(false);
-    // table‚ÌArea’l‚ğActions/Cells‚É‚·‚é
+    // tableã®Areaå€¤ã‚’Actions/Cellsã«ã™ã‚‹
     dynamic_cast<MixupTable*>(m_tableStack->widget(0))->setArea(Area_Actions);
     dynamic_cast<MixupTable*>(m_tableStack->widget(1))->setArea(Area_Cells);
-    // ƒ^ƒuƒo[•\¦
+    // ã‚¿ãƒ–ãƒãƒ¼è¡¨ç¤º
     m_tableTab->show();
     dynamic_cast<MixupTable*>(m_tableStack->widget(0))->updateTable();
     dynamic_cast<MixupTable*>(m_tableStack->widget(1))->updateTable();

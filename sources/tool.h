@@ -32,7 +32,7 @@ public:
   virtual void onRelease(const QPointF& pos, QImage& canvasImg,
                          const QPointF& canvasPos) {}
   virtual void onDeactivate() {}
-  virtual bool onActivate() { return true; }  // ツール変更可能ならtrueを返す
+  virtual bool onActivate() { return true; }  // 繝�繝ｼ繝ｫ螟画峩蜿ｯ閭ｽ縺ｪ繧液rue繧定ｿ斐☆
   virtual void draw(QPainter& painter, QPointF pos, double scaleFactor) {}
   virtual void addContextMenu(QMenu* menu) {}
   virtual void onEnter() {}

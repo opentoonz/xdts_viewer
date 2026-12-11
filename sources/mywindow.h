@@ -44,14 +44,14 @@ class MyWindow : public QMainWindow {
   QAction* m_currentColorAction;
 
   // CLIP STUDIO PAINT integration UI state.
-  // CLIP STUDIO PAINT˜AŒg—p‚ÌUIó‘ÔB
+  // CLIP STUDIO PAINTé€£æºç”¨ã®UIçŠ¶æ…‹ã€‚
   QAction* m_unlinkCspAct;
   bool m_isCspLinked;
 
   // Re-reads the XDTS timing data only, leaving hand-drawn overlays / undo
   // history / format settings untouched. Used by reloadAndActivate().
-  // è•`‚«ƒI[ƒo[ƒŒƒCEUndo—š—ğEƒtƒH[ƒ}ƒbƒgİ’è‚Í‚»‚Ì‚Ü‚Ü‚ÉAXDTS‚Ì
-  // ƒ^ƒCƒ~ƒ“ƒOƒf[ƒ^‚Ì‚İÄ“Ç‚İ‚İ‚·‚éBreloadAndActivate() ‚©‚çŒÄ‚Î‚ê‚éB
+  // æ‰‹æãã‚ªãƒ¼ãƒãƒ¼ãƒ¬ã‚¤ãƒ»Undoå±¥æ­´ãƒ»ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆè¨­å®šã¯ãã®ã¾ã¾ã«ã€XDTSã®
+  // ã‚¿ã‚¤ãƒŸãƒ³ã‚°ãƒ‡ãƒ¼ã‚¿ã®ã¿å†èª­ã¿è¾¼ã¿ã™ã‚‹ã€‚reloadAndActivate() ã‹ã‚‰å‘¼ã°ã‚Œã‚‹ã€‚
   void reloadXdtsDataOnly();
 
 public:
@@ -65,15 +65,15 @@ public:
   // Requested by InstanceManager when another launch asks to open the file
   // that is already open in this window: reloads the XDTS data (preserving
   // unsaved hand-drawn edits) and brings the window to the foreground.
-  // •ÊƒvƒƒZƒX‚Ì‹N“®‚ªA‚±‚ÌƒEƒBƒ“ƒhƒE‚ÅŠù‚ÉŠJ‚¢‚Ä‚¢‚éƒtƒ@ƒCƒ‹‚ğŠJ‚±‚¤‚Æ‚µ‚½
-  // Û‚ÉInstanceManager‚©‚çŒÄ‚Î‚ê‚éBXDTSƒf[ƒ^‚ğÄ“Ç‚İ‚İ‚µi–¢•Û‘¶‚Ìè•`‚«
-  // ƒf[ƒ^‚Í•Û‚µ‚½‚Ü‚ÜjAƒEƒBƒ“ƒhƒE‚ğ‘O–Ê‰»‚·‚éB
+  // åˆ¥ãƒ—ãƒ­ã‚»ã‚¹ã®èµ·å‹•ãŒã€ã“ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã§æ—¢ã«é–‹ã„ã¦ã„ã‚‹ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã“ã†ã¨ã—ãŸ
+  // éš›ã«InstanceManagerã‹ã‚‰å‘¼ã°ã‚Œã‚‹ã€‚XDTSãƒ‡ãƒ¼ã‚¿ã‚’å†èª­ã¿è¾¼ã¿ã—ï¼ˆæœªä¿å­˜ã®æ‰‹æã
+  // ãƒ‡ãƒ¼ã‚¿ã¯ä¿æŒã—ãŸã¾ã¾ï¼‰ã€ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’å‰é¢åŒ–ã™ã‚‹ã€‚
   void reloadAndActivate();
 
   // Updates the title bar / Unlink menu visibility to reflect the current
   // CSP link status (InstanceManager::cspLinkStatusChanged()).
-  // Œ»İ‚ÌCSP˜AŒg‚Ì•R‚Ã‚¯ó‘Ô‚ğAƒ^ƒCƒgƒ‹ƒo[‚ÆUnlinkƒƒjƒ…[‚Ì•\¦‚É
-  // ”½‰f‚·‚éiInstanceManager::cspLinkStatusChanged()jB
+  // ç¾åœ¨ã®CSPé€£æºã®ç´ã¥ã‘çŠ¶æ…‹ã‚’ã€ã‚¿ã‚¤ãƒˆãƒ«ãƒãƒ¼ã¨Unlinkãƒ¡ãƒ‹ãƒ¥ãƒ¼ã®è¡¨ç¤ºã«
+  // åæ˜ ã™ã‚‹ï¼ˆInstanceManager::cspLinkStatusChanged()ï¼‰ã€‚
   void onCspLinkStatusChanged(bool linked);
 
 protected:
@@ -119,8 +119,8 @@ protected slots:
 
   // Explicitly unlinks this window from a Clip Studio Paint sync, if it
   // is currently the linked window (see InstanceManager::requestUnlink()).
-  // ‚±‚ÌƒEƒBƒ“ƒhƒE‚ªClip Studio Paint˜AŒg‚Ì•R‚Ã‚¯æ‚Å‚ ‚éê‡A–¾¦“I‚É
-  // •R‚Ã‚¯‚ğ‰ğœ‚·‚éiInstanceManager::requestUnlink()‚ğQÆjB
+  // ã“ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒClip Studio Painté€£æºã®ç´ã¥ã‘å…ˆã§ã‚ã‚‹å ´åˆã€æ˜ç¤ºçš„ã«
+  // ç´ã¥ã‘ã‚’è§£é™¤ã™ã‚‹ï¼ˆInstanceManager::requestUnlink()ã‚’å‚ç…§ï¼‰ã€‚
   void onUnlinkCsp();
 };
 

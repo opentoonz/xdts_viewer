@@ -18,10 +18,10 @@ class QEvent;
 // "mothership" process arbitrates which XDTS file is open in which
 // per-file window ("worker") process, and forwards duplicate open
 // requests to the already-open window instead of starting a new one.
-// ’Pˆê‹N“®‚Ì’²®‚ğs‚¤ƒNƒ‰ƒXB•s‰Â‹‚Ìu•êŠÍ(mothership)vƒvƒƒZƒX‚ªA
-// ‚Ç‚ÌXDTSƒtƒ@ƒCƒ‹‚ª‚Ç‚ÌƒEƒBƒ“ƒhƒEi"worker"jƒvƒƒZƒX‚ÅŠJ‚©‚ê‚Ä‚¢‚é‚©‚ğ
-// ŠÇ—‚µAd•¡‚·‚éƒI[ƒvƒ“—v‹‚ÍV‹KƒEƒBƒ“ƒhƒE‚ğŠJ‚©‚¸Šù‘¶ƒEƒBƒ“ƒhƒE‚Ö
-// “]‘—‚·‚éB
+// å˜ä¸€èµ·å‹•ã®èª¿æ•´ã‚’è¡Œã†ã‚¯ãƒ©ã‚¹ã€‚ä¸å¯è¦–ã®ã€Œæ¯è‰¦(mothership)ã€ãƒ—ãƒ­ã‚»ã‚¹ãŒã€
+// ã©ã®XDTSãƒ•ã‚¡ã‚¤ãƒ«ãŒã©ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ï¼ˆ"worker"ï¼‰ãƒ—ãƒ­ã‚»ã‚¹ã§é–‹ã‹ã‚Œã¦ã„ã‚‹ã‹ã‚’
+// ç®¡ç†ã—ã€é‡è¤‡ã™ã‚‹ã‚ªãƒ¼ãƒ—ãƒ³è¦æ±‚ã¯æ–°è¦ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’é–‹ã‹ãšæ—¢å­˜ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã¸
+// è»¢é€ã™ã‚‹ã€‚
 class InstanceManager : public QObject {
   Q_OBJECT
 
@@ -42,28 +42,28 @@ public:
   // to it / forward a request to it). `outPath` receives the XDTS path this
   // process should show, meaningful only for the Worker/Standalone roles.
   // Call once, right after QApplication is constructed.
-  // ƒRƒ}ƒ“ƒhƒ‰ƒCƒ“ˆø”‚©‚ç‚±‚ÌƒvƒƒZƒX‚Ì–ğŠ„‚ğ”»’è‚µA‘Î‰‚·‚éIPC‚Ì‰Šú‰»
-  // i•êŠÍ‚É‚È‚é^•êŠÍ‚ÖÚ‘±‚·‚é^•êŠÍ‚Ö—v‹‚ğ“]‘—‚·‚éj‚ğs‚¤BoutPath‚É‚Í
-  // ‚±‚ÌƒvƒƒZƒX‚ª•\¦‚·‚×‚«XDTSƒpƒX‚ª“ü‚éiWorker/Standalone‚Ìê‡‚Ì‚İ
-  // ˆÓ–¡‚ğ‚ÂjBQApplication\’z’¼Œã‚Éˆê“x‚¾‚¯ŒÄ‚Ño‚·‚±‚ÆB
+  // ã‚³ãƒãƒ³ãƒ‰ãƒ©ã‚¤ãƒ³å¼•æ•°ã‹ã‚‰ã“ã®ãƒ—ãƒ­ã‚»ã‚¹ã®å½¹å‰²ã‚’åˆ¤å®šã—ã€å¯¾å¿œã™ã‚‹IPCã®åˆæœŸåŒ–
+  // ï¼ˆæ¯è‰¦ã«ãªã‚‹ï¼æ¯è‰¦ã¸æ¥ç¶šã™ã‚‹ï¼æ¯è‰¦ã¸è¦æ±‚ã‚’è»¢é€ã™ã‚‹ï¼‰ã‚’è¡Œã†ã€‚outPathã«ã¯
+  // ã“ã®ãƒ—ãƒ­ã‚»ã‚¹ãŒè¡¨ç¤ºã™ã¹ãXDTSãƒ‘ã‚¹ãŒå…¥ã‚‹ï¼ˆWorker/Standaloneã®å ´åˆã®ã¿
+  // æ„å‘³ã‚’æŒã¤ï¼‰ã€‚QApplicationæ§‹ç¯‰ç›´å¾Œã«ä¸€åº¦ã ã‘å‘¼ã³å‡ºã™ã“ã¨ã€‚
   Role bootstrap(const QStringList& args, QString& outPath);
 
   // Re-registers this worker's currently open path(s) with the mothership
   // (a paired genga/douga sheet occupies two paths at once). No-op unless
   // this process's role is Worker. Call from MyWindow::onLoad() whenever the
   // user opens a different file in this window.
-  // ‚±‚Ìƒ[ƒJ[‚ªŒ»İŠJ‚¢‚Ä‚¢‚éƒpƒXiŒ´‰æ—“^“®‰æ—“‚ÌƒyƒAƒV[ƒg‚Ìê‡‚Í
-  // 2‚Âj‚ğ•êŠÍ‚ÖÄ“o˜^‚·‚éB–ğŠ„‚ªWorkerˆÈŠO‚Ìê‡‚Í‰½‚à‚µ‚È‚¢B
-  // ƒ†[ƒU[‚ª‚±‚ÌƒEƒBƒ“ƒhƒE‚Å•Ê‚Ìƒtƒ@ƒCƒ‹‚ğŠJ‚¢‚½Û‚ÉMyWindow::onLoad()
-  // ‚©‚çŒÄ‚Ño‚·B
+  // ã“ã®ãƒ¯ãƒ¼ã‚«ãƒ¼ãŒç¾åœ¨é–‹ã„ã¦ã„ã‚‹ãƒ‘ã‚¹ï¼ˆåŸç”»æ¬„ï¼å‹•ç”»æ¬„ã®ãƒšã‚¢ã‚·ãƒ¼ãƒˆã®å ´åˆã¯
+  // 2ã¤ï¼‰ã‚’æ¯è‰¦ã¸å†ç™»éŒ²ã™ã‚‹ã€‚å½¹å‰²ãŒWorkerä»¥å¤–ã®å ´åˆã¯ä½•ã‚‚ã—ãªã„ã€‚
+  // ãƒ¦ãƒ¼ã‚¶ãƒ¼ãŒã“ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã§åˆ¥ã®ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã„ãŸéš›ã«MyWindow::onLoad()
+  // ã‹ã‚‰å‘¼ã³å‡ºã™ã€‚
   void notifyPathChanged(const QStringList& paths);
 
   // Clears the CSP link if it currently points at this worker window.
   // No-op unless this process's role is Worker. Non-destructive (only
   // affects future CSP syncs), so callers need not confirm before calling.
-  // ‚±‚Ìƒ[ƒJ[ƒEƒBƒ“ƒhƒE‚ªCSP˜AŒg‚Ì•R‚Ã‚¯æ‚Å‚ ‚éê‡A‚»‚Ì•R‚Ã‚¯‚ğ
-  // ‰ğœ‚·‚éB–ğŠ„‚ªWorkerˆÈŠO‚Ìê‡‚Í‰½‚à‚µ‚È‚¢B”ñ”j‰ó“I‚È‘€ì
-  // iˆÈŒã‚ÌCSP“¯Šú‚É‚Ì‚İ‰e‹¿j‚È‚Ì‚ÅAŒÄ‚Ño‚µ‘O‚ÌŠm”F‚Í•s—vB
+  // ã“ã®ãƒ¯ãƒ¼ã‚«ãƒ¼ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒCSPé€£æºã®ç´ã¥ã‘å…ˆã§ã‚ã‚‹å ´åˆã€ãã®ç´ã¥ã‘ã‚’
+  // è§£é™¤ã™ã‚‹ã€‚å½¹å‰²ãŒWorkerä»¥å¤–ã®å ´åˆã¯ä½•ã‚‚ã—ãªã„ã€‚éç ´å£Šçš„ãªæ“ä½œ
+  // ï¼ˆä»¥å¾Œã®CSPåŒæœŸã«ã®ã¿å½±éŸ¿ï¼‰ãªã®ã§ã€å‘¼ã³å‡ºã—å‰ã®ç¢ºèªã¯ä¸è¦ã€‚
   void requestUnlink();
 
   // macOS only: Finder/`open` file-open requests for a file other than the
@@ -73,30 +73,30 @@ public:
   // a second process). Installed as an application-wide event filter by
   // main.cpp so it sees these regardless of which existing process (the
   // mothership or a worker) macOS happens to deliver them to.
-  // macOSê—p: ‹N“®‚É“n‚³‚ê‚½‚Ì‚Æ‚Í•Ê‚Ìƒtƒ@ƒCƒ‹‚É‘Î‚·‚éFinder/`open`‚Ì
-  // ƒI[ƒvƒ“—v‹‚ÍAV‚µ‚¢argv‚ğ‚ÂV‹KƒvƒƒZƒX‚Æ‚µ‚Ä‚Å‚Í‚È‚­AŠù‘¶‚Ì
-  // QApplicationƒCƒ“ƒXƒ^ƒ“ƒX‚Ö‚ÌQFileOpenEvent‚Æ‚µ‚Ä“Í‚­imacOS‚Ì
-  // Launch Services‚Íƒoƒ“ƒhƒ‹‚ğŠù‚ÉÀs’†‚Æ‚İ‚È‚µA2‚Â–Ú‚ÌƒvƒƒZƒX‚ğ
-  // ‹N“®‚µ‚È‚¢‚½‚ßjBmacOS‚ª‚Ç‚ÌƒvƒƒZƒXi•êŠÍ‚©ƒ[ƒJ[‚©j‚É‚±‚ê‚ğ
-  // ”z‘—‚·‚é‚©‚ÉŠÖ‚í‚ç‚¸ó‚¯æ‚ê‚é‚æ‚¤Amain.cpp‚©‚çƒAƒvƒŠƒP[ƒVƒ‡ƒ“
-  // ‘S‘Ì‚ÌƒCƒxƒ“ƒgƒtƒBƒ‹ƒ^‚Æ‚µ‚ÄƒCƒ“ƒXƒg[ƒ‹‚³‚ê‚éB
+  // macOSå°‚ç”¨: èµ·å‹•æ™‚ã«æ¸¡ã•ã‚ŒãŸã®ã¨ã¯åˆ¥ã®ãƒ•ã‚¡ã‚¤ãƒ«ã«å¯¾ã™ã‚‹Finder/`open`ã®
+  // ã‚ªãƒ¼ãƒ—ãƒ³è¦æ±‚ã¯ã€æ–°ã—ã„argvã‚’æŒã¤æ–°è¦ãƒ—ãƒ­ã‚»ã‚¹ã¨ã—ã¦ã§ã¯ãªãã€æ—¢å­˜ã®
+  // QApplicationã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã¸ã®QFileOpenEventã¨ã—ã¦å±Šãï¼ˆmacOSã®
+  // Launch Servicesã¯ãƒãƒ³ãƒ‰ãƒ«ã‚’æ—¢ã«å®Ÿè¡Œä¸­ã¨ã¿ãªã—ã€2ã¤ç›®ã®ãƒ—ãƒ­ã‚»ã‚¹ã‚’
+  // èµ·å‹•ã—ãªã„ãŸã‚ï¼‰ã€‚macOSãŒã©ã®ãƒ—ãƒ­ã‚»ã‚¹ï¼ˆæ¯è‰¦ã‹ãƒ¯ãƒ¼ã‚«ãƒ¼ã‹ï¼‰ã«ã“ã‚Œã‚’
+  // é…é€ã™ã‚‹ã‹ã«é–¢ã‚ã‚‰ãšå—ã‘å–ã‚Œã‚‹ã‚ˆã†ã€main.cppã‹ã‚‰ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³
+  // å…¨ä½“ã®ã‚¤ãƒ™ãƒ³ãƒˆãƒ•ã‚£ãƒ«ã‚¿ã¨ã—ã¦ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã•ã‚Œã‚‹ã€‚
   bool eventFilter(QObject* watched, QEvent* event) override;
 
 signals:
   // Worker role only: emitted when the mothership asks this window to
   // reload its XDTS data and come to the foreground, because another
   // launch requested the file already open here.
-  // Worker‘¤‚Å‚Ì‚İ”­‰Î‚·‚éB•Ê‚Ì‹N“®‚ª‚±‚ÌƒEƒBƒ“ƒhƒE‚ÅŠù‚ÉŠJ‚¢‚Ä‚¢‚é
-  // ƒtƒ@ƒCƒ‹‚ğ—v‹‚µ‚½‚½‚ßA•êŠÍ‚©‚çXDTSƒf[ƒ^‚ÌÄ“Ç‚İ‚İ‚Æ‘O–Ê‰»‚ğ
-  // w¦‚³‚ê‚½Û‚ÉƒVƒOƒiƒ‹‚³‚ê‚éB
+  // Workerå´ã§ã®ã¿ç™ºç«ã™ã‚‹ã€‚åˆ¥ã®èµ·å‹•ãŒã“ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã§æ—¢ã«é–‹ã„ã¦ã„ã‚‹
+  // ãƒ•ã‚¡ã‚¤ãƒ«ã‚’è¦æ±‚ã—ãŸãŸã‚ã€æ¯è‰¦ã‹ã‚‰XDTSãƒ‡ãƒ¼ã‚¿ã®å†èª­ã¿è¾¼ã¿ã¨å‰é¢åŒ–ã‚’
+  // æŒ‡ç¤ºã•ã‚ŒãŸéš›ã«ã‚·ã‚°ãƒŠãƒ«ã•ã‚Œã‚‹ã€‚
   void reloadAndActivateRequested();
 
   // Worker role only: emitted when the mothership reports that this
   // window's CSP link status changed (established, moved to another
   // window, or explicitly/implicitly unlinked).
-  // Worker‘¤‚Å‚Ì‚İ”­‰Î‚·‚éB‚±‚ÌƒEƒBƒ“ƒhƒE‚ÌCSP˜AŒg‚Ì•R‚Ã‚¯ó‘Ô‚ª•Ï‰»
-  // ‚µ‚½i¬—§E‘¼ƒEƒBƒ“ƒhƒE‚Ö‚ÌˆÚ“®E‰ğœ‚Ì‚¢‚¸‚ê‚©j‚±‚Æ‚ğ•êŠÍ‚©‚ç
-  // ’Ê’m‚³‚ê‚½Û‚ÉƒVƒOƒiƒ‹‚³‚ê‚éB
+  // Workerå´ã§ã®ã¿ç™ºç«ã™ã‚‹ã€‚ã“ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®CSPé€£æºã®ç´ã¥ã‘çŠ¶æ…‹ãŒå¤‰åŒ–
+  // ã—ãŸï¼ˆæˆç«‹ãƒ»ä»–ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã¸ã®ç§»å‹•ãƒ»è§£é™¤ã®ã„ãšã‚Œã‹ï¼‰ã“ã¨ã‚’æ¯è‰¦ã‹ã‚‰
+  // é€šçŸ¥ã•ã‚ŒãŸéš›ã«ã‚·ã‚°ãƒŠãƒ«ã•ã‚Œã‚‹ã€‚
   void cspLinkStatusChanged(bool linked);
 
 private slots:
@@ -129,17 +129,17 @@ private:
   // same fixed path and launches XDTS Viewer with that path as argv[1].
   // This is treated as a request to sync a real XDTS file (m_linkedDestPath)
   // rather than a request to open that fixed path directly.
-  // CLIP STUDIO PAINT˜AŒg: CSP‚Íí‚É“¯ˆê‚ÌŒÅ’èƒpƒX‚Ö‘‚«o‚µA‚»‚ÌƒpƒX‚ğ
-  // ˆø”‚ÉXDTS Viewer‚ğ‹N“®‚·‚éB‚±‚ê‚ğŒÅ’èƒpƒX©‘Ì‚ğŠJ‚­—v‹‚Æ‚µ‚Ä‚Å‚Í‚È‚­A
-  // À‘Ì‚Ì‚ ‚éXDTSƒtƒ@ƒCƒ‹im_linkedDestPathj‚ğ“¯Šú‚·‚é—v‹‚Æ‚µ‚Äˆµ‚¤B
+  // CLIP STUDIO PAINTé€£æº: CSPã¯å¸¸ã«åŒä¸€ã®å›ºå®šãƒ‘ã‚¹ã¸æ›¸ãå‡ºã—ã€ãã®ãƒ‘ã‚¹ã‚’
+  // å¼•æ•°ã«XDTS Viewerã‚’èµ·å‹•ã™ã‚‹ã€‚ã“ã‚Œã‚’å›ºå®šãƒ‘ã‚¹è‡ªä½“ã‚’é–‹ãè¦æ±‚ã¨ã—ã¦ã§ã¯ãªãã€
+  // å®Ÿä½“ã®ã‚ã‚‹XDTSãƒ•ã‚¡ã‚¤ãƒ«ï¼ˆm_linkedDestPathï¼‰ã‚’åŒæœŸã™ã‚‹è¦æ±‚ã¨ã—ã¦æ‰±ã†ã€‚
   bool isCspExchangePath(const QString& path) const;
   void handleCspSyncRequest(const QString& animationXdtsPath);
   // destPath is taken by value (not const&): callers sometimes pass
   // m_linkedDestPath itself, and this function reassigns m_linkedDestPath
   // partway through, so a reference parameter would alias it.
-  // destPath‚Í’l“n‚µiconstQÆ‚Å‚Í‚È‚¢j: ŒÄ‚Ño‚µŒ³‚ªm_linkedDestPath
-  // ©g‚ğ“n‚·‚±‚Æ‚ª‚ ‚èA–{ŠÖ”‚Ì“r’†‚Åm_linkedDestPath‚ğÄ‘ã“ü‚·‚é
-  // ‚½‚ßAQÆ“n‚µ‚¾‚ÆƒGƒCƒŠƒAƒVƒ“ƒO‚ª”­¶‚µ‚Ä‚µ‚Ü‚¤B
+  // destPathã¯å€¤æ¸¡ã—ï¼ˆconstå‚ç…§ã§ã¯ãªã„ï¼‰: å‘¼ã³å‡ºã—å…ƒãŒm_linkedDestPath
+  // è‡ªèº«ã‚’æ¸¡ã™ã“ã¨ãŒã‚ã‚Šã€æœ¬é–¢æ•°ã®é€”ä¸­ã§m_linkedDestPathã‚’å†ä»£å…¥ã™ã‚‹
+  // ãŸã‚ã€å‚ç…§æ¸¡ã—ã ã¨ã‚¨ã‚¤ãƒªã‚¢ã‚·ãƒ³ã‚°ãŒç™ºç”Ÿã—ã¦ã—ã¾ã†ã€‚
   void performCspSync(QString destPath, const QString& animationXdtsPath);
   bool getXdtsMetadata(const QString& path, int& layerCount,
                        int& duration) const;
@@ -165,20 +165,20 @@ private:
   // "is there an active link" signal (a plain pointer check, kept in sync
   // eagerly on link/unlink/disconnect) -- m_linkedDestPath is only for
   // display and metadata comparison.
-  // CLIP STUDIO PAINT˜AŒg: CSP‚Ì‘‚«o‚µ‚ÉŒ»İ•R‚Ã‚¢‚Ä‚¢‚éXDTSƒtƒ@ƒCƒ‹‚Ì
-  // ³‹K‰»ƒpƒX‚ÆA‚»‚ê‚ğŠ—L‚·‚éƒ[ƒJ[‚Ìƒ\ƒPƒbƒgi–¢•R‚Ã‚¯‚È‚çnullptrjB
-  // uŒ»İ•R‚Ã‚¯’†‚©v‚Ì”»’è‚Ím_linkedWorkerSocket‚Ì’Pƒ‚Èƒ|ƒCƒ“ƒ^”»’è‚ğ
-  // ³‚Æ‚µi•R‚Ã‚¯^‰ğœ^Ø’f‚Ì‚½‚Ñ‚É‘¦XV‚·‚éjAm_linkedDestPath‚Í
-  // •\¦‚Æƒƒ^ƒf[ƒ^”äŠr‚Ì‚½‚ß‚¾‚¯‚Ég‚¤B
+  // CLIP STUDIO PAINTé€£æº: CSPã®æ›¸ãå‡ºã—ã«ç¾åœ¨ç´ã¥ã„ã¦ã„ã‚‹XDTSãƒ•ã‚¡ã‚¤ãƒ«ã®
+  // æ­£è¦åŒ–ãƒ‘ã‚¹ã¨ã€ãã‚Œã‚’æ‰€æœ‰ã™ã‚‹ãƒ¯ãƒ¼ã‚«ãƒ¼ã®ã‚½ã‚±ãƒƒãƒˆï¼ˆæœªç´ã¥ã‘ãªã‚‰nullptrï¼‰ã€‚
+  // ã€Œç¾åœ¨ç´ã¥ã‘ä¸­ã‹ã€ã®åˆ¤å®šã¯m_linkedWorkerSocketã®å˜ç´”ãªãƒã‚¤ãƒ³ã‚¿åˆ¤å®šã‚’
+  // æ­£ã¨ã—ï¼ˆç´ã¥ã‘ï¼è§£é™¤ï¼åˆ‡æ–­ã®ãŸã³ã«å³æ™‚æ›´æ–°ã™ã‚‹ï¼‰ã€m_linkedDestPathã¯
+  // è¡¨ç¤ºã¨ãƒ¡ã‚¿ãƒ‡ãƒ¼ã‚¿æ¯”è¼ƒã®ãŸã‚ã ã‘ã«ä½¿ã†ã€‚
   QString m_linkedDestPath;
   QLocalSocket* m_linkedWorkerSocket = nullptr;
 
   // Whether this mothership has ever spawned a worker process. Used only
   // by startMothership() to detect the "initial request ended with nothing
   // to manage" case (see the comment there).
-  // ‚±‚Ì•êŠÍ‚ªƒ[ƒJ[ƒvƒƒZƒX‚ğˆê“x‚Å‚à‹N“®‚µ‚½‚©‚Ç‚¤‚©BstartMothership()
-  // ‚ÅuÅ‰‚Ì—v‹‚ªŠÇ—‘ÎÛ‚È‚µ‚ÅI‚í‚Á‚½vê‡‚ÌŒŸo‚Ì‚İ‚Ég‚¤
-  // iÚ×‚Í‚»‚¿‚ç‚ÌƒRƒƒ“ƒg‚ğQÆjB
+  // ã“ã®æ¯è‰¦ãŒãƒ¯ãƒ¼ã‚«ãƒ¼ãƒ—ãƒ­ã‚»ã‚¹ã‚’ä¸€åº¦ã§ã‚‚èµ·å‹•ã—ãŸã‹ã©ã†ã‹ã€‚startMothership()
+  // ã§ã€Œæœ€åˆã®è¦æ±‚ãŒç®¡ç†å¯¾è±¡ãªã—ã§çµ‚ã‚ã£ãŸã€å ´åˆã®æ¤œå‡ºã®ã¿ã«ä½¿ã†
+  // ï¼ˆè©³ç´°ã¯ãã¡ã‚‰ã®ã‚³ãƒ¡ãƒ³ãƒˆã‚’å‚ç…§ï¼‰ã€‚
   bool m_spawnedAnyWorker = false;
 };
 

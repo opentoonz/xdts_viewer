@@ -79,7 +79,7 @@ class MixupKeyDialog : public QDialog {
 
   QMap<ExportArea, MixupTable*> m_tables;
 
-  // キーフレームが原画、動画で異なる場合用
+  // 繧ｭ繝ｼ繝輔Ξ繝ｼ繝縺悟次逕ｻ縲∝虚逕ｻ縺ｧ逡ｰ縺ｪ繧句ｴ蜷育畑
   QCheckBox* m_shareKeysCheckbox;
   QStackedWidget* m_tableStack;
   QTabBar* m_tableTab;
