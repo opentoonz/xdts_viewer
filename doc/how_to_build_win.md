@@ -1,7 +1,7 @@
 
 # Building on Windows
 
-This software can be built using Visual Studio 2022 and Qt 5.15
+This software can be built using Visual Studio 2022 and Qt 6.12
 
 ## Required Software
 
@@ -11,24 +11,21 @@ This software can be built using Visual Studio 2022 and Qt 5.15
 
 ### CMake
 - https://cmake.org/download/
-- This will be used to create the `MSVC 2022` project file.
+- This will be used to create the `MSVC 2022` project file (3.22 or later).
 
 ### Qt
 - https://www.qt.io/download-open-source/
 - Qt is a cross-platform GUI framework.
-- Install Qt 5.15.2 64-bit version with the [Qt Online Installer for Windows](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe).
-
-#### Customized Qt v5.15.2 with WinTab support
-- The customized Qt5.15.2 are made with cherry-picking the WinTab feature to be officially introduced from 6.0.
-- You can build OT with WinTab support by using the prebuilt package of the customized version of Qt for MSVC2019-x64 provided [here](https://github.com/shun-iwasawa/qt5/releases/tag/v5.15.2_wintab).
+- Install Qt 6.12 (6.12.1 or later) with the Qt Online Installer. Select the following components:
+  - MSVC 2022 64-bit
+  - Qt Image Formats, under Additional Libraries (needed to load TIFF, TGA, WebP and other images)
+- XDTS Viewer uses the WinTab API for pen tablet input. The official Qt 6 supports switching to it, so no customized Qt is needed.
 
 ## Acquiring the Source Code
 - Note: You can also perform these next commands with Github for Desktop client.
 - Clone the base repository.
 - Throughout the explanation `$xdts_viewer` will represent the root for the base repository.
-- Visual Studio cannot recognize UTF-8 without BOM source code properly. Furthermore, since the endline character is represented with only the LF character, one line comments in Japanese will often cause the following line to be treated as a comment by `MSVS` as well.
-- In order to prevent this, please change the following setting in git so that it will preserve the proper endline characters:
-- `git config core.safecrlf true`
+- The source code is UTF-8 without BOM. The CMake settings tell Visual Studio so (`/utf-8`).
 
 ### Using CMake to Create a Visual Studio Project
 - Launch CMake
@@ -38,7 +35,7 @@ This software can be built using Visual Studio 2022 and Qt 5.15
   - If the build directory is in the git repository, be sure to add the directory to .gitignore
   - If the build directory is different from the one above, be sure to change to the specified directory where appropriate below.
 - Click on Configure and select the version of Visual Studio you are using.
-  - If Qt was installed to a directory other than the default, and the error Specify QTDIR properly appears, navigate to the `QTDIR` install folder and specify the path to `msvc2019_64`. Rerun Configure.
+  - If Qt was installed to a directory other than the default, and the error Specify QTDIR properly appears, navigate to the `QTDIR` install folder and specify the path to `msvc2022_64`. Rerun Configure.
   - If red lines appear in the bottom box, you can safely ignore them.
 - Click Generate
 - Should the CMakeLists.txt file change, such as during automatic build cleanup, there is no need to rerun CMake.
@@ -52,7 +49,7 @@ This software can be built using Visual Studio 2022 and Qt 5.15
 ### Setting Up the Program's Path
 1. Copy the entire contents of `$xdts_viewer/build/Release` to an appropriate folder.
 
-1. Open a Command Prompt and navigate to `QTDIR/msvc2015_64/bin`. Run the Qt program `windeployqt.exe` with the path for `xdts_viewer.exe` as an argument. (Another way to do this is navigate to the exe that was created in your Release folder and drag and drop the IwaWarper.exe on top of the windeployqt.exe This will automatically generate the QT files and folders you will need.)
+1. Open a Command Prompt and navigate to `QTDIR/bin`. Run the Qt program `windeployqt.exe` with the path for `xdts_viewer.exe` as an argument. (Another way to do this is navigate to the exe that was created in your Release folder and drag and drop the IwaWarper.exe on top of the windeployqt.exe This will automatically generate the QT files and folders you will need.)
     - The necessary Qt library files should be in the same folder as `xdts_viewer.exe`
   
 ### Copying the resource folder

@@ -5,9 +5,11 @@
 
 - git
 - brew
-- Xcode
-- cmake (3.2.2 or later)
-- Qt 5.x (5.15 or later)
+- Xcode (16 or later)
+- cmake (3.22 or later)
+- Qt 6.12 (6.12.1 or later)
+
+The built application requires macOS 15 or later.
 
 ## Building on macOS
 
@@ -33,12 +35,12 @@ $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/
 
 In a Terminal window, execute the following statements:
 ```
-$ brew install cmake qt@5
+$ brew install cmake
 ```
 
-NOTE: This will install the latest version of QT v5.x which may not be compatible with older OS versions.
+### Install Qt
 
-If you cannot use the most recent version, download the online installer from https://www.qt.io/download and install the appropriate `macOS` version (min 5.9.2). 
+Download the Qt Online Installer from https://www.qt.io/download-open-source/ and install `macOS` of Qt 6.12, and Qt Image Formats under Additional Libraries. The steps below assume that Qt is installed in `~/Qt`.
 
 ### Set up the repository
 
@@ -61,15 +63,14 @@ $ cd build
 
 To build from command line, do the following:
 ```
-$ cmake ../sources -DQTDIR='/usr/local/opt/qt@5'  #replace QT path with your installed QT version#
+$ cmake ../sources -DQTDIR="$HOME/Qt/6.12.1/macos"  #replace QT path with your installed QT version#
 $ make
 ```
-- If you downloaded the QT installer and installed to `/Users/yourlogin/Qt` instead of by using homebrew, your lib path may look something like this: `~/Qt/5.15.2/clang_64` or `~/Qt/5.15.2/clang_32`
 
 To build using Xcode, do the following:
 ```
 $ sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
-$ cmake -G Xcode ../sources -B. -DQTDIR='/usr/local/opt/qt@5' -DWITH_TRANSLATION=OFF   #replace QT path with your installed QT version#
+$ cmake -G Xcode ../sources -B. -DQTDIR="$HOME/Qt/6.12.1/macos" -DWITH_TRANSLATION=OFF   #replace QT path with your installed QT version#
 ```
 - Note that the option `-DWITH_TRANSLATION=OFF` is needed to avoid error when using XCode 12+ which does not allow to add the same source to multiple targets.
 - Open Xcode app and open project /Users/yourlogin/Documents/xdts_viewer/build/xdts_viewer.xcodeproj
@@ -83,7 +84,7 @@ Side note: If you want the option to build by command line and Xcode, create a s
 
 ```
 $ cd build #or build/Release or build/Debug, where xdts_viewer.app has generated#
-$ /usr/local/opt/qt@5/bin/macdeployqt xdts_viewer.app -verbose=1 -always-overwrite
+$ ~/Qt/6.12.1/macos/bin/macdeployqt xdts_viewer.app -verbose=1 -always-overwrite
 ```
 - The necessary Qt library files should be in the same folder as IwaWarper binary.
     
