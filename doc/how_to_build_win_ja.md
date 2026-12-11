@@ -1,6 +1,6 @@
 # ビルド手順（Windows）
 
-Visual Studio 2022 と Qt 5.15 でビルドできることを確認しています。
+Visual Studio 2022 と Qt 6.12 でビルドできることを確認しています。
 
 ## 必要なソフトウェアの導入
 
@@ -10,24 +10,20 @@ Visual Studio 2022 と Qt 5.15 でビルドできることを確認していま�
 
 ### CMake
 - https://cmake.org/download/
-- Visual Studio 用のプロジェクトファイルの生成に使用します
+- Visual Studio 用のプロジェクトファイルの生成に使用します（3.22 以降）
 
 ### Qt
 - https://www.qt.io/download-open-source/
 - クロスプラットフォームの GUI フレームワークです
-- 上記の URL から以下のファイルをダウンロードして Qt 5.15 (64 ビット版) を適当なフォルダにインストールします
-  - [Qt Online Installer for Windows](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe)
-
-#### WinTabサポート付きカスタマイズ版 Qt5.15.2
-- Qtは5.12以降Windows Ink APIをネイティブで使用しています。5.9まで使用されていたWinTab APIとはタブレットの挙動が異なり、それによる不具合が報告されています。
-- そこで、公式には6.0から導入されるWinTab APIへの切り替え機能をcherry-pickしたカスタマイズ版の5.15.2を頒布しています。
-- MSVC2019-x64向けのビルド済みパッケージは [こちら](https://github.com/shun-iwasawa/qt5/releases/tag/v5.15.2_wintab) から入手できます。
+- 上記の URL から Qt Online Installer をダウンロードし、Qt 6.12 (6.12.1 以降) を適当なフォルダにインストールします。次の項目を選択してください
+  - MSVC 2022 64-bit
+  - Additional Libraries の Qt Image Formats（TIFF、TGA、WebP などの画像の読み込みに必要です）
+- XDTS Viewer はペンタブレットの入力に WinTab API を使用します。Qt 6 は公式版でこの切り替えに対応しているため、カスタマイズ版の Qt は不要です
 
 ## ソースコードの取得
 - 本リポジトリを `git clone` します
 - 以下の説明中の `$xdts_viewer` は、本リポジトリの root を表します
-- Visual Studio は BOM の無い UTF-8 のソースコードを正しく認識できず、改行コードが LF で、1行コメントの末尾が日本語の場合に、改行が無視されて次の行もコメントとして扱われる問題があるため、Git に下記の設定をして改行コードを CRLF に変換すると良いでしょう
-  - `git config core.safecrlf true`
+- ソースコードは BOM の無い UTF-8 です。Visual Studio には CMake の設定（`/utf-8`）で指定しています
 
 ## ビルド
 
@@ -39,7 +35,7 @@ Visual Studio 2022 と Qt 5.15 でビルドできることを確認していま�
   - チェックアウトしたフォルダ内に作成する場合は、buildから開始するフォルダ名にするとgitから無視されます
   - ビルド先を変更した場合は、以下の説明を適宜読み替えてください
 4. Configure をクリックして、 Visual Studio 17 2022 Win64 を選択します
-5. Qt のインストール先がデフォルトではない場合、 `Specify QTDIR properly` というエラーが表示されるので、 `QTDIR` に Qt5 をインストールしたパスを指定します
+5. Qt のインストール先がデフォルトではない場合、 `Specify QTDIR properly` というエラーが表示されるので、 `QTDIR` に Qt 6 の `msvc2022_64` フォルダのパスを指定します
 6. Generate をクリック
     - CMakeLists.txt に変更があった場合は、ビルド時に自動的に処理が走るので、以降は CMake を直接使用する必要はありません
 

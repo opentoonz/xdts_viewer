@@ -12,13 +12,62 @@
 #include <QScreen>
 
 #ifndef __MACOS__
-#include <QtPlatformHeaders/QWindowsWindowFunctions>
+#include <QStyleFactory>
+#include <QStyleHints>
+// private header for QWindowsApplication::setWinTabEnabled()
+// QWindowsApplication::setWinTabEnabled() のためのprivateヘッダ
+#include <QtGui/private/qguiapplication_p.h>
+#include <windows.h>
+#endif
+//-----------------------------------------------------------------------------
+
+#ifndef __MACOS__
+namespace {
+// Qt 5 used the Windows default GUI font (e.g. MS UI Gothic on Japanese
+// systems) while Qt 6 uses another one. Set the same font as Qt 5 did.
+// Qt 5はWindowsの既定GUIフォント（日本語環境ではMS UI Gothic）を使っていたが、
+// Qt 6は別のフォントになる。Qt 5と同じフォントを設定する。
+void setQt5DefaultFont(QApplication& a) {
+  LOGFONTW lf;
+  if (!GetObjectW(GetStockObject(DEFAULT_GUI_FONT), sizeof(lf), &lf)) return;
+  QString family = QString::fromWCharArray(lf.lfFaceName);
+  if (family == "MS Shell Dlg") family = "MS Shell Dlg 2";
+  HDC dc  = GetDC(nullptr);
+  int dpi = GetDeviceCaps(dc, LOGPIXELSY);
+  ReleaseDC(nullptr, dc);
+
+  // setFont() without a class name resets the fonts of these classes, so keep
+  // and restore them.
+  // クラス名なしのsetFont()はクラスごとのフォントも消すため、退避して戻す。
+  const char* classes[] = {"QMenu", "QMenuBar", "QMessageBox", "QTipLabel",
+                           "QAbstractItemView"};
+  QList<QFont> classFonts;
+  for (auto name : classes) classFonts.append(QApplication::font(name));
+  a.setFont(QFont(family, qRound(qAbs(lf.lfHeight) * 72.0 / dpi)));
+  for (int i = 0; i < classFonts.size(); i++)
+    a.setFont(classFonts[i], classes[i]);
+}
+}  // namespace
 #endif
 //-----------------------------------------------------------------------------
 
 int main(int argc, char* argv[]) {
-  QGuiApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
+  // Qt 6 always enables high DPI scaling. Round the scale factor to an integer
+  // as Qt 5 did, to keep the same appearance.
+  // Qt 6は常に高DPIスケーリングが有効。見た目を保つため、Qt 5と同様に
+  // 拡大率を整数に丸める。
+  QGuiApplication::setHighDpiScaleFactorRoundingPolicy(
+      Qt::HighDpiScaleFactorRoundingPolicy::Round);
   QApplication a(argc, argv);
+#ifndef __MACOS__
+  // Keep the appearance of the Qt 5 version on Windows: Qt 6 would otherwise
+  // use the Windows 11 style and follow the system dark mode.
+  // WindowsではQt 5版の見た目を維持する。指定しないとQt 6はWindows 11の
+  // スタイルになり、システムのダークモードにも追従する。
+  a.styleHints()->setColorScheme(Qt::ColorScheme::Light);
+  a.setStyle(QStyleFactory::create("windowsvista"));
+  setQt5DefaultFont(a);
+#endif
   a.setApplicationName("XDTS Viewer");
   a.setApplicationVersion("1.3.0");
 
@@ -35,8 +84,8 @@ int main(int argc, char* argv[]) {
     QString qmFileName = QString("XDTS_Viewer_%1").arg(lang);
     if (QDir(PathUtils::getTranslationFolderPath())
             .exists(qmFileName + ".qm")) {
-      tra.load(qmFileName, PathUtils::getTranslationFolderPath());
-      a.installTranslator(&tra);
+      if (tra.load(qmFileName, PathUtils::getTranslationFolderPath()))
+        a.installTranslator(&tra);
     }
   }
 
@@ -75,7 +124,11 @@ int main(int argc, char* argv[]) {
   MyParams::instance()->initStamps();
 
 #ifndef __MACOS__
-  QWindowsWindowFunctions::setWinTabEnabled(true);
+  // Wacom recommends WinTab over Windows Ink.
+  // WacomはWindows InkよりWinTabを推奨している。
+  if (auto windowsApp =
+          a.nativeInterface<QNativeInterface::Private::QWindowsApplication>())
+    windowsApp->setWinTabEnabled(true);
 #endif
 
   if (!initialPath.isEmpty())

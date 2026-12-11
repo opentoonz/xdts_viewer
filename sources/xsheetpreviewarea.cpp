@@ -4,6 +4,7 @@
 #include "tool.h"
 
 #include <QPainterPath>
+#include <QRegularExpression>
 #include <QSettings>
 #include <QMouseEvent>
 #include <QScrollBar>
@@ -274,14 +275,14 @@ void doDrawText(QPainter& p, const QString& str, const QRect rect) {
   QFontMetrics fm(p.font());
   int spaceWidth = fm.boundingRect('A').width();
   // check if spaces can be iserted between letters
-  int textWidth = fm.boundingRect(str).width() + spaceWidth * (str.count() - 1);
+  int textWidth = fm.boundingRect(str).width() + spaceWidth * (str.size() - 1);
   if (rect.width() - spaceWidth * 2 <= textWidth) {
     p.drawText(rect, Qt::AlignCenter, str);
     return;
   }
   // check if spaces can be doubled
   int textWidth_s2 =
-      fm.boundingRect(str).width() + spaceWidth * 2 * (str.count() - 1);
+      fm.boundingRect(str).width() + spaceWidth * 2 * (str.size() - 1);
   if (rect.width() - spaceWidth * 4 > textWidth_s2) textWidth = textWidth_s2;
   QRect textRect(rect.center().x() - textWidth / 2, rect.y(), textWidth,
                  rect.height());
@@ -1346,7 +1347,7 @@ int XSheetPDFTemplate::param(const std::string& id, int defaultValue) {
     // 列数が多い方
     int colsInScene = 0;
     for (auto area : m_columns.keys())
-      colsInScene = std::max(colsInScene, m_columns[area].size());
+      colsInScene = std::max(colsInScene, (int)m_columns[area].size());
 
     // 表示エリアを拡張する。ファイル名のサフィックスやExport Areaに関わらず、
     // 一方しかデータが無くても両方拡張する。
@@ -1403,13 +1404,15 @@ XSheetPDFTemplate::XSheetPDFTemplate(
     const QMap<ExportArea, ColumnsData>& columns, const int duration)
     : m_columns(), m_duration(duration), m_useExtraColumns(false) {
   // ここでスキップするレベル名の条件に照らし合わせて登録する
-  QList<QRegExp> conditions;
+  QList<QRegularExpression> conditions;
   QStringList condStrList =
       MyParams::instance()->skippedLevelNames().split(";", Qt::SkipEmptyParts);
   for (auto condStr : condStrList) {
-    QRegExp regExp(condStr);
-    regExp.setPatternSyntax(QRegExp::Wildcard);
-    conditions.append(regExp);
+    // Match the whole name; '*' also matches '/'.
+    // 名前全体で照合する。'*' は '/' にも一致する。
+    conditions.append(
+        QRegularExpression(QRegularExpression::wildcardToRegularExpression(
+            condStr, QRegularExpression::NonPathWildcardConversion)));
   }
   m_longestDuration = duration;
   // 全ての条件を突破したものだけ登録
@@ -1419,7 +1422,7 @@ XSheetPDFTemplate::XSheetPDFTemplate(
     for (auto column : originalData) {
       bool skipThis = false;
       for (auto condition : conditions) {
-        if (condition.exactMatch(column.name)) {
+        if (condition.match(column.name).hasMatch()) {
           skipThis = true;
           break;
         }
@@ -1439,7 +1442,8 @@ XSheetPDFTemplate::XSheetPDFTemplate(
 
         displayData.append(column);
 
-        m_longestDuration = std::max(m_longestDuration, column.cells.size());
+        m_longestDuration =
+            std::max(m_longestDuration, (int)column.cells.size());
       }
     }
     m_columns.insert(area, displayData);
@@ -1484,7 +1488,7 @@ void XSheetPDFTemplate::setInfo(const XSheetPDFFormatInfo& info) {
     // 列数が多い方
     int colsInScene = 0;
     for (auto area : m_columns.keys()) {
-      colsInScene = std::max(colsInScene, m_columns[area].size());
+      colsInScene = std::max(colsInScene, (int)m_columns[area].size());
     }
 
     int colsInPage    = param(CellsColAmount);
@@ -1892,8 +1896,8 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
     if (m_dataRects.contains(Data_Memo) && !m_info.memoText.isEmpty() &&
         framePage == 0) {
       // define the preferable font size
-      int lines =
-          std::max(m_info.memoText.count("\n") + 1, param(MemoLinesAmount));
+      int lines       = std::max((int)m_info.memoText.count("\n") + 1,
+                                 param(MemoLinesAmount));
       int lineSpacing = m_dataRects.value(Data_Memo).height() / lines;
       int pixelSize   = lineSpacing;
       while (1) {
@@ -2065,7 +2069,7 @@ int XSheetPDFTemplate::parallelPageCount() {
   int colsInScene = 0;
   for (auto area : m_columns.keys()) {
     colsInPage  = std::min(colsInPage, columnsInPage(area));
-    colsInScene = std::max(colsInScene, m_columns[area].size());
+    colsInScene = std::max(colsInScene, (int)m_columns[area].size());
   }
 
   int ret = colsInScene / colsInPage;
@@ -2399,7 +2403,7 @@ void XSheetPDFTemplate::checkRepeatColumns() {
                 SYMBOL_NULL_CELL) {  // 「×止メ」という書き方はしない
           repeatInfos.append(
               {0, 1,
-               dumpCells.size()});  // repeatChunkLengthが1なのは止メの場合のみ
+               (int)dumpCells.size()});  // repeatChunkLengthが1なのは止メの場合のみ
           repeatColumnsInfo.insert(cId, repeatInfos);
         }
         continue;  // 次のcIdへ
@@ -2538,7 +2542,7 @@ void XSheetPDFTemplate::checkSkippedDrawings() {
     // 各セル名について
     for (auto colName : frameLists.keys()) {
       // 番号順にソート
-      QList<int> numbers = frameLists.value(colName).toList();
+      QList<int> numbers = frameLists.value(colName).values();
       std::sort(numbers.begin(), numbers.end());
       // 数字が1個以下ならcontinue
       if (numbers.isEmpty()) continue;
@@ -2783,7 +2787,7 @@ void XsheetPdfPreviewPane::computeScaledScribblePixmap() {
 void XsheetPdfPreviewPane::mousePressEvent(QMouseEvent* e) {
   MyParams::instance()->setBusy(true);
   if (m_isTablet) return;
-  m_mousePos = e->localPos();
+  m_mousePos = e->position();
 
   if (e->button() == Qt::LeftButton) {
     MyParams::instance()->currentTool()->onPress(m_mousePos, e->modifiers());
@@ -2795,28 +2799,28 @@ void XsheetPdfPreviewPane::mousePressEvent(QMouseEvent* e) {
 void XsheetPdfPreviewPane::mouseMoveEvent(QMouseEvent* e) {
   if ((e->buttons() & Qt::LeftButton) && m_scribbling) {
     if (!m_isTablet) {
-      MyParams::instance()->currentTool()->onDrag(m_mousePos, e->localPos(),
+      MyParams::instance()->currentTool()->onDrag(m_mousePos, e->position(),
                                                   e->modifiers());
-      // m_pane->drawLine(m_mousePos, e->localPos());
-      m_mousePos = e->localPos();
+      // m_pane->drawLine(m_mousePos, e->position());
+      m_mousePos = e->position();
     }
   } else if (e->buttons() & Qt::MiddleButton) {
-    QPointF d = m_mousePos - e->localPos();
+    QPointF d = m_mousePos - e->position();
     m_area->horizontalScrollBar()->setValue(
         m_area->horizontalScrollBar()->value() + (int)d.x());
     m_area->verticalScrollBar()->setValue(m_area->verticalScrollBar()->value() +
                                           (int)d.y());
-    m_mousePos = e->localPos() + d;
+    m_mousePos = e->position() + d;
   } else if (e->buttons() == Qt::NoButton) {
     if (!m_isTablet) {
-      m_mousePos = e->localPos();
+      m_mousePos = e->position();
     }
     MyParams::instance()->currentTool()->onMove(m_mousePos);
     // the canvas is invalidated when the slider moves
     if (!m_isCanvasValid && !m_scribbling) updateCanvas();
   }
   update();
-  // update(QRectF(m_mousePos, e->localPos()).toRect().normalized());
+  // update(QRectF(m_mousePos, e->position()).toRect().normalized());
 }
 
 void XsheetPdfPreviewPane::mouseReleaseEvent(QMouseEvent* e) {
@@ -2827,8 +2831,8 @@ void XsheetPdfPreviewPane::mouseReleaseEvent(QMouseEvent* e) {
   }
   if (m_isTablet) return;
   if ((e->button() == Qt::LeftButton) && m_scribbling) {
-    // m_pane->drawLine(m_mousePos, e->localPos());
-    MyParams::instance()->currentTool()->onRelease(e->localPos(), m_canvasImage,
+    // m_pane->drawLine(m_mousePos, e->position());
+    MyParams::instance()->currentTool()->onRelease(e->position(), m_canvasImage,
                                                    m_canvasPos);
 
     m_scribbling = false;
@@ -2846,7 +2850,7 @@ void XsheetPdfPreviewPane::tabletEvent(QTabletEvent* event) {
       // std::cout << "tablet left m_mousePos = " << m_mousePos.x() << ", " <<
       // m_mousePos.y() <<
       // std::endl;//ここの値がただしく更新されないようだ？？？
-      MyParams::instance()->currentTool()->onPress(event->posF(),
+      MyParams::instance()->currentTool()->onPress(event->position(),
                                                    event->modifiers());
       m_scribbling      = true;
       m_isTablet        = true;
@@ -2859,7 +2863,7 @@ void XsheetPdfPreviewPane::tabletEvent(QTabletEvent* event) {
   case QEvent::TabletRelease: {
     if (event->button() == Qt::LeftButton) {
       MyParams::instance()->currentTool()->onRelease(
-          event->posF(), m_canvasImage, m_canvasPos);
+          event->position(), m_canvasImage, m_canvasPos);
       m_scribbling = false;
       m_isTablet   = false;
       event->accept();
@@ -2868,17 +2872,17 @@ void XsheetPdfPreviewPane::tabletEvent(QTabletEvent* event) {
   } break;
   case QEvent::TabletMove: {
     if (tabletJustTouched) {
-      m_mousePos        = event->posF();
+      m_mousePos        = event->position();
       tabletJustTouched = false;
       return;
     }
     if ((event->buttons() & Qt::LeftButton) && m_scribbling) {
       MyParams::instance()->currentTool()->onDrag(
-          m_mousePos, event->posF(), event->modifiers(), event->pressure());
+          m_mousePos, event->position(), event->modifiers(), event->pressure());
       // m_pane->drawLine(m_mousePos, event->posF(), event->pressure());
       event->accept();
     }
-    m_mousePos = event->posF();
+    m_mousePos = event->position();
   } break;
   default:
     event->ignore();
@@ -2890,7 +2894,7 @@ void XsheetPdfPreviewPane::leaveEvent(QEvent* event) {
   setCursor(Qt::ArrowCursor);
 }
 
-void XsheetPdfPreviewPane::enterEvent(QEvent* event) {
+void XsheetPdfPreviewPane::enterEvent(QEnterEvent* event) {
   MyParams::instance()->currentTool()->onEnter();
 }
 
