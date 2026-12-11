@@ -135,7 +135,7 @@ MyWindow::MyWindow()
 
   QWidget* container      = new QWidget(this);
   QHBoxLayout* prevBtnLay = new QHBoxLayout();
-  prevBtnLay->setMargin(0);
+  prevBtnLay->setContentsMargins(0, 0, 0, 0);
   prevBtnLay->setSpacing(0);
   {
     prevBtnLay->addWidget(m_prev, 0);
@@ -357,7 +357,7 @@ MyWindow::MyWindow()
 
   QWidget* central    = new QWidget(this);
   QVBoxLayout* layout = new QVBoxLayout();
-  layout->setMargin(0);
+  layout->setContentsMargins(0, 0, 0, 0);
   layout->setSpacing(0);
   {
     layout->addWidget(toolBar, 0);
@@ -1164,12 +1164,15 @@ void MyWindow::onExport() {
     }
   }
 
-  std::vector<QString> buttons = {tr("OK"), tr("Open containing folder")};
-  int ret = QMessageBox::information(this, tr("Export Images"),
-                                     tr("Xsheet images are exported properly."),
-                                     buttons[0], buttons[1]);
+  QMessageBox box(QMessageBox::Information, tr("Export Images"),
+                  tr("Xsheet images are exported properly."),
+                  QMessageBox::NoButton, this);
+  box.addButton(tr("OK"), QMessageBox::AcceptRole);
+  QPushButton* openButton =
+      box.addButton(tr("Open containing folder"), QMessageBox::ActionRole);
+  box.exec();
 
-  if (ret == 1) {
+  if (box.clickedButton() == openButton) {
     QString dirPath = QFileInfo(fileName).absoluteDir().path();
     QDesktopServices::openUrl(QUrl::fromLocalFile(dirPath));
   }

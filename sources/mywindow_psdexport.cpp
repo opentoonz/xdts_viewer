@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <QFileInfo>
 #include <QMessageBox>
+#include <QPushButton>
 #include <QDir>
 
 #include <QList>
@@ -212,12 +213,15 @@ void MyWindow::onExportPSD(QString fileName) {
 
   doSavePsd(fileName, layers);
 
-  std::vector<QString> buttons = {tr("OK"), tr("Open containing folder")};
-  int ret = QMessageBox::information(this, tr("Export Images"),
-                                     tr("Xsheet images are exported properly."),
-                                     buttons[0], buttons[1]);
+  QMessageBox box(QMessageBox::Information, tr("Export Images"),
+                  tr("Xsheet images are exported properly."),
+                  QMessageBox::NoButton, this);
+  box.addButton(tr("OK"), QMessageBox::AcceptRole);
+  QPushButton* openButton =
+      box.addButton(tr("Open containing folder"), QMessageBox::ActionRole);
+  box.exec();
 
-  if (ret == 1) {
+  if (box.clickedButton() == openButton) {
     QString dirPath = QFileInfo(fileName).absoluteDir().path();
     QDesktopServices::openUrl(QUrl::fromLocalFile(dirPath));
   }

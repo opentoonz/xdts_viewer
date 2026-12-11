@@ -346,7 +346,7 @@ protected:
   void mouseReleaseEvent(QMouseEvent* e) override;
   void tabletEvent(QTabletEvent* event) override;
   void leaveEvent(QEvent* event) override;
-  void enterEvent(QEvent* event) override;
+  void enterEvent(QEnterEvent* event) override;
 
 public:
   XsheetPdfPreviewPane(QWidget* parent);

@@ -1,8 +1,12 @@
 # Specify the minimum version of CMake 
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.22)
 
 # Specify the project name
 project(xdts_viewer VERSION 1.3.0)
+
+# Qt 6 requires C++17 / Qt 6はC++17が必要
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(MOC_HEADERS
     mywindow.h
@@ -102,7 +106,7 @@ endif()
 set(CMAKE_PREFIX_PATH "${CMAKE_PREFIX_PATH};${QTDIR};${QTDIR}/lib/cmake")
 
 if(BUILD_ENV_APPLE)
-    set(CMAKE_OSX_DEPLOYMENT_TARGET 10.10)
+    set(CMAKE_OSX_DEPLOYMENT_TARGET 15.0)
 endif()
 
 # Add Qt libraries. QtCore and QtGui libraries will be
@@ -110,18 +114,24 @@ endif()
 # Network is required for QLocalServer/QLocalSocket, used by InstanceManager
 # for single-instance IPC (Network は QLocalServer/QLocalSocket に必要。
 # InstanceManagerの単一起動IPCで使用する)。
-find_package( Qt5 REQUIRED
+find_package( Qt6 REQUIRED
     Widgets
     Network
     LinguistTools
 )
+
+# GuiPrivate is needed to switch the tablet API to WinTab (main.cpp).
+# タブレットAPIをWinTabに切り替えるためにGuiPrivateが必要（main.cpp）。
+if(BUILD_ENV_MSVC)
+    find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
+endif()
 
 # ビルドディレクトリを include ディレクトリに追加するオプションを有効にする。
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 set(MOC_SOURCES)
 
-qt5_wrap_cpp(MOC_SOURCES ${MOC_HEADERS})
+qt6_wrap_cpp(MOC_SOURCES ${MOC_HEADERS})
 
 set(SOURCES
     ${SOURCES}
@@ -131,7 +141,7 @@ set(SOURCES
 
 # Resource file(s)
 set(RESOURCES xdts_viewer_resources.qrc)
-qt5_add_resources(SOURCES ${RESOURCES})
+qt6_add_resources(SOURCES ${RESOURCES})
 
 if(BUILD_ENV_MSVC)
     set(RC_FILE xdts_viewer.rc)
@@ -155,7 +165,7 @@ if(WITH_TRANSLATION)
         )
     endforeach()
 
-    qt5_create_translation(message ${translation} ${TRANSLATION_TARGET_FILES})
+    qt6_create_translation(message ${translation} ${TRANSLATION_TARGET_FILES})
 
     add_custom_target("translation_XDTS_Viewer" DEPENDS ${message})
     set_target_properties("translation_XDTS_Viewer" PROPERTIES
@@ -181,9 +191,9 @@ endif()
 
 # link Qt library. Core and Gui will be linked accordingly
 if(BUILD_ENV_MSVC)
-    target_link_libraries(${PROJECT_NAME} Qt5::Widgets Qt5::Network ${PSD_SDK_LIB} )
+    target_link_libraries(${PROJECT_NAME} Qt6::Widgets Qt6::Network Qt6::GuiPrivate ${PSD_SDK_LIB} )
 else()
-    target_link_libraries(${PROJECT_NAME} Qt5::Widgets Qt5::Network)
+    target_link_libraries(${PROJECT_NAME} Qt6::Widgets Qt6::Network)
     # AppKit is needed by macdockicon.mm (NSApplicationActivationPolicy).
     # AppKitはmacdockicon.mm（NSApplicationActivationPolicy）に必要。
     target_link_libraries(${PROJECT_NAME} "-framework AppKit")

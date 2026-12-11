@@ -110,11 +110,11 @@ SettingsDialog::SettingsDialog(QWidget* parent)
   }
 
   QVBoxLayout* mainLay = new QVBoxLayout();
-  mainLay->setMargin(10);
+  mainLay->setContentsMargins(10, 10, 10, 10);
   mainLay->setSpacing(10);
   {
     QGridLayout* formatLay = new QGridLayout();
-    formatLay->setMargin(10);
+    formatLay->setContentsMargins(10, 10, 10, 10);
     formatLay->setHorizontalSpacing(5);
     formatLay->setVerticalSpacing(10);
     {
@@ -125,7 +125,7 @@ SettingsDialog::SettingsDialog(QWidget* parent)
 
       formatLay->addWidget(m_expandColumnsGB, 1, 0, 1, 3);
       QGridLayout* expandColumnsLay = new QGridLayout();
-      expandColumnsLay->setMargin(5);
+      expandColumnsLay->setContentsMargins(5, 5, 5, 5);
       expandColumnsLay->setHorizontalSpacing(5);
       expandColumnsLay->setVerticalSpacing(10);
       {
@@ -148,7 +148,7 @@ SettingsDialog::SettingsDialog(QWidget* parent)
       formatLay->addWidget(new QLabel(tr("Logo Image:"), this), 3, 0,
                            Qt::AlignRight | Qt::AlignVCenter);
       QHBoxLayout* logoPathLay = new QHBoxLayout();
-      logoPathLay->setMargin(0);
+      logoPathLay->setContentsMargins(0, 0, 0, 0);
       logoPathLay->setSpacing(1);
       {
         logoPathLay->addWidget(m_logoImgPathField, 1);
@@ -163,7 +163,7 @@ SettingsDialog::SettingsDialog(QWidget* parent)
       formatLay->addWidget(new QLabel(tr("Backside Image:"), this), 6, 0,
                            Qt::AlignRight | Qt::AlignVCenter);
       QHBoxLayout* backsidePathLay = new QHBoxLayout();
-      backsidePathLay->setMargin(0);
+      backsidePathLay->setContentsMargins(0, 0, 0, 0);
       backsidePathLay->setSpacing(1);
       {
         backsidePathLay->addWidget(m_backsideImgPathField, 1);
@@ -182,7 +182,7 @@ SettingsDialog::SettingsDialog(QWidget* parent)
 
       formatLay->addWidget(m_scannedGengaSheetGB, 9, 0, 1, 3);
       QGridLayout* scannedGengaLay = new QGridLayout();
-      scannedGengaLay->setMargin(5);
+      scannedGengaLay->setContentsMargins(5, 5, 5, 5);
       scannedGengaLay->setHorizontalSpacing(5);
       scannedGengaLay->setVerticalSpacing(10);
       {
@@ -204,7 +204,7 @@ SettingsDialog::SettingsDialog(QWidget* parent)
       formatLay->addWidget(new QLabel(tr("Overlap At the Start:"), this), 10, 0,
                            Qt::AlignRight | Qt::AlignVCenter);
       QHBoxLayout* startOlLay = new QHBoxLayout();
-      startOlLay->setMargin(0);
+      startOlLay->setContentsMargins(0, 0, 0, 0);
       startOlLay->setSpacing(5);
       {
         startOlLay->addWidget(m_startOLSecCombo, 0);
@@ -218,7 +218,7 @@ SettingsDialog::SettingsDialog(QWidget* parent)
       formatLay->addWidget(new QLabel(tr("Overlap At the End:"), this), 11, 0,
                            Qt::AlignRight | Qt::AlignVCenter);
       QHBoxLayout* endOlLay = new QHBoxLayout();
-      endOlLay->setMargin(0);
+      endOlLay->setContentsMargins(0, 0, 0, 0);
       endOlLay->setSpacing(5);
       {
         endOlLay->addWidget(m_endOLSecCombo, 0);
@@ -563,11 +563,11 @@ PreferencesDialog::PreferencesDialog(QWidget* parent) : QDialog(parent) {
   closeButton->setFocusPolicy(Qt::NoFocus);
 
   QVBoxLayout* mainLay = new QVBoxLayout();
-  mainLay->setMargin(10);
+  mainLay->setContentsMargins(10, 10, 10, 10);
   mainLay->setSpacing(10);
   {
     QGridLayout* viewLay = new QGridLayout();
-    viewLay->setMargin(10);
+    viewLay->setContentsMargins(10, 10, 10, 10);
     viewLay->setHorizontalSpacing(5);
     viewLay->setVerticalSpacing(10);
     {
@@ -612,7 +612,7 @@ PreferencesDialog::PreferencesDialog(QWidget* parent) : QDialog(parent) {
       viewLay->addWidget(new QLabel(tr("User Stamps Folder:"), this), 7, 0,
                          Qt::AlignRight | Qt::AlignVCenter);
       QHBoxLayout* stampPathLay = new QHBoxLayout();
-      stampPathLay->setMargin(0);
+      stampPathLay->setContentsMargins(0, 0, 0, 0);
       stampPathLay->setSpacing(1);
       {
         stampPathLay->addWidget(m_stampFolderPathField, 1);
@@ -631,7 +631,7 @@ PreferencesDialog::PreferencesDialog(QWidget* parent) : QDialog(parent) {
 
       QGroupBox* suffixBox   = new QGroupBox(tr("File Suffixes"), this);
       QGridLayout* suffixLay = new QGridLayout();
-      suffixLay->setMargin(5);
+      suffixLay->setContentsMargins(5, 5, 5, 5);
       suffixLay->setHorizontalSpacing(5);
       suffixLay->setVerticalSpacing(10);
       {
@@ -973,7 +973,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
   licenseField->moveCursor(QTextCursor::Start);
 
   QVBoxLayout* lay = new QVBoxLayout();
-  lay->setMargin(15);
+  lay->setContentsMargins(15, 15, 15, 15);
   lay->setSpacing(3);
   {
     lay->addSpacing(120);

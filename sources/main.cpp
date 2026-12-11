@@ -12,7 +12,9 @@
 #include <QScreen>
 
 #ifndef __MACOS__
-#include <QtPlatformHeaders/QWindowsWindowFunctions>
+// private header for QWindowsApplication::setWinTabEnabled()
+// QWindowsApplication::setWinTabEnabled() のためのprivateヘッダ
+#include <QtGui/private/qguiapplication_p.h>
 #endif
 //-----------------------------------------------------------------------------
 
@@ -35,8 +37,8 @@ int main(int argc, char* argv[]) {
     QString qmFileName = QString("XDTS_Viewer_%1").arg(lang);
     if (QDir(PathUtils::getTranslationFolderPath())
             .exists(qmFileName + ".qm")) {
-      tra.load(qmFileName, PathUtils::getTranslationFolderPath());
-      a.installTranslator(&tra);
+      if (tra.load(qmFileName, PathUtils::getTranslationFolderPath()))
+        a.installTranslator(&tra);
     }
   }
 
@@ -75,7 +77,11 @@ int main(int argc, char* argv[]) {
   MyParams::instance()->initStamps();
 
 #ifndef __MACOS__
-  QWindowsWindowFunctions::setWinTabEnabled(true);
+  // Wacom recommends WinTab over Windows Ink.
+  // WacomはWindows InkよりWinTabを推奨している。
+  if (auto windowsApp =
+          a.nativeInterface<QNativeInterface::Private::QWindowsApplication>())
+    windowsApp->setWinTabEnabled(true);
 #endif
 
   if (!initialPath.isEmpty())

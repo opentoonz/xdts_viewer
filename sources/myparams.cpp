@@ -298,7 +298,7 @@ void MyParams::resetValues() {
             .toBool();
     settings.endGroup();
     settings.beginGroup("ExportSettings");
-    m_exportLineColor.setNamedColor(
+    m_exportLineColor = QColor::fromString(
         settings.value("ExportLineColor", m_exportLineColor.name()).toString());
     m_exportTemplateFont =
         settings.value("ExportTemplateFont", m_exportTemplateFont).toString();
@@ -446,7 +446,7 @@ bool MyParams::loadFormatSettingsIfExists() {
       QStringList posCoordList = key.split("_", Qt::SkipEmptyParts);
       if (posCoordList.isEmpty()) continue;
       QColor color;
-      color.setNamedColor(settings.value(key).toString());
+      color = QColor::fromString(settings.value(key).toString());
       dyedCellsData.insert({posCoordList[0].toInt(), posCoordList[1].toInt()},
                            color);
     }
@@ -564,7 +564,7 @@ bool MyParams::loadUserSettingsIfExists() {
   QSettings settings(PathUtils::getUserSettingsPath(), QSettings::IniFormat);
   settings.beginGroup("UserSettings");
   m_language = settings.value("Language", m_language).toString();
-  m_lineColor.setNamedColor(
+  m_lineColor = QColor::fromString(
       settings.value("LineColor", m_lineColor.name()).toString());
   // m_templateFont = settings.value("TemplateFont", m_templateFont).toString();
   // m_contentsFont = settings.value("ContentsFont", m_contentsFont).toString();
@@ -599,7 +599,7 @@ bool MyParams::loadUserSettingsIfExists() {
   ToolId toolId =
       (ToolId)settings.value("CurrentToolId", (int)m_currentToolId).toInt();
   setCurrentTool(toolId);
-  m_currentColor.setNamedColor(
+  m_currentColor = QColor::fromString(
       settings.value("CurrentColor", m_currentColor.name()).toString());
   m_fitToWindow = settings.value("FitToWindow", m_fitToWindow).toBool();
   for (auto tool : m_tools.values()) tool->loadToolState(settings);

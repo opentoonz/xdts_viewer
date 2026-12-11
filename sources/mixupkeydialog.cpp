@@ -266,16 +266,16 @@ void MixupTable::dragEnterEvent(QDragEnterEvent* e) {
 void MixupTable::dropEvent(QDropEvent* e) {
   QItemSelectionModel* modelSelection = selectionModel();
 
-  QModelIndex dstIndex = indexAt(e->pos());
+  QModelIndex dstIndex = indexAt(e->position().toPoint());
 
   QTableWidgetItem* itm = item(dstIndex.row(), dstIndex.column());
   if (!itm) return;
   QRect itmRect = visualItemRect(itm);
 
-  int dstColumn =
-      ((e->pos().x() - itmRect.left()) < (itmRect.right() - e->pos().x()))
-          ? dstIndex.column()
-          : dstIndex.column() + 1;
+  int dstColumn = ((e->position().toPoint().x() - itmRect.left()) <
+                   (itmRect.right() - e->position().toPoint().x()))
+                      ? dstIndex.column()
+                      : dstIndex.column() + 1;
 
   QMap<int, QList<int>> mixUpColumnsKeyframes =
       MyParams::instance()->mixUpColumnsKeyframes(m_area);
@@ -300,7 +300,7 @@ void MixupTable::dropEvent(QDropEvent* e) {
 }
 
 void MixupTable::dragMoveEvent(QDragMoveEvent* e) {
-  QModelIndex dstIndex = indexAt(e->pos());
+  QModelIndex dstIndex = indexAt(e->position().toPoint());
 
   int col = dstIndex.column();
   col     = std::min(std::max(col, 1), columnCount() - 1);
@@ -310,7 +310,8 @@ void MixupTable::dragMoveEvent(QDragMoveEvent* e) {
   QRect itmRect = visualItemRect(itm);
 
   int xPos;
-  if ((e->pos().x() - itmRect.left()) < (itmRect.right() - e->pos().x()))
+  if ((e->position().toPoint().x() - itmRect.left()) <
+      (itmRect.right() - e->position().toPoint().x()))
     xPos = itmRect.left();
   else
     xPos = itmRect.right();
@@ -416,7 +417,7 @@ MixupKeyDialog::MixupKeyDialog(QWidget* parent, Qt::WindowFlags f)
   }
 
   QVBoxLayout* mainLay = new QVBoxLayout();
-  mainLay->setMargin(10);
+  mainLay->setContentsMargins(10, 10, 10, 10);
   mainLay->setSpacing(10);
   {
     // 原画欄/動画欄に両方データがある場合
@@ -424,7 +425,7 @@ MixupKeyDialog::MixupKeyDialog(QWidget* parent, Qt::WindowFlags f)
       mainLay->addWidget(m_tables.values()[0], 1);
     else if (columns.size() == 2) {
       QVBoxLayout* tableLay = new QVBoxLayout();
-      tableLay->setMargin(0);
+      tableLay->setContentsMargins(0, 0, 0, 0);
       tableLay->setSpacing(0);
 
       tableLay->addWidget(m_tableTab, 0);
@@ -435,7 +436,7 @@ MixupKeyDialog::MixupKeyDialog(QWidget* parent, Qt::WindowFlags f)
     }
 
     QHBoxLayout* buttonsLay = new QHBoxLayout();
-    buttonsLay->setMargin(10);
+    buttonsLay->setContentsMargins(10, 10, 10, 10);
     buttonsLay->setSpacing(10);
     {
       buttonsLay->addWidget(new QLabel(labelStr, this), 0);

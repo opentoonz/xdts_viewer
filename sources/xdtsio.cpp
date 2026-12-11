@@ -3,7 +3,7 @@
 #include <iostream>
 #include <QJsonObject>
 #include <QJsonArray>
-#include <QRegExp>
+#include <QRegularExpression>
 #include <QFile>
 #include <QJsonDocument>
 #include <QApplication>
@@ -26,16 +26,16 @@ bool _exportAllColumn = true;
 }  // namespace
 //-----------------------------------------------------------------------------
 void XdtsHeader::read(const QJsonObject& json) {
-  QRegExp rx("\\d{1,4}");
+  QRegularExpression rx(QRegularExpression::anchoredPattern("\\d{1,4}"));
   // TODO: We could check if the keys are valid
   // before attempting to read them with QJsonObject::contains(),
   // but we assume that they are.
   m_cut = json["cut"].toString();
-  if (!rx.exactMatch(m_cut))  // TODO: should handle an error
+  if (!rx.match(m_cut).hasMatch())  // TODO: should handle an error
     std::cout << "The XdtsHeader value \"cut\" does not match the pattern."
               << std::endl;
   m_scene = json["scene"].toString();
-  if (!rx.exactMatch(m_scene))
+  if (!rx.match(m_scene).hasMatch())
     std::cout << "The XdtsHeader value \"scene\" does not match the pattern."
               << std::endl;
 }
