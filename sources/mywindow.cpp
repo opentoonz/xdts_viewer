@@ -57,6 +57,12 @@ QIcon color2Icon(QColor color) {
 
 class MyToolButtonProxyStyle : public QProxyStyle {
 public:
+  // Base on the application style (see main.cpp). Without it Qt 6 uses the
+  // platform default style for these buttons.
+  // アプリのスタイル（main.cpp参照）を土台にする。指定しないと、Qt 6では
+  // このボタンだけOS既定のスタイルになる。
+  MyToolButtonProxyStyle() : QProxyStyle(QApplication::style()->name()) {}
+
   int styleHint(StyleHint hint, const QStyleOption* option = nullptr,
                 const QWidget* widget        = nullptr,
                 QStyleHintReturn* returnData = nullptr) const override {

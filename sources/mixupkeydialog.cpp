@@ -102,6 +102,9 @@ void MixupTableDelegate::paint(QPainter* painter,
 
   QString label = table->labelFromIndex(index);
   painter->save();
+  // Use the font of the table, as Qt 5 did by default.
+  // Qt 5の既定と同じく、表のフォントを使う。
+  painter->setFont(option.font);
   // frames
   if (index.column() == 0) {
     painter->setPen(Qt::black);
