@@ -152,7 +152,7 @@ void MyWindow::onExportPSD(QString fileName) {
     if (ret != QMessageBox::Ok) return;
   }
 
-  // ‚±‚±‚©‚ç‘‚«o‚µ
+  // ã“ã“ã‹ã‚‰æ›¸ãå‡ºã—
   QList<QPair<QString, QImage>> layers;
 
   XSheetPDFTemplate* tmpl = MyParams::instance()->currentTemplate();
@@ -221,7 +221,7 @@ void MyWindow::onExportPSD(QString fileName) {
     QString dirPath = QFileInfo(fileName).absoluteDir().path();
     QDesktopServices::openUrl(QUrl::fromLocalFile(dirPath));
   }
-  // info–ß‚µ
+  // infoæˆ»ã—
   MyWindow::setInfo();
 }
 

@@ -16,7 +16,7 @@ QString getTranslationFolderPath();
 
 // Normalizes a path for cross-process "is this file already open"
 // comparisons (used by InstanceManager).
-// •ÊƒvƒƒZƒXŠÔ‚Åu“¯‚¶ƒtƒ@ƒCƒ‹‚ªŠù‚ÉŠJ‚¢‚Ä‚¢‚é‚©v‚ğ”äŠr‚·‚é‚½‚ß‚ÉƒpƒX‚ğ³‹K‰»‚·‚éB
+// åˆ¥ãƒ—ãƒ­ã‚»ã‚¹é–“ã§ã€ŒåŒã˜ãƒ•ã‚¡ã‚¤ãƒ«ãŒæ—¢ã«é–‹ã„ã¦ã„ã‚‹ã‹ã€ã‚’æ¯”è¼ƒã™ã‚‹ãŸã‚ã«ãƒ‘ã‚¹ã‚’æ­£è¦åŒ–ã™ã‚‹ã€‚
 QString canonicalizePath(const QString& path);
 }  // namespace PathUtils
 #endif

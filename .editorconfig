@@ -1,0 +1,6 @@
+# Source files are UTF-8 without BOM.
+# ソースファイルはBOMなしUTF-8とする。
+root = true
+
+[*.{cpp,h,mm,txt,md,ts,yml}]
+charset = utf-8

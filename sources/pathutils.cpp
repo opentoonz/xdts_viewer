@@ -43,12 +43,12 @@ QString getTranslationFolderPath() { return getResourceDirPath() + "/loc"; }
 // exists yet in either process (this matters for InstanceManager, where the
 // mothership and a worker process each canonicalize the same path
 // independently). Folds case on Windows (NTFS is case-insensitive).
-// QFileInfo::canonicalFilePath()‚É‚æ‚éOS‚Ö‚Ì–â‚¢‡‚í‚¹‚Ís‚í‚È‚¢Aƒˆ‚È•¶š—ñ
-// ³‹K‰»‚Ì‚İ‚ğs‚¤B‚±‚ê‚É‚æ‚èA•ÊX‚ÌƒvƒƒZƒX‚ª“¯‚¶ƒpƒX‚É‘Î‚µ‚Ä‚±‚ÌŠÖ”‚ğ
-// ŒÄ‚ñ‚Å‚àAƒ^ƒCƒ~ƒ“ƒO‚âƒtƒ@ƒCƒ‹‚Ì‘¶İ—L–³‚ÉŠÖ‚í‚ç‚¸“¯ˆê‚ÌŒ‹‰Ê‚ª“¾‚ç‚ê‚é
-// iInstanceManager‚Å•êŠÍ‚Æƒ[ƒJ[‚ª“¯‚¶ƒpƒX‚ğ‚»‚ê‚¼‚ê“Æ—§‚É³‹K‰»‚·‚éÛ‚É
-// d—vjBWindows ‚Å‚Í‘å•¶š¬•¶š‚ğ–³‹‚·‚éiNTFS‚Í‘å•¶š¬•¶š‚ğ‹æ•Ê‚µ
-// ‚È‚¢‚½‚ßjB
+// QFileInfo::canonicalFilePath()ã«ã‚ˆã‚‹OSã¸ã®å•ã„åˆã‚ã›ã¯è¡Œã‚ãªã„ã€ç´”ç²‹ãªæ–‡å­—åˆ—
+// æ­£è¦åŒ–ã®ã¿ã‚’è¡Œã†ã€‚ã“ã‚Œã«ã‚ˆã‚Šã€åˆ¥ã€…ã®ãƒ—ãƒ­ã‚»ã‚¹ãŒåŒã˜ãƒ‘ã‚¹ã«å¯¾ã—ã¦ã“ã®é–¢æ•°ã‚’
+// å‘¼ã‚“ã§ã‚‚ã€ã‚¿ã‚¤ãƒŸãƒ³ã‚°ã‚„ãƒ•ã‚¡ã‚¤ãƒ«ã®å­˜åœ¨æœ‰ç„¡ã«é–¢ã‚ã‚‰ãšåŒä¸€ã®çµæœãŒå¾—ã‚‰ã‚Œã‚‹
+// ï¼ˆInstanceManagerã§æ¯è‰¦ã¨ãƒ¯ãƒ¼ã‚«ãƒ¼ãŒåŒã˜ãƒ‘ã‚¹ã‚’ãã‚Œãã‚Œç‹¬ç«‹ã«æ­£è¦åŒ–ã™ã‚‹éš›ã«
+// é‡è¦ï¼‰ã€‚Windows ã§ã¯å¤§æ–‡å­—å°æ–‡å­—ã‚’ç„¡è¦–ã™ã‚‹ï¼ˆNTFSã¯å¤§æ–‡å­—å°æ–‡å­—ã‚’åŒºåˆ¥ã—
+// ãªã„ãŸã‚ï¼‰ã€‚
 QString canonicalizePath(const QString& path) {
   if (path.isEmpty()) return QString();
 

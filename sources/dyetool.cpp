@@ -9,7 +9,7 @@ DyeUndo::DyeUndo(XsheetPdfPreviewPane* view) : m_view(view), m_onPush(true) {
 }
 
 void DyeUndo::dye(ExportArea area, QPair<int, int> pos, QColor color) {
-  // ’Ê‰ßÏ‚İ‚È‚çreturn
+  // é€šéæ¸ˆã¿ãªã‚‰return
   if (m_after[area].contains(pos)) return;
 
   DyedCellsData dyedCells = MyParams::instance()->dyedCells(area);
@@ -73,7 +73,7 @@ QPair<ExportArea, QPoint> DyeTool::posToCell(QPointF pos) {
   if (currentPage == 0) return ret;
 
   QPoint _pos = (pos / m_view->scaleFactor()).toPoint();
-  // Œ»İƒ}ƒEƒXƒJ[ƒ\ƒ‹‚ª‚ ‚éƒZƒ‹ˆÊ’u‚ğ“¾‚é
+  // ç¾åœ¨ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ãŒã‚ã‚‹ã‚»ãƒ«ä½ç½®ã‚’å¾—ã‚‹
   XSheetPDFTemplate* tmpl = MyParams::instance()->currentTemplate();
 
   for (int area = Area_Cells; area <= Area_Actions; area++) {
@@ -121,7 +121,7 @@ QPair<ExportArea, QPoint> DyeTool::cellToSheetCoord(
 
   int startFrame = tmpl->framePerPage() * fPage;
 
-  // •\¦‰Â”\—ñ‚ª¬‚³‚¢•û‚É‡‚í‚¹‚é
+  // è¡¨ç¤ºå¯èƒ½åˆ—ãŒå°ã•ã„æ–¹ã«åˆã‚ã›ã‚‹
   QMap<ExportArea, ColumnsData> columns = tmpl->columns();
   int colsInPage                        = 1000;
   for (auto area : columns.keys())
@@ -194,7 +194,7 @@ void DyeTool::draw(QPainter& painter, QPointF pos, double scaleFactor) {
   int startFrame = tmpl->framePerPage() * fPage;
   int endFrame   = tmpl->framePerPage() * (fPage + 1);
 
-  // •\¦‰Â”\—ñ‚ª¬‚³‚¢•û‚É‡‚í‚¹‚é
+  // è¡¨ç¤ºå¯èƒ½åˆ—ãŒå°ã•ã„æ–¹ã«åˆã‚ã›ã‚‹
   QMap<ExportArea, ColumnsData> columns = tmpl->columns();
   int colsInPage                        = 1000;
   for (auto area : columns.keys())
@@ -213,16 +213,16 @@ void DyeTool::draw(QPainter& painter, QPointF pos, double scaleFactor) {
 
   for (int area = Area_Cells; area <= Area_Actions; area++) {
     QList<QRect> bodyBBoxes = tmpl->bodyBBoxes((ExportArea)area);
-    // ”–‚­Œ»İ‚Ì•¶šF‚ğ“h‚éBŠî–{‚Í•
+    // è–„ãç¾åœ¨ã®æ–‡å­—è‰²ã‚’å¡—ã‚‹ã€‚åŸºæœ¬ã¯é»’
     for (auto bodybbox : bodyBBoxes) pmp.fillRect(bodybbox, Qt::black);
 
     QList<QList<QRect>> cellRects = tmpl->cellRects((ExportArea)area);
     if (!cellRects.isEmpty()) {
-      // Œ»İ‚ÌƒZƒ‹Fî•ñ‚ğ”½‰f‚·‚é
+      // ç¾åœ¨ã®ã‚»ãƒ«è‰²æƒ…å ±ã‚’åæ˜ ã™ã‚‹
       DyedCellsData dyedCells =
           MyParams::instance()->dyedCells((ExportArea)area);
       for (auto key : dyedCells.keys()) {
-        // key‚ªŒ»İ‚Ìƒy[ƒW‚ÉŠÜ‚Ü‚ê‚Ä‚¢‚é‚©ƒ`ƒFƒbƒN
+        // keyãŒç¾åœ¨ã®ãƒšãƒ¼ã‚¸ã«å«ã¾ã‚Œã¦ã„ã‚‹ã‹ãƒã‚§ãƒƒã‚¯
         if (startColId <= key.first && key.first < endColId &&
             startFrame <= key.second && key.second < endFrame) {
           int c = key.first - startColId;
@@ -233,7 +233,7 @@ void DyeTool::draw(QPainter& painter, QPointF pos, double scaleFactor) {
         }
       }
 
-      // ƒJ[ƒ\ƒ‹‚ÌƒZƒ‹
+      // ã‚«ãƒ¼ã‚½ãƒ«ã®ã‚»ãƒ«
       if (m_currentCell.first == (ExportArea)area) {
         pmp.fillRect(
             cellRects[m_currentCell.second.x()][m_currentCell.second.y()],

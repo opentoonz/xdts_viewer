@@ -50,6 +50,11 @@ set(BUILD_ENV_APPLE    OFF)
 if(MSVC)
     set(BUILD_ENV_MSVC ON)
     message(STATUS "Build environment is MSVC")
+    # Source files are UTF-8 without BOM. Without this option MSVC reads them
+    # with the system code page.
+    # ソースファイルはBOMなしUTF-8。このオプションがないと、MSVCは
+    # システムのコードページとして読み込む。
+    add_compile_options(/utf-8)
 elseif(CMAKE_HOST_APPLE)
     set(BUILD_ENV_APPLE ON)
     message(STATUS "Build environment is APPLE")

@@ -17,11 +17,11 @@ class XSheetPDFTemplate;
 class Tool;
 class XsheetPdfPreviewPane;
 
-// “®‰æ—“‚ğæ‚É“Ç‚İ‚Ş‚½‚ß‚ÉACells‚ğæ‚É‚à‚Á‚Ä‚­‚é
+// å‹•ç”»æ¬„ã‚’å…ˆã«èª­ã¿è¾¼ã‚€ãŸã‚ã«ã€Cellsã‚’å…ˆã«ã‚‚ã£ã¦ãã‚‹
 enum ExportArea { Area_Cells = 0, Area_Actions, Area_Unspecified };
 enum ContinuousLineMode { Line_Always = 0, Line_MoreThan3s, Line_None };
 
-// ƒeƒŒƒR‚Ìˆµ‚¢
+// ãƒ†ãƒ¬ã‚³ã®æ‰±ã„
 enum MixupColumnsType { Mixup_Manual = 0, Mixup_Auto };
 
 enum ToolId {
@@ -63,35 +63,35 @@ class MyParams : public QObject  // singleton
   // Ex:  "*_e;*_k;*_s;lo"
   QString m_skippedLevelNames;
   bool m_expandColumns;
-  int m_cameraColumnAddition;  // ƒJƒƒ‰—ñ‚Ì’Ç‰Á•ªi—ñ‚ğŠg’£‚·‚éê‡j
+  int m_cameraColumnAddition;  // ã‚«ãƒ¡ãƒ©åˆ—ã®è¿½åŠ åˆ†ï¼ˆåˆ—ã‚’æ‹¡å¼µã™ã‚‹å ´åˆï¼‰
 
   MixupColumnsType m_mixUpColumnsType;
 
   struct MixUpColumnsKeyFramesInfo {
     QStringList
-        colNames;  // ƒeƒŒƒR‚Ì‚Â‚¶‚Â‚Ü‚ğ‡‚í‚¹‚é‚½‚ß‚É•Û‚·‚éAŒ»İ‚ÌƒZƒ‹–¼‚Ìˆê——
+        colNames;  // ãƒ†ãƒ¬ã‚³ã®ã¤ã˜ã¤ã¾ã‚’åˆã‚ã›ã‚‹ãŸã‚ã«ä¿æŒã™ã‚‹ã€ç¾åœ¨ã®ã‚»ãƒ«åã®ä¸€è¦§
     QMap<int, QList<int>> keyframes;
   };
 
   QMap<ExportArea, MixUpColumnsKeyFramesInfo> m_mixUpColumnsKeyframes;
 
-  // ƒRƒ}‚Ì“®‰æ”Ô†‚ÉF‚ğ•t‚¯‚é
+  // ã‚³ãƒã®å‹•ç”»ç•ªå·ã«è‰²ã‚’ä»˜ã‘ã‚‹
   QMap<ExportArea, DyedCellsData> m_dyedCells;
 
   bool m_withDenpyo;
   QString m_backsideImgPath;
   QString m_backsideImgPathWithDenpyo;
 
-  bool m_isScannedGengaSheet;  // Œ´‰æƒV[ƒg‚ğ†‚©‚çƒXƒLƒƒƒ“
-                               // iŒ´‰æ—“‚Ì˜gü‚ğ‰B‚·j
+  bool m_isScannedGengaSheet;  // åŸç”»ã‚·ãƒ¼ãƒˆã‚’ç´™ã‹ã‚‰ã‚¹ã‚­ãƒ£ãƒ³
+                               // ï¼ˆåŸç”»æ¬„ã®æ ç·šã‚’éš ã™ï¼‰
 
   int m_dougaColumnOffset;  // Deprecated. Is kept only for compatibility:
-                            // “®‰æ—ñ‚ÌŠJnˆÊ’uiŒ´‰æƒV[ƒg‚ª†ƒXƒLƒƒƒ“‚Ìê‡j
-  int m_gengaLevelsCount;   // Œ´‰æ‚ÌƒZƒ‹”
+                            // å‹•ç”»åˆ—ã®é–‹å§‹ä½ç½®ï¼ˆåŸç”»ã‚·ãƒ¼ãƒˆãŒç´™ã‚¹ã‚­ãƒ£ãƒ³ã®å ´åˆï¼‰
+  int m_gengaLevelsCount;   // åŸç”»ã®ã‚»ãƒ«æ•°
 
-  int m_scannedSheetPageAmount;  // è“®‚Å‹óƒy[ƒW‚ğ’Ç‰Á‚·‚é
+  int m_scannedSheetPageAmount;  // æ‰‹å‹•ã§ç©ºãƒšãƒ¼ã‚¸ã‚’è¿½åŠ ã™ã‚‹
 
-  // OLÚiƒtƒŒ[ƒ€’·‚Å•Û‘¶‚·‚éj
+  // OLå°ºï¼ˆãƒ•ãƒ¬ãƒ¼ãƒ é•·ã§ä¿å­˜ã™ã‚‹ï¼‰
   int m_startOverlapFrameLength;
   int m_endOverlapFrameLength;
 
@@ -154,7 +154,7 @@ public:
   // to be called just after instancing the application
   void initialize();
   void initStamps() {
-    // ƒ}ƒCƒXƒ^ƒ“ƒv‚Ì“o˜^‚±‚±‚Å‚â‚é
+    // ãƒã‚¤ã‚¹ã‚¿ãƒ³ãƒ—ã®ç™»éŒ²ã“ã“ã§ã‚„ã‚‹
     registerDefaultStamps();
     loadUserStamps();
   }

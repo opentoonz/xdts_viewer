@@ -29,7 +29,7 @@ void AETool::onPress(const QPointF& pos, Qt::KeyboardModifiers modifiers) {
   int parallelPageCount   = tmpl->parallelPageCount();
   int pPage               = (currentPage - 1) % parallelPageCount;
 
-  // •\¦‰Â”\—ñ‚ª¬‚³‚¢•û‚É‡‚í‚¹‚é
+  // è¡¨ç¤ºå¯èƒ½åˆ—ãŒå°ã•ã„æ–¹ã«åˆã‚ã›ã‚‹
   QMap<ExportArea, ColumnsData> columns = tmpl->columns();
   int colsInPage                        = 1000;
   for (auto area : columns.keys())
@@ -54,7 +54,7 @@ void AETool::onPress(const QPointF& pos, Qt::KeyboardModifiers modifiers) {
 
   QStringList errorFrames;
   bool hasTheSameFrameAsEmpty =
-      false;  // ‹óƒRƒ}‚Ì—\–ñƒtƒŒ[ƒ€‚Æ“¯‚¶”Ô†‚ª“ü‚Á‚Ä‚¢‚½ê‡‚ÉŒx‚ğo‚·
+      false;  // ç©ºã‚³ãƒã®äºˆç´„ãƒ•ãƒ¬ãƒ¼ãƒ ã¨åŒã˜ç•ªå·ãŒå…¥ã£ã¦ã„ãŸå ´åˆã«è­¦å‘Šã‚’å‡ºã™
 
   QString kfDataTxt;
 
@@ -80,7 +80,7 @@ void AETool::onPress(const QPointF& pos, Qt::KeyboardModifiers modifiers) {
     else {
       bool ok;
       val = valTxt.toInt(&ok);
-      // ”’l‚É•ÏŠ·‚Å‚«‚È‚¢•¶š—ñ‚ª“ü‚Á‚Ä‚¢‚½ê‡
+      // æ•°å€¤ã«å¤‰æ›ã§ããªã„æ–‡å­—åˆ—ãŒå…¥ã£ã¦ã„ãŸå ´åˆ
       if (!ok) {
         errorFrames.append(QString::number(f + 1));
         continue;
@@ -121,7 +121,7 @@ void AETool::onMove(const QPointF& pos) {
 
   if (MyParams::instance()->currentPage() == 0) return;
 
-  // Œ»İHover‚µ‚Ä‚¢‚éƒJƒ‰ƒ€‚ğ“¾‚é
+  // ç¾åœ¨Hoverã—ã¦ã„ã‚‹ã‚«ãƒ©ãƒ ã‚’å¾—ã‚‹
   XSheetPDFTemplate* tmpl = MyParams::instance()->currentTemplate();
 
   QList<QList<QRect>> colLabelRects = tmpl->colLabelRects(Area_Cells);
@@ -184,7 +184,7 @@ void AETool::draw(QPainter& painter, QPointF pos, double scaleFactor) {
 }
 
 bool AETool::onActivate() {
-  // “®‰æ—“‚Éƒf[ƒ^‚ª–³‚¯‚ê‚ÎŒx‚ğo‚µ‚Äƒc[ƒ‹‚ğŒ³‚É–ß‚·
+  // å‹•ç”»æ¬„ã«ãƒ‡ãƒ¼ã‚¿ãŒç„¡ã‘ã‚Œã°è­¦å‘Šã‚’å‡ºã—ã¦ãƒ„ãƒ¼ãƒ«ã‚’å…ƒã«æˆ»ã™
   bool hasDougaSheet;
   if (MyParams::instance()->isAreaSpecified())
     hasDougaSheet = MyParams::instance()->exposeAreas().contains(Area_Cells);
@@ -199,7 +199,7 @@ bool AETool::onActivate() {
     return false;
   }
 
-  // ƒeƒŒƒR•\¦‚ªON‚ÅAƒeƒŒƒR‚ªÀÛ‚É‚ ‚Á‚½‚çŒx‚ğo‚µ‚Äƒc[ƒ‹‚ğŒ³‚É–ß‚·
+  // ãƒ†ãƒ¬ã‚³è¡¨ç¤ºãŒONã§ã€ãƒ†ãƒ¬ã‚³ãŒå®Ÿéš›ã«ã‚ã£ãŸã‚‰è­¦å‘Šã‚’å‡ºã—ã¦ãƒ„ãƒ¼ãƒ«ã‚’å…ƒã«æˆ»ã™
   XSheetPDFTemplate* tmpl = MyParams::instance()->currentTemplate();
   if (tmpl && tmpl->hasTerekoColumns(Area_Cells)) {
     QMessageBox::warning(

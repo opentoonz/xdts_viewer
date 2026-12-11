@@ -71,7 +71,7 @@ class XdtsFrameDataItem {
   //  element, and the dialog's string in the second element.
   //  When the line lasts for multiple frames, specify the character
   //  string "SYMBOL_HYPHEN" up to the end frame.
-  //  (value element numbers: 1`2)
+  //  (value element numbers: 1ï½2)
   // [Field name: Camerawork]
   //  In the camerawork's first frame, enter the camerawork instruction
   //  string When the camerawork lasts for multiple frames, specify the
@@ -84,35 +84,35 @@ class XdtsFrameDataItem {
 
   //(*4) Special instruction character strings for id=0
   // [Character string]  [Instruction]           [Valid field]
-  // SYMBOL_TICK_1       Inbetween symbol(›)     Cell
-  // SYMBOL_TICK_2       Reverse sheet symbol(œ) Cell
-  // SYMBOL_NULL_CELL    Empty cell symbol(~)    Cell
+  // SYMBOL_TICK_1       Inbetween symbol(â—‹)     Cell
+  // SYMBOL_TICK_2       Reverse sheet symbol(â—) Cell
+  // SYMBOL_NULL_CELL    Empty cell symbol(Ã—)    Cell
   // SYMBOL_HYPHEN       Continue previous       All fields
   //                     field instruction
 
   //(*5) Special instruction character strings for id=1
   // [Character string]  [Instruction]                  [Valid field]
-  // CEL_MARK_1          Key drawing mark(›)            Cell
-  // CEL_MARK_2          Inbetween reference mark(¢)    Cell
+  // CEL_MARK_1          Key drawing mark(â—‹)            Cell
+  // CEL_MARK_2          Inbetween reference mark(â–³)    Cell
 
   //------------------
   // new parameter introduced in PONOC customized version
   QList<QString> m_options;
   // [Character string]     [Instruction]                  [Valid field]
-  // OPTION_KEYFRAME        Œ´‰æƒtƒŒ[ƒ€i”Ô†‚ğZ‚ÅˆÍ‚Şj     ƒZƒ‹
-  // OPTION_REFERENCEFRAME  ì‰æQlƒtƒŒ[ƒ€i”Ô†‚ğ¢‚ÅˆÍ‚Şj ƒZƒ‹
+  // OPTION_KEYFRAME        åŸç”»ãƒ•ãƒ¬ãƒ¼ãƒ ï¼ˆç•ªå·ã‚’ã€‡ã§å›²ã‚€ï¼‰     ã‚»ãƒ«
+  // OPTION_REFERENCEFRAME  ä½œç”»å‚è€ƒãƒ•ãƒ¬ãƒ¼ãƒ ï¼ˆç•ªå·ã‚’â–³ã§å›²ã‚€ï¼‰ ã‚»ãƒ«
   // The official format now provides the same marks as id=1 instructions(*5).
   // The strings above are still accepted for files written by the customized
   // version, but they are translated when read (OPTION_KEYFRAME ->
   // CEL_MARK_1, OPTION_REFERENCEFRAME -> CEL_MARK_2), so m_options holds
   // CEL_MARK_x strings and the rest of the code only deals with the official
   // ones. (write() is not used by the viewer; it writes m_options as held.)
-  // Œö®ƒtƒH[ƒ}ƒbƒg‚ª“¯‚¶‹L†‚ğid=1‚Ìw¦(*5)‚Æ‚µ‚Ä’ñ‹Ÿ‚·‚é‚æ‚¤‚É‚È‚Á‚½B
-  // ã‹L‚Ì•¶š—ñ‚Í‰ü•Ï”Å‚ªo—Í‚µ‚½ƒtƒ@ƒCƒ‹‚Ì‚½‚ß‚Éˆø‚«‘±‚«ó‚¯•t‚¯‚é‚ªA
-  // “Ç‚İ‚İ‚É“Ç‚İ‘Ö‚¦‚éiOPTION_KEYFRAME -> CEL_MARK_1A
-  // OPTION_REFERENCEFRAME -> CEL_MARK_2jB‚»‚Ì‚½‚ßm_options‚É‚ÍCEL_MARK_x
-  // ‚ª“ü‚èAˆÈ~‚ÌƒR[ƒh‚ÍŒö®‚Ì•¶š—ñ‚¾‚¯‚ğˆµ‚¦‚Î‚æ‚¢B
-  // iwrite()‚Íƒrƒ…[ƒ‚Å‚Íg‚í‚ê‚È‚¢Bm_options‚Í•Û‚µ‚Ä‚¢‚é’l‚Ì‚Ü‚Üo—Í‚·‚éj
+  // å…¬å¼ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆãŒåŒã˜è¨˜å·ã‚’id=1ã®æŒ‡ç¤º(*5)ã¨ã—ã¦æä¾›ã™ã‚‹ã‚ˆã†ã«ãªã£ãŸã€‚
+  // ä¸Šè¨˜ã®æ–‡å­—åˆ—ã¯æ”¹å¤‰ç‰ˆãŒå‡ºåŠ›ã—ãŸãƒ•ã‚¡ã‚¤ãƒ«ã®ãŸã‚ã«å¼•ãç¶šãå—ã‘ä»˜ã‘ã‚‹ãŒã€
+  // èª­ã¿è¾¼ã¿æ™‚ã«èª­ã¿æ›¿ãˆã‚‹ï¼ˆOPTION_KEYFRAME -> CEL_MARK_1ã€
+  // OPTION_REFERENCEFRAME -> CEL_MARK_2ï¼‰ã€‚ãã®ãŸã‚m_optionsã«ã¯CEL_MARK_x
+  // ãŒå…¥ã‚Šã€ä»¥é™ã®ã‚³ãƒ¼ãƒ‰ã¯å…¬å¼ã®æ–‡å­—åˆ—ã ã‘ã‚’æ‰±ãˆã°ã‚ˆã„ã€‚
+  // ï¼ˆwrite()ã¯ãƒ“ãƒ¥ãƒ¼ãƒ¯ã§ã¯ä½¿ã‚ã‚Œãªã„ã€‚m_optionsã¯ä¿æŒã—ã¦ã„ã‚‹å€¤ã®ã¾ã¾å‡ºåŠ›ã™ã‚‹ï¼‰
   //------------------
 
   // TFrameId str2Fid(const QString&) const;

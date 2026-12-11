@@ -178,10 +178,10 @@ void MyParams::setBacksideImgPath(const QString& val) {
 
 QImage MyParams::scribbleImage(int page) {
   QSize templatePixelSize = m_currentTmpl->getPixelSize();
-  // map‚É‚ ‚ê‚Î‚»‚ê‚ğ•Ô‚·
+  // mapã«ã‚ã‚Œã°ãã‚Œã‚’è¿”ã™
   if (m_scribbleImages.contains(page)) {
     QImage img = m_scribbleImages.value(page);
-    // ‰æ‘œ‚ªƒeƒ“ƒvƒŒ[ƒgƒTƒCƒY‚æ‚è‚à¬‚³‚¢ê‡AŠg’£‚·‚é
+    // ç”»åƒãŒãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆã‚µã‚¤ã‚ºã‚ˆã‚Šã‚‚å°ã•ã„å ´åˆã€æ‹¡å¼µã™ã‚‹
     if (img.size() != templatePixelSize) {
       img = img.copy(0, 0, std::max(img.width(), templatePixelSize.width()),
                      std::max(img.height(), templatePixelSize.height()));
@@ -190,7 +190,7 @@ QImage MyParams::scribbleImage(int page) {
     return img;
   }
 
-  // –³‚¯‚ê‚Îƒtƒ@ƒCƒ‹‚ğƒ[ƒh‚·‚é
+  // ç„¡ã‘ã‚Œã°ãƒ•ã‚¡ã‚¤ãƒ«ã‚’ãƒ­ãƒ¼ãƒ‰ã™ã‚‹
   QString imgName =
       pageNumber2Name(page, m_currentTmpl->parallelPageCount()) + ".png";
 
@@ -198,7 +198,7 @@ QImage MyParams::scribbleImage(int page) {
     QImage img;
     img.load(getImageFolderPath() + "/" + imgName);
     if (!img.isNull()) {
-      // ‰æ‘œ‚ªƒeƒ“ƒvƒŒ[ƒgƒTƒCƒY‚æ‚è‚à¬‚³‚¢ê‡AŠg’£‚·‚é
+      // ç”»åƒãŒãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆã‚µã‚¤ã‚ºã‚ˆã‚Šã‚‚å°ã•ã„å ´åˆã€æ‹¡å¼µã™ã‚‹
       if (img.size() != templatePixelSize) {
         img = img.copy(0, 0, std::max(img.width(), templatePixelSize.width()),
                        std::max(img.height(), templatePixelSize.height()));
@@ -346,7 +346,7 @@ QString MyParams::getImageFolderPath(QString xdtsPath) {
   QFileInfo fi(xdtsPath);
   QString fileName = fi.fileName();
 
-  // _genga_ts, _douga_ts ‚ğŠÜ‚Şê‡‚Íæ‚èœ‚­
+  // _genga_ts, _douga_ts ã‚’å«ã‚€å ´åˆã¯å–ã‚Šé™¤ã
   fileName = fileName.remove(MyParams::instance()->suffix((WorkFlowType)Genga),
                              Qt::CaseInsensitive);
   fileName = fileName.remove(MyParams::instance()->suffix((WorkFlowType)Douga),
@@ -458,7 +458,7 @@ bool MyParams::loadFormatSettingsIfExists() {
   QString areaName =
       settings.value("ExportArea", exportAreaNameList[m_exportArea]).toString();
   m_exportArea = (ExportArea)exportAreaNameList.indexOf(areaName);
-  // Œ´‰æ/“®‰æƒV[ƒg‚Ìê‡‚Í•\¦ƒGƒŠƒAŒˆ‚ß‘Å‚¿
+  // åŸç”»/å‹•ç”»ã‚·ãƒ¼ãƒˆã®å ´åˆã¯è¡¨ç¤ºã‚¨ãƒªã‚¢æ±ºã‚æ‰“ã¡
   if (m_currentXdtsPaths.size() == 1 &&
       !m_currentXdtsPaths.contains(Area_Unspecified))
     m_exportArea = m_currentXdtsPaths.firstKey();
@@ -551,7 +551,7 @@ void MyParams::saveFormatSettings() {
 
 namespace {
 // Settings key of the file suffix for each workflow.
-// ƒ[ƒNƒtƒ[‚²‚Æ‚Ìƒtƒ@ƒCƒ‹–¼ƒTƒtƒBƒbƒNƒX‚Ìİ’èƒL[B
+// ãƒ¯ãƒ¼ã‚¯ãƒ•ãƒ­ãƒ¼ã”ã¨ã®ãƒ•ã‚¡ã‚¤ãƒ«åã‚µãƒ•ã‚£ãƒƒã‚¯ã‚¹ã®è¨­å®šã‚­ãƒ¼ã€‚
 QString suffixSettingsKey(WorkFlowType type) {
   static const char* names[WorkFlowTypeCount] = {"Genga", "Douga", "LO",
                                                  "RoughGen"};
@@ -586,7 +586,7 @@ bool MyParams::loadUserSettingsIfExists() {
   m_emptyFrameForAE =
       settings.value("EmptyFrameForAE", m_emptyFrameForAE).toInt();
   // An empty value is ignored (the current suffix is kept).
-  // ‹ó‚Ì’l‚Í–³‹‚·‚éiŒ»İ‚ÌƒTƒtƒBƒbƒNƒX‚ğ‚»‚Ì‚Ü‚Üg‚¤jB
+  // ç©ºã®å€¤ã¯ç„¡è¦–ã™ã‚‹ï¼ˆç¾åœ¨ã®ã‚µãƒ•ã‚£ãƒƒã‚¯ã‚¹ã‚’ãã®ã¾ã¾ä½¿ã†ï¼‰ã€‚
   for (int i = 0; i < WorkFlowTypeCount; i++) {
     WorkFlowType type = (WorkFlowType)i;
     QString suffix    = settings.value(suffixSettingsKey(type)).toString();
@@ -610,7 +610,7 @@ bool MyParams::loadUserSettingsIfExists() {
 
 void MyParams::registerDefaultStamps() {
   StampTool* stampTool = dynamic_cast<StampTool*>(getTool(Tool_Stamp));
-  // ƒXƒ^ƒ“ƒv‰æ‘œ‚Ì“o˜^
+  // ã‚¹ã‚¿ãƒ³ãƒ—ç”»åƒã®ç™»éŒ²
   QPixmap circlePm(55, 55);
   circlePm.fill(Qt::transparent);
   QPainter p(&circlePm);
@@ -647,7 +647,7 @@ void MyParams::registerDefaultStamps() {
   p.setFont(QFont("Meiryo", 25));
   p.drawText(QRectF(0, 23, 120, 37), Qt::AlignCenter,
              QDate::currentDate().toString("MM/dd"));
-  p.setFont(QFont(QString::fromLocal8Bit("UD ƒfƒWƒ^ƒ‹ ‹³‰È‘‘Ì NK"), 27,
+  p.setFont(QFont(QString::fromUtf8("UD ãƒ‡ã‚¸ã‚¿ãƒ« æ•™ç§‘æ›¸ä½“ NK"), 27,
                   QFont::Bold));
   QString name = MyParams::instance()->approvalName();
   QFontMetrics fm(p.font());
@@ -731,9 +731,9 @@ QRect MyParams::loadWindowGeometry() const {
 }
 
 void MyParams::convertCompatibleParameters() {
-  // loadFormatSettingsIfExists ¨ ƒeƒ“ƒvƒŒ[ƒg“Ç‚İ‚İŒãA
-  // m_dougaColumnOffset‚ª0‚æ‚è‘å‚«‚¢’l‚Ì‚Æ‚«Am_gengaLevelsCount‚ğ
-  // ƒeƒ“ƒvƒŒ[ƒg‚ÌŒ´‰æ—“‚Ì—ñ”‚Ém_dougaColumnOffset‚ğ‘«‚µ‚½’l‚É‚·‚é
+  // loadFormatSettingsIfExists â†’ ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆèª­ã¿è¾¼ã¿å¾Œã€
+  // m_dougaColumnOffsetãŒ0ã‚ˆã‚Šå¤§ãã„å€¤ã®ã¨ãã€m_gengaLevelsCountã‚’
+  // ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆã®åŸç”»æ¬„ã®åˆ—æ•°ã«m_dougaColumnOffsetã‚’è¶³ã—ãŸå€¤ã«ã™ã‚‹
   if (m_dougaColumnOffset > 0) {
     assert(m_gengaLevelsCount = GengaLevelsCount_Auto);
     XSheetPDFTemplate* tmpl = currentTemplate();
@@ -766,7 +766,7 @@ bool MyParams::somethingIsDirty() {
 }
 
 void MyParams::saveChanges() {
-  // ƒtƒHƒ‹ƒ_ì¬
+  // ãƒ•ã‚©ãƒ«ãƒ€ä½œæˆ
   QString imageFolderPath = getImageFolderPath();
   if (!QDir(imageFolderPath).exists()) {
     QDir folderPath(imageFolderPath);
@@ -775,13 +775,13 @@ void MyParams::saveChanges() {
     // save format settings even if it is unchanged from the default
     m_isFormatDirty = true;
   }
-  // dirty‚È‰æ‘œ‚ğ•Û‘¶
+  // dirtyãªç”»åƒã‚’ä¿å­˜
   QSize templatePixelSize = m_currentTmpl->getPixelSize();
   for (int page : m_scribbleImages.keys()) {
     if (m_dirtyFlags.value(page, false)) {
       QString imgName =
           pageNumber2Name(page, m_currentTmpl->parallelPageCount()) + ".png";
-      // •Û‘¶‚ÍŒ»İ‚Ìƒeƒ“ƒvƒŒ[ƒgƒTƒCƒY‚ÉØ‚è”²‚¢‚Ä•Û‘¶‚·‚é
+      // ä¿å­˜æ™‚ã¯ç¾åœ¨ã®ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆã‚µã‚¤ã‚ºã«åˆ‡ã‚ŠæŠœã„ã¦ä¿å­˜ã™ã‚‹
       QImage img =
           m_scribbleImages.value(page).copy(QRect(QPoint(), templatePixelSize));
       img.save(QDir(imageFolderPath).absoluteFilePath(imgName));
@@ -857,7 +857,7 @@ QString MyParams::currentXdtsPath(ExportArea id) {
   return m_currentXdtsPaths.value(id);
 }
 
-// Œ´‰æ“®‰æ‚ÌƒyƒA‚ğ“¯‚É“o˜^
+// åŸç”»å‹•ç”»ã®ãƒšã‚¢ã‚’åŒæ™‚ã«ç™»éŒ²
 void MyParams::setCurrentXdtsPath(const QString& path) {
   MyParams* p = MyParams::instance();
   m_currentXdtsPaths.clear();
@@ -881,7 +881,7 @@ void MyParams::setCurrentXdtsPath(const QString& path) {
     }
     m_exportArea = Area_Cells;
   }
-  // LO ‚Æ ƒ‰ƒtŒ´ ‚ÍƒAƒNƒVƒ‡ƒ“—“ŒÅ’è
+  // LO ã¨ ãƒ©ãƒ•åŸ ã¯ã‚¢ã‚¯ã‚·ãƒ§ãƒ³æ¬„å›ºå®š
   else if (fileName.contains(p->suffix(LO)) ||
            fileName.contains(p->suffix(RoughGen))) {
     m_currentXdtsPaths.insert(Area_Actions, path);
@@ -916,14 +916,14 @@ QString MyParams::backsideImgPath(bool asIs) const {
   return QDir(PathUtils::getResourceDirPath()).absoluteFilePath(retPath);
 }
 
-// Area‚ª‚ ‚éê‡‚Í‚»‚ê‚ğ•Ô‚·BUnspecified‚¾‚¯‚ª‚ ‚éê‡‚Í‚»‚¿‚ç‚ğ•Ô‚·
+// AreaãŒã‚ã‚‹å ´åˆã¯ãã‚Œã‚’è¿”ã™ã€‚Unspecifiedã ã‘ãŒã‚ã‚‹å ´åˆã¯ãã¡ã‚‰ã‚’è¿”ã™
 QMap<int, QList<int>>& MyParams::mixUpColumnsKeyframes(ExportArea area) {
   if (m_mixUpColumnsKeyframes.contains(area))
     return m_mixUpColumnsKeyframes[area].keyframes;
   if (m_mixUpColumnsKeyframes.contains(Area_Unspecified))
     return m_mixUpColumnsKeyframes[Area_Unspecified].keyframes;
 
-  // V‚½‚ÉMap‚ğ“o˜^
+  // æ–°ãŸã«Mapã‚’ç™»éŒ²
   ExportArea regArea =
       (MyParams::isMixUpColumnsKeyframesShared()) ? Area_Unspecified : area;
 
@@ -943,7 +943,7 @@ QStringList MyParams::mixUpColumnsNames(ExportArea area) const {
 
 void MyParams::unifyOrSeparateMixupColumnsKeyframes(bool unify) {
   if (unify) {
-    m_mixUpColumnsKeyframes.remove(Area_Unspecified);  // ”O‚Ì‚½‚ß
+    m_mixUpColumnsKeyframes.remove(Area_Unspecified);  // å¿µã®ãŸã‚
     if (m_mixUpColumnsKeyframes.contains(Area_Actions)) {
       m_mixUpColumnsKeyframes.insert(
           Area_Unspecified, m_mixUpColumnsKeyframes.value(Area_Actions));

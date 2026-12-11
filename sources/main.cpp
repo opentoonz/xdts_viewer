@@ -45,11 +45,11 @@ int main(int argc, char* argv[]) {
   // has already handed its request to the running mothership and must exit
   // without doing any of the setup below; a Mothership process never shows a
   // window and just serves IPC requests until every worker window has closed.
-  // ’Pˆê‹N“®Eƒ}ƒ‹ƒ`ƒEƒBƒ“ƒhƒE‚Ì’²®B”ñASCIIƒpƒX‚ªWindows‚Å‰ó‚ê‚È‚¢‚æ‚¤A
-  // ¶‚Ìargv‚Å‚Í‚È‚­QApplication::arguments()‚ğg‚¤BForwarded(“]‘—Ï‚İ)‚Ì
-  // ê‡‚ÍŠù‚É‰Ò“­’†‚Ì•êŠÍ‚Ö—v‹‚ğ“n‚µI‚¦‚Ä‚¢‚é‚½‚ßAˆÈ‰º‚Ì‰Šú‰»‚ğˆêØ
-  // s‚í‚¸‚ÉI—¹‚·‚éBMothership(•êŠÍ)‚Ìê‡‚ÍƒEƒBƒ“ƒhƒE‚ğ•\¦‚¹‚¸A‘S‚Ä‚Ì
-  // ƒ[ƒJ[ƒEƒBƒ“ƒhƒE‚ª•Â‚¶‚é‚Ü‚ÅIPC—v‹‚ğˆ—‚µ‘±‚¯‚éB
+  // å˜ä¸€èµ·å‹•ãƒ»ãƒãƒ«ãƒã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®èª¿æ•´ã€‚éASCIIãƒ‘ã‚¹ãŒWindowsã§å£Šã‚Œãªã„ã‚ˆã†ã€
+  // ç”Ÿã®argvã§ã¯ãªãQApplication::arguments()ã‚’ä½¿ã†ã€‚Forwarded(è»¢é€æ¸ˆã¿)ã®
+  // å ´åˆã¯æ—¢ã«ç¨¼åƒä¸­ã®æ¯è‰¦ã¸è¦æ±‚ã‚’æ¸¡ã—çµ‚ãˆã¦ã„ã‚‹ãŸã‚ã€ä»¥ä¸‹ã®åˆæœŸåŒ–ã‚’ä¸€åˆ‡
+  // è¡Œã‚ãšã«çµ‚äº†ã™ã‚‹ã€‚Mothership(æ¯è‰¦)ã®å ´åˆã¯ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’è¡¨ç¤ºã›ãšã€å…¨ã¦ã®
+  // ãƒ¯ãƒ¼ã‚«ãƒ¼ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒé–‰ã˜ã‚‹ã¾ã§IPCè¦æ±‚ã‚’å‡¦ç†ã—ç¶šã‘ã‚‹ã€‚
   QString initialPath;
   InstanceManager::Role role =
       InstanceManager::instance()->bootstrap(a.arguments(), initialPath);
@@ -62,11 +62,11 @@ int main(int argc, char* argv[]) {
   // QFileOpenEvent on whichever process is already running instead. This
   // has no effect on Windows, where every launch is a fresh process with
   // its own argv.
-  // macOS‚Å‚ÍA‹N“®‚É“n‚³‚ê‚½‚Ì‚Æ‚Í•Ê‚Ìƒtƒ@ƒCƒ‹‚É‘Î‚·‚éFinder/`open`‚Ì
-  // —v‹‚ÍV‹KƒvƒƒZƒX‚ğ‹N“®‚µ‚È‚¢iLaunch Services‚ªƒoƒ“ƒhƒ‹‚ğŠù‚É
-  // Às’†‚Æ‚İ‚È‚·‚½‚ßjB‘ã‚í‚è‚ÉAŠù‚ÉÀs’†‚Ì‚¢‚¸‚ê‚©‚ÌƒvƒƒZƒX‚Ö
-  // QFileOpenEvent‚Æ‚µ‚Ä“Í‚­BŠe‹N“®‚ªŒÅ—L‚Ìargv‚ğ‚ÂV‹KƒvƒƒZƒX‚Æ
-  // ‚È‚éWindows‚Å‚Í‰e‹¿‚µ‚È‚¢B
+  // macOSã§ã¯ã€èµ·å‹•æ™‚ã«æ¸¡ã•ã‚ŒãŸã®ã¨ã¯åˆ¥ã®ãƒ•ã‚¡ã‚¤ãƒ«ã«å¯¾ã™ã‚‹Finder/`open`ã®
+  // è¦æ±‚ã¯æ–°è¦ãƒ—ãƒ­ã‚»ã‚¹ã‚’èµ·å‹•ã—ãªã„ï¼ˆLaunch ServicesãŒãƒãƒ³ãƒ‰ãƒ«ã‚’æ—¢ã«
+  // å®Ÿè¡Œä¸­ã¨ã¿ãªã™ãŸã‚ï¼‰ã€‚ä»£ã‚ã‚Šã«ã€æ—¢ã«å®Ÿè¡Œä¸­ã®ã„ãšã‚Œã‹ã®ãƒ—ãƒ­ã‚»ã‚¹ã¸
+  // QFileOpenEventã¨ã—ã¦å±Šãã€‚å„èµ·å‹•ãŒå›ºæœ‰ã®argvã‚’æŒã¤æ–°è¦ãƒ—ãƒ­ã‚»ã‚¹ã¨
+  // ãªã‚‹Windowsã§ã¯å½±éŸ¿ã—ãªã„ã€‚
   qApp->installEventFilter(InstanceManager::instance());
 #endif
 
@@ -84,8 +84,8 @@ int main(int argc, char* argv[]) {
 
   // Worker windows receive reload/activate pushes from the mothership when
   // another launch requests the file already open in this window.
-  // ƒ[ƒJ[ƒEƒBƒ“ƒhƒE‚ÍA•Ê‚Ì‹N“®‚ª‚±‚ÌƒEƒBƒ“ƒhƒE‚ÅŠù‚ÉŠJ‚¢‚Ä‚¢‚éƒtƒ@ƒCƒ‹
-  // ‚ğ—v‹‚µ‚½ÛA•êŠÍ‚©‚ç‚ÌÄ“Ç‚İ‚İE‘O–Ê‰»‚Ìw¦‚ğó‚¯æ‚éB
+  // ãƒ¯ãƒ¼ã‚«ãƒ¼ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã¯ã€åˆ¥ã®èµ·å‹•ãŒã“ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã§æ—¢ã«é–‹ã„ã¦ã„ã‚‹ãƒ•ã‚¡ã‚¤ãƒ«
+  // ã‚’è¦æ±‚ã—ãŸéš›ã€æ¯è‰¦ã‹ã‚‰ã®å†èª­ã¿è¾¼ã¿ãƒ»å‰é¢åŒ–ã®æŒ‡ç¤ºã‚’å—ã‘å–ã‚‹ã€‚
   if (role == InstanceManager::Role::Worker) {
     QObject::connect(InstanceManager::instance(),
                      &InstanceManager::reloadAndActivateRequested, &w,

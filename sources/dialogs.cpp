@@ -1,4 +1,4 @@
-﻿#include "dialogs.h"
+#include "dialogs.h"
 #include "myparams.h"
 #include "pathutils.h"
 
@@ -542,7 +542,7 @@ PreferencesDialog::PreferencesDialog(QWidget* parent) : QDialog(parent) {
   QPushButton* closeButton = new QPushButton(tr("OK"), this);
 
   m_languageCombo->addItem("English", "en");
-  m_languageCombo->addItem(QString::fromLocal8Bit("日本語"), "ja");
+  m_languageCombo->addItem(QString::fromUtf8("日本語"), "ja");
   m_languageCombo->addItem(QString::fromUtf8(u8"简体中文"), "zh_CN");
   m_lineColorButton->setFocusPolicy(Qt::NoFocus);
   stampBrowseButton->setFixedSize(20, 20);

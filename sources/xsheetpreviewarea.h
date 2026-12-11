@@ -160,18 +160,18 @@ protected:
   // QMap<ExportArea, QMap<QString, QList<int> >> m_terekoColumns;
 
   struct RepeatInfo {
-    int repeatChunkStartFrame;  // ƒ`ƒƒƒ“ƒN‚ÌƒXƒ^[ƒgˆÊ’u
-    int repeatChunkLength;      // ƒ`ƒƒƒ“ƒN‚Ì’·‚³
-    int repeatEndFrame;         // ŒJ‚è•Ô‚µ‚ÌI‚í‚èƒtƒŒ[ƒ€
+    int repeatChunkStartFrame;  // ãƒãƒ£ãƒ³ã‚¯ã®ã‚¹ã‚¿ãƒ¼ãƒˆä½ç½®
+    int repeatChunkLength;      // ãƒãƒ£ãƒ³ã‚¯ã®é•·ã•
+    int repeatEndFrame;         // ç¹°ã‚Šè¿”ã—ã®çµ‚ã‚ã‚Šãƒ•ãƒ¬ãƒ¼ãƒ 
   };
 
-  // QMap<int,QList<RepeatInfo>> ¨ colId ‚²‚Æ‚ÌƒŠƒs[ƒgî•ñ
+  // QMap<int,QList<RepeatInfo>> â†’ colId ã”ã¨ã®ãƒªãƒ”ãƒ¼ãƒˆæƒ…å ±
   QMap<ExportArea, QMap<int, QList<RepeatInfo>>> m_repeatColumns;
 
   QString m_skippedDrawingText;
 
   int m_duration;
-  int m_longestDuration;  // ˆê”Ô’·‚¢—ñ‚Ì’·‚³
+  int m_longestDuration;  // ä¸€ç•ªé•·ã„åˆ—ã®é•·ã•
   bool m_useExtraColumns;
 
   void adjustSpacing(QPainter& painter, const int width, const QString& label,
@@ -234,8 +234,8 @@ protected:
 
   void setPenVisible(bool show);
 
-  // drawXsheetContents‚©‚çŒÄ‚Î‚ê‚éBƒeƒŒƒRî•ñ‚ğ“¥‚Ü‚¦‚Ä
-  // Še•\¦—ñ‚ÌŠeƒtƒŒ[ƒ€‚Å‚Ìd‚Ë‡‚ğ‹L˜^‚·‚é
+  // drawXsheetContentsã‹ã‚‰å‘¼ã°ã‚Œã‚‹ã€‚ãƒ†ãƒ¬ã‚³æƒ…å ±ã‚’è¸ã¾ãˆã¦
+  // å„è¡¨ç¤ºåˆ—ã®å„ãƒ•ãƒ¬ãƒ¼ãƒ ã§ã®é‡ã­é †ã‚’è¨˜éŒ²ã™ã‚‹
   QList<QList<int>> getOccupiedColumns(ExportArea area, int startColId,
                                        int colsInPage, int startFrame);
 
@@ -268,7 +268,7 @@ public:
 
   QSize getPixelSize();
 
-  // AETool, DyeTool—p
+  // AETool, DyeToolç”¨
   // QMap<ExportArea, QList<QList<QRect>>> m_colLabelRects;
   // QMap<ExportArea, QList<QList<QRect>>> m_cellRects;
   QList<QList<QRect>> colLabelRects(ExportArea area) {

@@ -156,7 +156,7 @@ MyWindow::MyWindow()
   QColor currentColor  = MyParams::instance()->currentColor();
   m_currentColorAction =
       toolBar->addAction(color2Icon(currentColor), tr("Current Color"));
-  // F‘I‘ğ‚Ìƒƒjƒ…[
+  // è‰²é¸æŠã®ãƒ¡ãƒ‹ãƒ¥ãƒ¼
   QToolButton* currentColorButton = qobject_cast<QToolButton*>(
       toolBar->widgetForAction(m_currentColorAction));
   QMenu* currentColorMenu         = new QMenu(this);
@@ -190,7 +190,7 @@ MyWindow::MyWindow()
   brushToolAct->setData(Tool_Brush);
   m_toolActionGroup->addAction(brushToolAct);
 
-  // ƒyƒ“ƒc[ƒ‹‚Ìƒƒjƒ…[
+  // ãƒšãƒ³ãƒ„ãƒ¼ãƒ«ã®ãƒ¡ãƒ‹ãƒ¥ãƒ¼
   QToolButton* brushButton =
       qobject_cast<QToolButton*>(toolBar->widgetForAction(brushToolAct));
   QMenu* brushMenu             = new QMenu(this);
@@ -233,7 +233,7 @@ MyWindow::MyWindow()
   selectionToolAct->setData(Tool_Selection);
   m_toolActionGroup->addAction(selectionToolAct);
 
-  // ‘I‘ğƒc[ƒ‹‚Ìƒƒjƒ…[
+  // é¸æŠãƒ„ãƒ¼ãƒ«ã®ãƒ¡ãƒ‹ãƒ¥ãƒ¼
   QToolButton* selectionToolButton =
       qobject_cast<QToolButton*>(toolBar->widgetForAction(selectionToolAct));
   QMenu* selectionMenu             = new QMenu(this);
@@ -272,7 +272,7 @@ MyWindow::MyWindow()
   lineToolAct->setData(Tool_Line);
   m_toolActionGroup->addAction(lineToolAct);
 
-  // ƒ‰ƒCƒ“ƒc[ƒ‹‚Ìƒƒjƒ…[
+  // ãƒ©ã‚¤ãƒ³ãƒ„ãƒ¼ãƒ«ã®ãƒ¡ãƒ‹ãƒ¥ãƒ¼
   QToolButton* lineToolButton =
       qobject_cast<QToolButton*>(toolBar->widgetForAction(lineToolAct));
   QMenu* lineMenu             = new QMenu(this);
@@ -296,7 +296,7 @@ MyWindow::MyWindow()
   stampToolAct->setData(Tool_Stamp);
   m_toolActionGroup->addAction(stampToolAct);
 
-  // ƒXƒ^ƒ“ƒvƒc[ƒ‹‚Ìƒƒjƒ…[
+  // ã‚¹ã‚¿ãƒ³ãƒ—ãƒ„ãƒ¼ãƒ«ã®ãƒ¡ãƒ‹ãƒ¥ãƒ¼
   QToolButton* stampToolButton =
       qobject_cast<QToolButton*>(toolBar->widgetForAction(stampToolAct));
   QMenu* stampMenu             = new QMenu(this);
@@ -317,7 +317,7 @@ MyWindow::MyWindow()
   stampToolButton->setMenu(stampMenu);
   stampToolButton->setStyle(new MyToolButtonProxyStyle);
 
-  // “®‰æ”Ô†’…Fƒc[ƒ‹
+  // å‹•ç”»ç•ªå·ç€è‰²ãƒ„ãƒ¼ãƒ«
   QAction* dyeToolAct =
       toolBar->addAction(QIcon(":Resources/dye.svg"), tr("Dye Numbers (D)"));
   dyeToolAct->setCheckable(true);
@@ -325,7 +325,7 @@ MyWindow::MyWindow()
   dyeToolAct->setData(Tool_Dye);
   m_toolActionGroup->addAction(dyeToolAct);
 
-  // AEƒ^ƒCƒ€ƒŠƒ}ƒbƒv‘‚«o‚µƒc[ƒ‹
+  // AEã‚¿ã‚¤ãƒ ãƒªãƒãƒƒãƒ—æ›¸ãå‡ºã—ãƒ„ãƒ¼ãƒ«
   QAction* aeToolAct =
       toolBar->addAction(QIcon(":Resources/ae.svg"),
                          tr("Copy After Effects Keyframe Data To Clipboard"));
@@ -366,7 +366,7 @@ MyWindow::MyWindow()
   central->setLayout(layout);
   setCentralWidget(central);
 
-  // ƒRƒ}ƒ“ƒh‚Ì“o˜^
+  // ã‚³ãƒãƒ³ãƒ‰ã®ç™»éŒ²
   QAction* cutCmd      = new QAction(tr("Cut"));
   QAction* copyCmd     = new QAction(tr("Copy"));
   QAction* pasteCmd    = new QAction(tr("Paste"));
@@ -632,7 +632,7 @@ void MyWindow::updatePreview() {
   // m_serialFrameNumberCB->setDisabled(framePageCount == 1);
   // m_levelNameOnBottomCB->setEnabled(m_duration > 36);
 
-  // ƒƒ‚‰æ‘œ‚ÌŠi”[
+  // ãƒ¡ãƒ¢ç”»åƒã®æ ¼ç´
   if (!m_previewPane->scribbleImage().isNull())
     MyParams::instance()->setScribbleImage(MyParams::instance()->currentPage(),
                                            m_previewPane->scribbleImage());
@@ -657,7 +657,7 @@ void MyWindow::updatePreview() {
     if (duration() > 0) tmpl->drawXsheetContents(painter, fPage, pPage, true);
     m_previewPane->setPixmap(pm);
   }
-  // ‚±‚±‚Åƒƒ‚‰æ‘œ‚ğŠi”[B•\¦‚É“Ç‚İ‚İ‚ğs‚¤B
+  // ã“ã“ã§ãƒ¡ãƒ¢ç”»åƒã‚’æ ¼ç´ã€‚è¡¨ç¤ºæ™‚ã«èª­ã¿è¾¼ã¿ã‚’è¡Œã†ã€‚
   m_previewPane->setScribbleImage(
       MyParams::instance()->scribbleImage(currentPage));
 
@@ -688,7 +688,7 @@ void MyWindow::setPage(int page) {
 
 int MyWindow::duration() {
   if (m_durations.isEmpty()) return 0;
-  // “®‰æƒV[ƒg‚ª‚ ‚éê‡‚Í‚»‚¿‚ç‚ğ—Dæ
+  // å‹•ç”»ã‚·ãƒ¼ãƒˆãŒã‚ã‚‹å ´åˆã¯ãã¡ã‚‰ã‚’å„ªå…ˆ
   if (m_durations.contains(Area_Cells))
     return m_durations.value(Area_Cells);
   else
@@ -813,7 +813,7 @@ void MyWindow::onStampTypeActionTriggered(QAction* act) {
 //---------------------------------------------------
 void MyWindow::onUndo() {
   if (MyParams::instance()->isBusy()) return;
-  // ‚±‚êˆÈãUndo‚Å‚«‚È‚¯‚ê‚ÎŒx‚ğo‚µ‚Äreturn
+  // ã“ã‚Œä»¥ä¸ŠUndoã§ããªã‘ã‚Œã°è­¦å‘Šã‚’å‡ºã—ã¦return
   if (!MyParams::instance()->undoStack()->canUndo()) {
     QMessageBox::warning(this, tr("Undo"),
                          tr("No more Undo operations available."),
@@ -827,7 +827,7 @@ void MyWindow::onUndo() {
 
 void MyWindow::onRedo() {
   if (MyParams::instance()->isBusy()) return;
-  // ‚±‚êˆÈãRedo‚Å‚«‚È‚¯‚ê‚ÎŒx‚ğo‚µ‚Äreturn
+  // ã“ã‚Œä»¥ä¸ŠRedoã§ããªã‘ã‚Œã°è­¦å‘Šã‚’å‡ºã—ã¦return
   if (!MyParams::instance()->undoStack()->canRedo()) {
     QMessageBox::warning(this, tr("Redo"),
                          tr("No more Redo operations available."),
@@ -840,13 +840,13 @@ void MyWindow::onRedo() {
 }
 
 void MyWindow::onLoad(const QString& xdtsPath) {
-  // ‘O‚Ìƒtƒ@ƒCƒ‹‚Ì•Û‘¶Šm”F
+  // å‰ã®ãƒ•ã‚¡ã‚¤ãƒ«ã®ä¿å­˜ç¢ºèª
   if (m_data) {
     bool ok = askAndSaveChanges();
     if (!ok) return;
   }
 
-  // ‚±‚±‚Åƒuƒ‰ƒEƒU‚ğŠJ‚¢‚ÄXDTS‚ğw’è‚³‚¹‚é
+  // ã“ã“ã§ãƒ–ãƒ©ã‚¦ã‚¶ã‚’é–‹ã„ã¦XDTSã‚’æŒ‡å®šã•ã›ã‚‹
   QString currentXdtsPath = xdtsPath;
   if (currentXdtsPath.isEmpty()) {
     QString dirPath =
@@ -874,19 +874,19 @@ void MyWindow::onLoad(const QString& xdtsPath) {
     MyParams::instance()->setCurrentXdtsPath(currentXdtsPath);
   // Keep the mothership process's open-file registry in sync with this
   // window (File > Open / drag & drop may switch to a different file).
-  // •êŠÍƒvƒƒZƒX‚ÌŠJ‚¢‚Ä‚¢‚éƒtƒ@ƒCƒ‹ˆê——‚ğ‚±‚ÌƒEƒBƒ“ƒhƒE‚Æ“¯Šú‚³‚¹‚é
-  // iFile > Open
-  // ‚âƒhƒ‰ƒbƒO•ƒhƒƒbƒv‚Å•Êƒtƒ@ƒCƒ‹‚ÉØ‚è‘Ö‚í‚éê‡‚ª‚ ‚é‚½‚ßjB Both paths
+  // æ¯è‰¦ãƒ—ãƒ­ã‚»ã‚¹ã®é–‹ã„ã¦ã„ã‚‹ãƒ•ã‚¡ã‚¤ãƒ«ä¸€è¦§ã‚’ã“ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã¨åŒæœŸã•ã›ã‚‹
+  // ï¼ˆFile > Open
+  // ã‚„ãƒ‰ãƒ©ãƒƒã‚°ï¼†ãƒ‰ãƒ­ãƒƒãƒ—ã§åˆ¥ãƒ•ã‚¡ã‚¤ãƒ«ã«åˆ‡ã‚Šæ›¿ã‚ã‚‹å ´åˆãŒã‚ã‚‹ãŸã‚ï¼‰ã€‚ Both paths
   // of a paired genga/douga sheet are sent, since setCurrentXdtsPath() may have
   // resolved a counterpart file into exposeAreas().
-  // Œ´‰æ—“^“®‰æ—“‚ÌƒyƒAƒV[ƒg‚ğŠJ‚¢‚Ä‚¢‚éê‡‚ÍAsetCurrentXdtsPath()‚ª
-  // ‰ğŒˆ‚µ‚½‘Š•û‚ÌƒpƒX‚àŠÜ‚ß‚Ä—¼•û‘—‚éB
+  // åŸç”»æ¬„ï¼å‹•ç”»æ¬„ã®ãƒšã‚¢ã‚·ãƒ¼ãƒˆã‚’é–‹ã„ã¦ã„ã‚‹å ´åˆã¯ã€setCurrentXdtsPath()ãŒ
+  // è§£æ±ºã—ãŸç›¸æ–¹ã®ãƒ‘ã‚¹ã‚‚å«ã‚ã¦ä¸¡æ–¹é€ã‚‹ã€‚
   QStringList openXdtsPaths;
   for (auto areaId : MyParams::instance()->exposeAreas())
     openXdtsPaths << MyParams::instance()->currentXdtsPath(areaId);
   InstanceManager::instance()->notifyPathChanged(openXdtsPaths);
 
-  // è•`‚«‰æ‘œ‚ÌƒŠƒZƒbƒg
+  // æ‰‹æãç”»åƒã®ãƒªã‚»ãƒƒãƒˆ
   m_previewPane->setScribbleImage(QImage());
 
   m_columns.clear();
@@ -928,18 +928,18 @@ void MyWindow::onLoad(const QString& xdtsPath) {
       QString levelName = layerNames.at(column);
       QList<int> tick1, tick2;
       bool isHoldFrame =
-          false;  // 1ƒtƒŒ[ƒ€–Ú‚Ì’l‚Æ‹óƒZƒ‹‚Ì‚İŠi”[‚³‚ê‚½—ñ‚Ítrue‚ğ•Ô‚·
+          false;  // 1ãƒ•ãƒ¬ãƒ¼ãƒ ç›®ã®å€¤ã¨ç©ºã‚»ãƒ«ã®ã¿æ ¼ç´ã•ã‚ŒãŸåˆ—ã¯trueã‚’è¿”ã™
       QVector<FrameData> track =
           cellField.getColumnTrack(column, tick1, tick2, isHoldFrame);
       // std::cout << "level:" << levelName.toStdString() << "   trackSize:" <<
       // track.size() << std::endl;
-      //  ‹óƒZƒ‹‚Å–„‚ß‚é
-      //  std::max‚ğ—p‚¢‚Ä‚¢‚é‚Ì‚ÍAŒ´‰æƒV[ƒg‚Æ“®‰æƒV[ƒg‚ÌÚ‚ªˆá‚¤ê‡‚Ö‚Ì‘Î‰B
-      //  “®‰æƒV[ƒg‚ª‚ ‚éê‡A‚»‚¿‚ç‚ÌÚ‚ğ—Dæ‚·‚é
+      //  ç©ºã‚»ãƒ«ã§åŸ‹ã‚ã‚‹
+      //  std::maxã‚’ç”¨ã„ã¦ã„ã‚‹ã®ã¯ã€åŸç”»ã‚·ãƒ¼ãƒˆã¨å‹•ç”»ã‚·ãƒ¼ãƒˆã®å°ºãŒé•ã†å ´åˆã¸ã®å¯¾å¿œã€‚
+      //  å‹•ç”»ã‚·ãƒ¼ãƒˆãŒã‚ã‚‹å ´åˆã€ãã¡ã‚‰ã®å°ºã‚’å„ªå…ˆã™ã‚‹
       for (int i = track.size(); i < std::max(duration(), tmpDuration); i++) {
         track.append({QString(), FrameOption_None});
         isHoldFrame =
-            false;  // ‚±‚ÌƒZƒ‹‚ÍÅŒã‚Ü‚Å~ƒƒZƒ‹‚Å‚Í‚È‚¢i“r’†‚Å‹óƒZƒ‹‚É‚È‚éj‚Ì‚Åfalse‚É–ß‚·
+            false;  // ã“ã®ã‚»ãƒ«ã¯æœ€å¾Œã¾ã§æ­¢ãƒ¡ã‚»ãƒ«ã§ã¯ãªã„ï¼ˆé€”ä¸­ã§ç©ºã‚»ãƒ«ã«ãªã‚‹ï¼‰ã®ã§falseã«æˆ»ã™
       }
       data.append({track, levelName, isHoldFrame});
     }
@@ -947,10 +947,10 @@ void MyWindow::onLoad(const QString& xdtsPath) {
     m_columns.insert(areaId, data);
   }
 
-  // ƒJƒbƒgÚ‚ğ“ü‚ê‚éiŒ´‰æ^“®‰æ—¼•û‚ ‚éê‡‚Í“®‰æ‚ğ—Dæj
+  // ã‚«ãƒƒãƒˆå°ºã‚’å…¥ã‚Œã‚‹ï¼ˆåŸç”»ï¼å‹•ç”»ä¸¡æ–¹ã‚ã‚‹å ´åˆã¯å‹•ç”»ã‚’å„ªå…ˆï¼‰
   m_settingsDialog->setDuration(duration());
 
-  // ‹ó‚Å‚à•Â‚¶‚È‚¢
+  // ç©ºã§ã‚‚é–‰ã˜ãªã„
   // if (m_columns.isEmpty()) {
   //  QMessageBox::critical(this, tr("Error"), tr("Failed to open any files."));
   //  //close();
@@ -958,10 +958,10 @@ void MyWindow::onLoad(const QString& xdtsPath) {
   //  return;
   //}
 
-  // ƒvƒƒ_ƒNƒVƒ‡ƒ“‰Šú’l‚ğ“Ç‚İ‚ŞB–³‚¯‚ê‚ÎŒˆ‚ß‘Å‚¿‚Ì‰Šú’l‚É‚·‚é
+  // ãƒ—ãƒ­ãƒ€ã‚¯ã‚·ãƒ§ãƒ³åˆæœŸå€¤ã‚’èª­ã¿è¾¼ã‚€ã€‚ç„¡ã‘ã‚Œã°æ±ºã‚æ‰“ã¡ã®åˆæœŸå€¤ã«ã™ã‚‹
   MyParams::instance()->resetValues();
 
-  // ‚à‚µİ’è‚ª‚ ‚ê‚Î“Ç‚İ‚Ş
+  // ã‚‚ã—è¨­å®šãŒã‚ã‚Œã°èª­ã¿è¾¼ã‚€
   bool settingExists = MyParams::instance()->loadFormatSettingsIfExists();
 
   initTemplate();
@@ -977,7 +977,7 @@ void MyWindow::onLoad(const QString& xdtsPath) {
   updateTitleBar();
 }
 
-// ƒ^ƒCƒgƒ‹ƒo[‚Éu–¼Ì–¢İ’èv‚Æ“ü‚ê‚é
+// ã‚¿ã‚¤ãƒˆãƒ«ãƒãƒ¼ã«ã€Œåç§°æœªè¨­å®šã€ã¨å…¥ã‚Œã‚‹
 void MyWindow::updateTitleBar() {
   QString str;
   QString path = MyParams::instance()->currentXdtsPath();
@@ -1041,9 +1041,9 @@ void MyWindow::dropEvent(QDropEvent* event) {
       QImage image(fileName);
 
       if (!image.isNull()) {
-        // 120dpiˆÈŠO‚Ìê‡AMyParams::PDF_Resolution‚Æ‚Ì”ä‚ÅŠg‘åk¬‚µ‚Ä”z’u‚·‚é
+        // 120dpiä»¥å¤–ã®å ´åˆã€MyParams::PDF_Resolutionã¨ã®æ¯”ã§æ‹¡å¤§ç¸®å°ã—ã¦é…ç½®ã™ã‚‹
         QRect rect;
-        // dpiæ‚ê‚Ä‚é‚Á‚Û‚¢‚ËBBdpi–³‚µ‚Ìê‡‚Í"4724"(120dpi)‚Æ‚È‚é‚æ‚¤‚¾
+        // dpiå–ã‚Œã¦ã‚‹ã£ã½ã„ã­ã€‚ã€‚dpiç„¡ã—ã®å ´åˆã¯"4724"(120dpi)ã¨ãªã‚‹ã‚ˆã†ã 
         int img_dpmx = image.dotsPerMeterX();
         if (img_dpmx != 4724) {
           double scaleRatio = (double)MyParams::PDF_Resolution /
@@ -1080,7 +1080,7 @@ void MyWindow::onSave() {
 void MyWindow::onExport() {
   MyParams::instance()->setScribbleImage(MyParams::instance()->currentPage(),
                                          m_previewPane->scribbleImage());
-  // ƒtƒ@ƒCƒ‹ƒpƒXæ“¾
+  // ãƒ•ã‚¡ã‚¤ãƒ«ãƒ‘ã‚¹å–å¾—
   QString defaultPath = MyParams::instance()->getImageFolderPath() + ".png";
 #ifdef WIN32
   QString fileName =
@@ -1102,7 +1102,7 @@ void MyWindow::onExport() {
 
   if (fileName.endsWith(".png")) fileName.chop(4);
 
-  // ã‘‚«Šm”F
+  // ä¸Šæ›¸ãç¢ºèª
   XSheetPDFTemplate* tmpl = MyParams::instance()->currentTemplate();
   QStringList existingNames;
   bool hasBackside = !MyParams::instance()->backsideImgPath().isEmpty();
@@ -1115,7 +1115,7 @@ void MyWindow::onExport() {
       QString pageStr = QString::number(fpage);
       if (parallelPageCount > 1) pageStr += QChar('A' + ppage);
       QString tmpFile = fileName + "_" + pageStr + ".png";
-      // ‘¶İ‚·‚éê‡‚Íƒtƒ@ƒCƒ‹–¼‚ğŠi”[
+      // å­˜åœ¨ã™ã‚‹å ´åˆã¯ãƒ•ã‚¡ã‚¤ãƒ«åã‚’æ ¼ç´
       if (QFileInfo(tmpFile).exists())
         existingNames.append(QFileInfo(tmpFile).fileName());
       if (fpage == 0) break;
@@ -1132,7 +1132,7 @@ void MyWindow::onExport() {
     if (ret != QMessageBox::Ok) return;
   }
 
-  // ‚±‚±‚©‚ç‘‚«o‚µ
+  // ã“ã“ã‹ã‚‰æ›¸ãå‡ºã—
   MyWindow::setInfo(true);
   int currentPage = (hasBackside) ? 0 : 1;
   for (int fpage = (hasBackside) ? -1 : 0; fpage < framePageCount; fpage++) {
@@ -1173,7 +1173,7 @@ void MyWindow::onExport() {
     QString dirPath = QFileInfo(fileName).absoluteDir().path();
     QDesktopServices::openUrl(QUrl::fromLocalFile(dirPath));
   }
-  // info–ß‚µ
+  // infoæˆ»ã—
   MyWindow::setInfo();
 }
 
@@ -1181,7 +1181,7 @@ void MyWindow::onExport() {
 
 void MyWindow::onCut() {
   if (MyParams::instance()->isBusy()) return;
-  // SelectionTool‚Ì‚Æ‚«‚Ì‚İ
+  // SelectionToolã®ã¨ãã®ã¿
   SelectionTool* selectionTool =
       dynamic_cast<SelectionTool*>(MyParams::instance()->currentTool());
   if (selectionTool) selectionTool->onCut();
@@ -1189,7 +1189,7 @@ void MyWindow::onCut() {
 
 void MyWindow::onCopy() {
   if (MyParams::instance()->isBusy()) return;
-  // SelectionTool‚Ì‚Æ‚«‚Ì‚İ
+  // SelectionToolã®ã¨ãã®ã¿
   SelectionTool* selectionTool =
       dynamic_cast<SelectionTool*>(MyParams::instance()->currentTool());
   if (selectionTool) selectionTool->onCopy();
@@ -1197,7 +1197,7 @@ void MyWindow::onCopy() {
 
 void MyWindow::onPaste() {
   if (MyParams::instance()->isBusy()) return;
-  // ‰æ‘œ‚Ìmimedata‚ª‚ ‚éê‡AselectionTool‚ÉØ‚è‘Ö‚¦‚Äƒ}ƒEƒXˆÊ’u‚É“\‚è•t‚¯
+  // ç”»åƒã®mimedataãŒã‚ã‚‹å ´åˆã€selectionToolã«åˆ‡ã‚Šæ›¿ãˆã¦ãƒã‚¦ã‚¹ä½ç½®ã«è²¼ã‚Šä»˜ã‘
   const QClipboard* clipboard = QApplication::clipboard();
   const QMimeData* mimeData   = clipboard->mimeData();
   if (mimeData && mimeData->hasImage()) {
@@ -1210,7 +1210,7 @@ void MyWindow::onPaste() {
 
 void MyWindow::onDelete() {
   if (MyParams::instance()->isBusy()) return;
-  // SelectionTool‚Ì‚Æ‚«‚Ì‚İ
+  // SelectionToolã®ã¨ãã®ã¿
   SelectionTool* selectionTool =
       dynamic_cast<SelectionTool*>(MyParams::instance()->currentTool());
   if (selectionTool) selectionTool->onDelete();
@@ -1239,11 +1239,11 @@ void MyWindow::onAbout() {
 // Unlike onLoad(), this deliberately skips askAndSaveChanges(), the
 // hand-drawn overlay reset, MyParams::resetValues(), and format settings
 // reload, so unsaved hand-drawn edits and undo history survive the reload.
-// XDTS‚Ìƒ^ƒCƒ~ƒ“ƒOƒf[ƒ^im_data / m_columns /
-// m_durationsj‚Ì‚İÄ“Ç‚İ‚İ‚·‚éB
-// onLoad()‚ÆˆÙ‚È‚èAaskAndSaveChanges()Eè•`‚«ƒI[ƒo[ƒŒƒC‚ÌƒŠƒZƒbƒgE
-// MyParams::resetValues()EƒtƒH[ƒ}ƒbƒgİ’è‚ÌÄ“Ç‚İ‚İ‚ÍˆÓ}“I‚És‚í‚È‚¢B
-// ‚±‚ê‚É‚æ‚èA–¢•Û‘¶‚Ìè•`‚«•ÒW‚ÆUndo—š—ğ‚ÍÄ“Ç‚İ‚İŒã‚à•Û‚³‚ê‚éB
+// XDTSã®ã‚¿ã‚¤ãƒŸãƒ³ã‚°ãƒ‡ãƒ¼ã‚¿ï¼ˆm_data / m_columns /
+// m_durationsï¼‰ã®ã¿å†èª­ã¿è¾¼ã¿ã™ã‚‹ã€‚
+// onLoad()ã¨ç•°ãªã‚Šã€askAndSaveChanges()ãƒ»æ‰‹æãã‚ªãƒ¼ãƒãƒ¼ãƒ¬ã‚¤ã®ãƒªã‚»ãƒƒãƒˆãƒ»
+// MyParams::resetValues()ãƒ»ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆè¨­å®šã®å†èª­ã¿è¾¼ã¿ã¯æ„å›³çš„ã«è¡Œã‚ãªã„ã€‚
+// ã“ã‚Œã«ã‚ˆã‚Šã€æœªä¿å­˜ã®æ‰‹æãç·¨é›†ã¨Undoå±¥æ­´ã¯å†èª­ã¿è¾¼ã¿å¾Œã‚‚ä¿æŒã•ã‚Œã‚‹ã€‚
 void MyWindow::reloadXdtsDataOnly() {
   m_columns.clear();
   m_durations.clear();
@@ -1261,11 +1261,11 @@ void MyWindow::reloadXdtsDataOnly() {
     // antivirus scanning triggered by the write) even though the write
     // itself is already complete. A short retry absorbs that window
     // instead of surfacing a spurious error to the user.
-    // CSP“¯Šú‚Ì’Ê’m‚ÍA•êŠÍƒvƒƒZƒX‚ª“¯‚¶ƒtƒ@ƒCƒ‹‚Ö‚Ì‘‚«‚İ‚ğI‚¦‚½
-    // ’¼Œã‚É“Í‚­‚±‚Æ‚ª‚ ‚éBWindows‚Å‚ÍA‘‚«‚İ©‘Ì‚ÍŠ®—¹‚µ‚Ä‚¢‚Ä‚àA
-    // ’¼Œã‚ÌÄƒI[ƒvƒ“‚ªˆê‰ß«‚É¸”s‚·‚é‚±‚Æ‚ª‚ ‚éi—á:‘‚«‚İ‚ğŒ_‹@‚Æ
-    // ‚µ‚½ƒEƒCƒ‹ƒX‘Îô‚ÌƒŠƒAƒ‹ƒ^ƒCƒ€ƒXƒLƒƒƒ“jB‚±‚Ì—P—\‚ğƒŠƒgƒ‰ƒC‚Å
-    // ‹zû‚µAƒ†[ƒU[‚É‹U—z«‚ÌƒGƒ‰[‚ğŒ©‚¹‚È‚¢‚æ‚¤‚É‚·‚éB
+    // CSPåŒæœŸã®é€šçŸ¥ã¯ã€æ¯è‰¦ãƒ—ãƒ­ã‚»ã‚¹ãŒåŒã˜ãƒ•ã‚¡ã‚¤ãƒ«ã¸ã®æ›¸ãè¾¼ã¿ã‚’çµ‚ãˆãŸ
+    // ç›´å¾Œã«å±Šãã“ã¨ãŒã‚ã‚‹ã€‚Windowsã§ã¯ã€æ›¸ãè¾¼ã¿è‡ªä½“ã¯å®Œäº†ã—ã¦ã„ã¦ã‚‚ã€
+    // ç›´å¾Œã®å†ã‚ªãƒ¼ãƒ—ãƒ³ãŒä¸€éæ€§ã«å¤±æ•—ã™ã‚‹ã“ã¨ãŒã‚ã‚‹ï¼ˆä¾‹:æ›¸ãè¾¼ã¿ã‚’å¥‘æ©Ÿã¨
+    // ã—ãŸã‚¦ã‚¤ãƒ«ã‚¹å¯¾ç­–ã®ãƒªã‚¢ãƒ«ã‚¿ã‚¤ãƒ ã‚¹ã‚­ãƒ£ãƒ³ï¼‰ã€‚ã“ã®çŒ¶äºˆã‚’ãƒªãƒˆãƒ©ã‚¤ã§
+    // å¸åã—ã€ãƒ¦ãƒ¼ã‚¶ãƒ¼ã«å½é™½æ€§ã®ã‚¨ãƒ©ãƒ¼ã‚’è¦‹ã›ãªã„ã‚ˆã†ã«ã™ã‚‹ã€‚
     bool ok = loadXdtsScene(m_data, path);
     for (int retry = 0; !ok && retry < 5; ++retry) {
       QThread::msleep(100);
@@ -1310,8 +1310,8 @@ void MyWindow::reloadXdtsDataOnly() {
 
 // Brings this window to the foreground after InstanceManager notifies it
 // that another launch requested the file already open here.
-// •Ê‚Ì‹N“®‚ª‚±‚ÌƒEƒBƒ“ƒhƒE‚ÅŠù‚ÉŠJ‚¢‚Ä‚¢‚éƒtƒ@ƒCƒ‹‚ğ—v‹‚µ‚½‚±‚Æ‚ğ
-// InstanceManager‚ª’Ê’m‚µ‚Ä‚«‚½Û‚ÉA‚±‚ÌƒEƒBƒ“ƒhƒE‚ğ‘O–Ê‰»‚·‚éB
+// åˆ¥ã®èµ·å‹•ãŒã“ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã§æ—¢ã«é–‹ã„ã¦ã„ã‚‹ãƒ•ã‚¡ã‚¤ãƒ«ã‚’è¦æ±‚ã—ãŸã“ã¨ã‚’
+// InstanceManagerãŒé€šçŸ¥ã—ã¦ããŸéš›ã«ã€ã“ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’å‰é¢åŒ–ã™ã‚‹ã€‚
 void MyWindow::reloadAndActivate() {
   reloadXdtsDataOnly();
 
@@ -1322,10 +1322,10 @@ void MyWindow::reloadAndActivate() {
   // button just flashes instead. Toggling the native HWND topmost flag is
   // a Z-order change, not a foreground-steal request, so it isn't subject
   // to that restriction.
-  // activateWindow()’P‘Ìi“à•”‚ÅSetForegroundWindow‚ğŒÄ‚Ôj‚ÍA‚±‚ÌƒvƒƒZƒX‚ª
-  // ƒAƒNƒeƒBƒu‚Å‚È‚¢ê‡Windows‚ÌƒtƒHƒAƒOƒ‰ƒEƒ“ƒhƒƒbƒN‚Å‹‘”Û‚³‚êAƒ^ƒXƒNƒo[
-  // ƒAƒCƒRƒ“‚ª“_–Å‚·‚é‚¾‚¯‚É‚È‚éBƒlƒCƒeƒBƒuHWND‚ÌÅ‘O–Êƒtƒ‰ƒO‚ÌØ‚è‘Ö‚¦‚Í
-  // ƒtƒHƒAƒOƒ‰ƒEƒ“ƒh’Dæ‚Å‚Í‚È‚­Z‡˜‚Ì•ÏX‚È‚Ì‚ÅA‚±‚Ì§ŒÀ‚ğó‚¯‚È‚¢B
+  // activateWindow()å˜ä½“ï¼ˆå†…éƒ¨ã§SetForegroundWindowã‚’å‘¼ã¶ï¼‰ã¯ã€ã“ã®ãƒ—ãƒ­ã‚»ã‚¹ãŒ
+  // ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã§ãªã„å ´åˆWindowsã®ãƒ•ã‚©ã‚¢ã‚°ãƒ©ã‚¦ãƒ³ãƒ‰ãƒ­ãƒƒã‚¯ã§æ‹’å¦ã•ã‚Œã€ã‚¿ã‚¹ã‚¯ãƒãƒ¼
+  // ã‚¢ã‚¤ã‚³ãƒ³ãŒç‚¹æ»…ã™ã‚‹ã ã‘ã«ãªã‚‹ã€‚ãƒã‚¤ãƒ†ã‚£ãƒ–HWNDã®æœ€å‰é¢ãƒ•ãƒ©ã‚°ã®åˆ‡ã‚Šæ›¿ãˆã¯
+  // ãƒ•ã‚©ã‚¢ã‚°ãƒ©ã‚¦ãƒ³ãƒ‰å¥ªå–ã§ã¯ãªãZé †åºã®å¤‰æ›´ãªã®ã§ã€ã“ã®åˆ¶é™ã‚’å—ã‘ãªã„ã€‚
   HWND hwnd = reinterpret_cast<HWND>(winId());
   SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
   SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
@@ -1336,8 +1336,8 @@ void MyWindow::reloadAndActivate() {
 
 // Non-destructive: only affects future CSP syncs, so no confirmation is
 // asked here (see InstanceManager::requestUnlink()).
-// ”ñ”j‰ó“I‚È‘€ìiˆÈŒã‚ÌCSP“¯Šú‚É‚Ì‚İ‰e‹¿j‚Ì‚½‚ßA‚±‚±‚Å‚ÍŠm”F‚ğ
-// s‚í‚È‚¢iInstanceManager::requestUnlink()‚ğQÆjB
+// éç ´å£Šçš„ãªæ“ä½œï¼ˆä»¥å¾Œã®CSPåŒæœŸã«ã®ã¿å½±éŸ¿ï¼‰ã®ãŸã‚ã€ã“ã“ã§ã¯ç¢ºèªã‚’
+// è¡Œã‚ãªã„ï¼ˆInstanceManager::requestUnlink()ã‚’å‚ç…§ï¼‰ã€‚
 void MyWindow::onUnlinkCsp() { InstanceManager::instance()->requestUnlink(); }
 
 void MyWindow::onCspLinkStatusChanged(bool linked) {

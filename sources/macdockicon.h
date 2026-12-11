@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #ifndef MACDOCKICON_H
 #define MACDOCKICON_H
 

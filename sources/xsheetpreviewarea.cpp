@@ -355,7 +355,7 @@ void frame2SecKoma(int frame, int& sec, int& koma) {
 }
 int secKoma2Frame(int sec, int koma) { return sec * 24 + koma; }
 
-// ‹ó‚Å‚È‚­A’†Š„‹L†‚Å‚à‚È‚¢ê‡‚Étrue‚ğ•Ô‚·
+// ç©ºã§ãªãã€ä¸­å‰²è¨˜å·ã§ã‚‚ãªã„å ´åˆã«trueã‚’è¿”ã™
 inline bool isNotEmptyOrSymbol(const QString& frame) {
   return !frame.isEmpty() && frame != XdtsFrameDataItem::SYMBOL_TICK_1 &&
          frame != XdtsFrameDataItem::SYMBOL_TICK_2 &&
@@ -497,7 +497,7 @@ void XSheetPDFTemplate::registerCellRects(QPainter& painter, int colAmount,
               colCellRects.append(painter.transform().mapRect(cellRect));
               painter.translate(0, param(RowHeight));
 
-              // BBox‚ÌXV
+              // BBoxã®æ›´æ–°
               colBBox = colBBox.united(colCellRects.last());
             }
           }
@@ -512,7 +512,7 @@ void XSheetPDFTemplate::registerCellRects(QPainter& painter, int colAmount,
       else
         m_cellRects[area][kc].append(colCellRects);
 
-      // BBox‚ÌXV
+      // BBoxã®æ›´æ–°
       while (m_bodyBBoxes[area].count() <= bodyId)
         m_bodyBBoxes[area].append(QRect());
       m_bodyBBoxes[area][bodyId] = m_bodyBBoxes[area][bodyId].united(colBBox);
@@ -762,7 +762,7 @@ void XSheetPDFTemplate::drawDialogBlock(QPainter& painter, const int framePage,
   }
   painter.restore();
 
-  // cü‚ğ•`‚­•”•ª‚ÍrawCellsBlock‚ÉˆÚ“®‚·‚é
+  // ç¸¦ç·šã‚’æãéƒ¨åˆ†ã¯rawCellsBlockã«ç§»å‹•ã™ã‚‹
   // painter.save();
   //{
   //  painter.setPen(blockBorderPen);
@@ -776,7 +776,7 @@ void XSheetPDFTemplate::drawCellsBlock(QPainter& painter, int bodyId) {
   QFont font = painter.font();
   font.setPixelSize(m_p.bodylabelTextSize_Small);
   painter.setFont(font);
-  // cü‚ğ•`‚­
+  // ç¸¦ç·šã‚’æã
   painter.save();
   {
     painter.setPen(blockBorderPen);
@@ -937,17 +937,17 @@ void XSheetPDFTemplate::setPenVisible(bool show) {
   }
 }
 
-// drawXsheetContents‚©‚çŒÄ‚Î‚ê‚éBƒeƒŒƒRî•ñ‚ğ“¥‚Ü‚¦‚Ä
-// Še•\¦—ñ‚ÌŠeƒtƒŒ[ƒ€‚Å‚Ìd‚Ë‡‚ğ‹L˜^‚·‚é
+// drawXsheetContentsã‹ã‚‰å‘¼ã°ã‚Œã‚‹ã€‚ãƒ†ãƒ¬ã‚³æƒ…å ±ã‚’è¸ã¾ãˆã¦
+// å„è¡¨ç¤ºåˆ—ã®å„ãƒ•ãƒ¬ãƒ¼ãƒ ã§ã®é‡ã­é †ã‚’è¨˜éŒ²ã™ã‚‹
 QList<QList<int>> XSheetPDFTemplate::getOccupiedColumns(ExportArea area,
                                                         int startColId,
                                                         int colsInPage,
                                                         int startFrame) {
-  // ƒeƒŒƒRî•ñ‚ğl—¶
+  // ãƒ†ãƒ¬ã‚³æƒ…å ±ã‚’è€ƒæ…®
   QList<TerekoInfo> terekoInfo =
       m_terekoColumns.value(area, QList<TerekoInfo>{});
   ColumnsData columns = m_columns.value(area);
-  // Œ³‚Ì—ñ‚ª‚Ç‚ÌˆÊ’u‚É•\¦‚³‚ê‚é‚©BƒeƒŒƒR‚ª–³‚¯‚ê‚Î0c,1c,2c‚Æ“ü‚é‚Í‚¸
+  // å…ƒã®åˆ—ãŒã©ã®ä½ç½®ã«è¡¨ç¤ºã•ã‚Œã‚‹ã‹ã€‚ãƒ†ãƒ¬ã‚³ãŒç„¡ã‘ã‚Œã°0â€¦,1â€¦,2â€¦ã¨å…¥ã‚‹ã¯ãš
   QList<QList<int>> occupiedColumns;
 
   int c = 0;
@@ -956,7 +956,7 @@ QList<QList<int>> XSheetPDFTemplate::getOccupiedColumns(ExportArea area,
     occupiedColumns.append(QList<int>{});
   }
 
-  // XDTS‚Ìƒf[ƒ^‚ÉŠÜ‚Ü‚ê‚éƒeƒŒƒR—ñ‚ğŒŸo‚·‚éê‡
+  // XDTSã®ãƒ‡ãƒ¼ã‚¿ã«å«ã¾ã‚Œã‚‹ãƒ†ãƒ¬ã‚³åˆ—ã‚’æ¤œå‡ºã™ã‚‹å ´åˆ
   if (MyParams::instance()->mixUpColumnsType() == Mixup_Auto) {
     int r = 0;
     for (int f = startFrame; r < param(FrameLength); r++, f++) {
@@ -964,24 +964,24 @@ QList<QList<int>> XSheetPDFTemplate::getOccupiedColumns(ExportArea area,
       int lastColId = 0;
       for (int colId = startColId; c < colsInPage; c++, colId++) {
         if (colId == columns.size()) break;
-        // ƒeƒŒƒR‚ÌŠm”F
+        // ãƒ†ãƒ¬ã‚³ã®ç¢ºèª
         bool isTereko = false;
         for (auto ti : terekoInfo) {
           if (ti.colIdSet.contains(colId) && ti.occupiedColIds.size() > f) {
-            if (ti.occupiedColIds[f] != colId)  // ƒXƒLƒbƒv‚³‚ê‚é—ñ‚Ìê‡
+            if (ti.occupiedColIds[f] != colId)  // ã‚¹ã‚­ãƒƒãƒ—ã•ã‚Œã‚‹åˆ—ã®å ´åˆ
               occupiedColumns[c].append(-1);
-            else  // ƒeƒŒƒR‚ÅŒ»İ’†g‚Ì‚ ‚é—ñ‚Ìê‡
+            else  // ãƒ†ãƒ¬ã‚³ã§ç¾åœ¨ä¸­èº«ã®ã‚ã‚‹åˆ—ã®å ´åˆ
               occupiedColumns[c].append(lastColId++);
             isTereko = true;
             break;
           }
         }
-        // ƒeƒŒƒR‚Æ–³ŠÖŒW‚Ì—ñ‚Ìê‡A‹l‚ß‚Ä“ü‚ê‚é
+        // ãƒ†ãƒ¬ã‚³ã¨ç„¡é–¢ä¿‚ã®åˆ—ã®å ´åˆã€è©°ã‚ã¦å…¥ã‚Œã‚‹
         if (!isTereko) occupiedColumns[c].append(lastColId++);
       }
     }
   }
-  // ƒeƒŒƒR‚ğXDTS Viewer“à‚Åw’è‚·‚éê‡
+  // ãƒ†ãƒ¬ã‚³ã‚’XDTS Viewerå†…ã§æŒ‡å®šã™ã‚‹å ´åˆ
   else {
     QMap<int, QList<int>> mixUpColumnsKeyframes =
         MyParams::instance()->mixUpColumnsKeyframes(area);
@@ -989,12 +989,12 @@ QList<QList<int>> XSheetPDFTemplate::getOccupiedColumns(ExportArea area,
     QMap<int, QList<int>>::iterator itr =
         mixUpColumnsKeyframes.lowerBound(startFrame);
     QList<int> colOrder;
-    // ƒeƒŒƒR‚È‚µ‚Ì•À‚Ñ‡
+    // ãƒ†ãƒ¬ã‚³ãªã—ã®ä¸¦ã³é †
     if (mixUpColumnsKeyframes.isEmpty() ||
         itr == mixUpColumnsKeyframes.begin()) {
       for (int col = 0; col < columns.size(); col++) colOrder.append(col);
     }
-    // ƒeƒŒƒRƒL[ƒtƒŒ[ƒ€‚Ì’l
+    // ãƒ†ãƒ¬ã‚³ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã®å€¤
     else {
       itr--;
       colOrder = itr.value();
@@ -1009,7 +1009,7 @@ QList<QList<int>> XSheetPDFTemplate::getOccupiedColumns(ExportArea area,
       for (int colId = startColId; c < colsInPage; c++, colId++) {
         if (colId == columns.size()) break;
         int oc = colOrder.indexOf(colId) - startColId;
-        // —“ŠO‚É‚Í‚İo‚µ‚Ä‚¢‚éê‡ TODOFƒy[ƒW‚ğ‚Ü‚½‚¢‚¾‚Ì•\¦‚Ì‰ğŒˆ
+        // æ¬„å¤–ã«ã¯ã¿å‡ºã—ã¦ã„ã‚‹å ´åˆ TODOï¼šãƒšãƒ¼ã‚¸ã‚’ã¾ãŸã„ã æ™‚ã®è¡¨ç¤ºã®è§£æ±º
         if (oc >= colsInPage) oc = -1;
         occupiedColumns[c].append(oc);
       }
@@ -1122,7 +1122,7 @@ void XSheetPDFTemplate::drawCellNumber(QPainter& painter, QRect rect,
             : rect.adjusted(param(RowHeight) / 5, param(RowHeight) / 5, 0, 0);
     if (QFontMetrics(font).boundingRect(str).width() <= txtRect.width())
       painter.drawText(txtRect, Qt::AlignCenter, str);
-    else {  // •¶š‚ğˆ³k‚µ‚Ä•\¦
+    else {  // æ–‡å­—ã‚’åœ§ç¸®ã—ã¦è¡¨ç¤º
       QFont tmpFont = font;
       tmpFont.setLetterSpacing(QFont::PercentageSpacing, 90);
       double shrinkRatio = std::min(
@@ -1235,7 +1235,7 @@ void XSheetPDFTemplate::drawLevelName(QPainter& painter, QRect rect,
     return;
   }
 
-  // •¶š‚ğˆ³k‚µ‚Ä•\¦
+  // æ–‡å­—ã‚’åœ§ç¸®ã—ã¦è¡¨ç¤º
   QFont smallFont(altFont);
   smallFont.setLetterSpacing(QFont::PercentageSpacing, 90);
   double shrinkRatio = std::min(
@@ -1343,26 +1343,26 @@ int XSheetPDFTemplate::param(const std::string& id, int defaultValue) {
   if (!m_params.contains(id)) std::cout << id << std::endl;
 
   if (m_info.expandColumns) {
-    // —ñ”‚ª‘½‚¢•û
+    // åˆ—æ•°ãŒå¤šã„æ–¹
     int colsInScene = 0;
     for (auto area : m_columns.keys())
       colsInScene = std::max(colsInScene, m_columns[area].size());
 
-    // •\¦ƒGƒŠƒA‚ğŠg’£‚·‚éBƒtƒ@ƒCƒ‹–¼‚ÌƒTƒtƒBƒbƒNƒX‚âExport Area‚ÉŠÖ‚í‚ç‚¸A
-    // ˆê•û‚µ‚©ƒf[ƒ^‚ª–³‚­‚Ä‚à—¼•ûŠg’£‚·‚éB
+    // è¡¨ç¤ºã‚¨ãƒªã‚¢ã‚’æ‹¡å¼µã™ã‚‹ã€‚ãƒ•ã‚¡ã‚¤ãƒ«åã®ã‚µãƒ•ã‚£ãƒƒã‚¯ã‚¹ã‚„Export Areaã«é–¢ã‚ã‚‰ãšã€
+    // ä¸€æ–¹ã—ã‹ãƒ‡ãƒ¼ã‚¿ãŒç„¡ãã¦ã‚‚ä¸¡æ–¹æ‹¡å¼µã™ã‚‹ã€‚
     // Expand both areas regardless of the file suffix or the Export Area,
     // even if only one of them has data.
     if (id == KeyColAmount) {
-      // †Œ´‰æ‚Ìê‡‚ÍŠg’£‚µ‚È‚¢iŒ´‰æ—“‚Å‚È‚­A“®‰æ—“‚É‹ó—“‚ğ‘‚â‚·j
+      // ç´™åŸç”»ã®å ´åˆã¯æ‹¡å¼µã—ãªã„ï¼ˆåŸç”»æ¬„ã§ãªãã€å‹•ç”»æ¬„ã«ç©ºæ¬„ã‚’å¢—ã‚„ã™ï¼‰
       if (MyParams::instance()->isScannedGengaSheet())
         return m_params.value(id, defaultValue);
       return std::max(colsInScene, m_params.value(id, defaultValue));
     } else if (id == CellsColAmount) {
-      // †Œ´‰æ‚ÌƒXƒLƒƒƒ“‚ğ‚¿‚ñ‚Å‚¢‚é‚Æ‚«ACell—“‚ªAction—“‚Æ“¯‚¶—ñ”‚É‚È‚é‚æ‚¤‚ÉŠg’£‚·‚é
+      // ç´™åŸç”»ã®ã‚¹ã‚­ãƒ£ãƒ³ã‚’æŒã¡è¾¼ã‚“ã§ã„ã‚‹ã¨ãã€Cellæ¬„ãŒActionæ¬„ã¨åŒã˜åˆ—æ•°ã«ãªã‚‹ã‚ˆã†ã«æ‹¡å¼µã™ã‚‹
       if (MyParams::instance()->isScannedGengaSheet()) {
         int gengaLevelsCount =
             MyParams::instance()
-                ->gengaLevelsCount_Param();  // Auto‚Ìê‡A-1‚ª•Ô‚é‚Ì‚Ål—¶‚³‚ê‚È‚¢
+                ->gengaLevelsCount_Param();  // Autoã®å ´åˆã€-1ãŒè¿”ã‚‹ã®ã§è€ƒæ…®ã•ã‚Œãªã„
         return std::max(
             colsInScene,
             std::max(gengaLevelsCount, m_params.value(id, defaultValue)));
@@ -1378,7 +1378,7 @@ int XSheetPDFTemplate::param(const std::string& id, int defaultValue) {
         if (exColAmount > 0) width += exColAmount * param(KeyColWidth);
       }
       // Cells area
-      // †Œ´‰æ‚ÌƒXƒLƒƒƒ“‚ğ‚¿‚ñ‚Å‚¢‚é‚Æ‚«ACell—“‚ªAction—“‚É‡‚í‚¹‚Ä‘‚¦‚Ä‚¢‚é‚©‚à‚µ‚ê‚È‚¢
+      // ç´™åŸç”»ã®ã‚¹ã‚­ãƒ£ãƒ³ã‚’æŒã¡è¾¼ã‚“ã§ã„ã‚‹ã¨ãã€Cellæ¬„ãŒActionæ¬„ã«åˆã‚ã›ã¦å¢—ãˆã¦ã„ã‚‹ã‹ã‚‚ã—ã‚Œãªã„
       if (MyParams::instance()->isScannedGengaSheet()) {
         int exColAmount =
             param(CellsColAmount) - m_params.value(CellsColAmount);
@@ -1391,7 +1391,7 @@ int XSheetPDFTemplate::param(const std::string& id, int defaultValue) {
       width += m_p.cellColumnOffset + m_p.cameraColumnAdditionWidth;
       return width;
     }
-    // —ñ‚ğ‘‚â‚·ê‡‚ÍƒJƒƒ‰—ñ‚ğ‹ò‚í‚È‚¢‚æ‚¤‚É‚·‚é
+    // åˆ—ã‚’å¢—ã‚„ã™å ´åˆã¯ã‚«ãƒ¡ãƒ©åˆ—ã‚’å–°ã‚ãªã„ã‚ˆã†ã«ã™ã‚‹
     else if (id == ExtraCellsColAmount)
       return 0;
   }
@@ -1402,7 +1402,7 @@ int XSheetPDFTemplate::param(const std::string& id, int defaultValue) {
 XSheetPDFTemplate::XSheetPDFTemplate(
     const QMap<ExportArea, ColumnsData>& columns, const int duration)
     : m_columns(), m_duration(duration), m_useExtraColumns(false) {
-  // ‚±‚±‚ÅƒXƒLƒbƒv‚·‚éƒŒƒxƒ‹–¼‚ÌğŒ‚ÉÆ‚ç‚µ‡‚í‚¹‚Ä“o˜^‚·‚é
+  // ã“ã“ã§ã‚¹ã‚­ãƒƒãƒ—ã™ã‚‹ãƒ¬ãƒ™ãƒ«åã®æ¡ä»¶ã«ç…§ã‚‰ã—åˆã‚ã›ã¦ç™»éŒ²ã™ã‚‹
   QList<QRegExp> conditions;
   QStringList condStrList =
       MyParams::instance()->skippedLevelNames().split(";", Qt::SkipEmptyParts);
@@ -1412,7 +1412,7 @@ XSheetPDFTemplate::XSheetPDFTemplate(
     conditions.append(regExp);
   }
   m_longestDuration = duration;
-  // ‘S‚Ä‚ÌğŒ‚ğ“Ë”j‚µ‚½‚à‚Ì‚¾‚¯“o˜^
+  // å…¨ã¦ã®æ¡ä»¶ã‚’çªç ´ã—ãŸã‚‚ã®ã ã‘ç™»éŒ²
   for (auto area : columns.keys()) {
     ColumnsData originalData = columns.value(area);
     ColumnsData displayData;
@@ -1432,7 +1432,7 @@ XSheetPDFTemplate::XSheetPDFTemplate(
             column.name = column.name.replace(0, 1, column.name[0].toUpper());
         }
 
-        // ƒJƒbƒgÚ‚ÌÅŒã‚É~‚ª•t‚¢‚Ä‚¢‚éê‡‚Í–³‹‚·‚é
+        // ã‚«ãƒƒãƒˆå°ºã®æœ€å¾Œã«Ã—ãŒä»˜ã„ã¦ã„ã‚‹å ´åˆã¯ç„¡è¦–ã™ã‚‹
         if (column.cells.size() == duration + 1 &&
             column.cells[duration].frame == XdtsFrameDataItem::SYMBOL_NULL_CELL)
           column.cells.removeLast();
@@ -1445,16 +1445,16 @@ XSheetPDFTemplate::XSheetPDFTemplate(
     m_columns.insert(area, displayData);
   }
 
-  // ©“®ƒeƒŒƒR‚ª—LŒø‚Èê‡AƒeƒŒƒR—ñ‚Ì—L–³‚ÌŠm”F
+  // è‡ªå‹•ãƒ†ãƒ¬ã‚³ãŒæœ‰åŠ¹ãªå ´åˆã€ãƒ†ãƒ¬ã‚³åˆ—ã®æœ‰ç„¡ã®ç¢ºèª
   if (MyParams::instance()->mixUpColumnsType() == Mixup_Auto)
     checkTerekoColumns();
-  // è“®w’è‚Ìê‡AŒ»İ‚ÌƒeƒŒƒRƒL[ƒtƒŒ[ƒ€‚Ì—ñ”‚ªm_columns‚Æ‡‚Á‚Ä‚¢‚é‚©‚ğŠm”F
+  // æ‰‹å‹•æŒ‡å®šã®å ´åˆã€ç¾åœ¨ã®ãƒ†ãƒ¬ã‚³ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã®åˆ—æ•°ãŒm_columnsã¨åˆã£ã¦ã„ã‚‹ã‹ã‚’ç¢ºèª
   else
     checkMixupColumnsKeyframes();
 
-  // “®‰æŒ‡”Ô‚ğŠm”F
+  // å‹•ç”»æ¬ ç•ªã‚’ç¢ºèª
   if (MyParams::instance()
-          ->showSkippedDrawingsInfo())  // TODO: ONOFF‚Å‚«‚é‚æ‚¤‚É
+          ->showSkippedDrawingsInfo())  // TODO: ONOFFã§ãã‚‹ã‚ˆã†ã«
     checkSkippedDrawings();
 
   m_colLabelRects.insert(Area_Actions, QList<QList<QRect>>());
@@ -1481,7 +1481,7 @@ void XSheetPDFTemplate::setInfo(const XSheetPDFFormatInfo& info) {
   if ((info.exportAreas.contains(Area_Cells) ||
        MyParams::instance()->isAreaSpecified()) &&
       param(ExtraCellsColAmount, 0) > 0) {
-    // —ñ”‚ª‘½‚¢•û
+    // åˆ—æ•°ãŒå¤šã„æ–¹
     int colsInScene = 0;
     for (auto area : m_columns.keys()) {
       colsInScene = std::max(colsInScene, m_columns[area].size());
@@ -1556,7 +1556,7 @@ void XSheetPDFTemplate::drawXsheetTemplate(QPainter& painter, int framePage,
 
 void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
                                            int parallelPage, bool isPreview) {
-  // Œp‘±ü‚Ì“ª‚ÌƒtƒŒ[ƒ€‚ğ•Ô‚·
+  // ç¶™ç¶šç·šã®é ­ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’è¿”ã™
   auto checkContinuous = [&](const QVector<FrameData> cells, int f, int r) {
     if (m_info.continuousLineMode == Line_Always)
       return f;
@@ -1569,7 +1569,7 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
       if (tmp_f == cells.size()) return -1;
       // if (tmp_f == m_duration) return false;
       // if (tmp_r % 72 == 0) return false;  // step over to the next body //
-      // Ÿ‚Ì’i—‚É‚¢‚Á‚Ä‚àü‚ÍŒp‘±‚·‚é
+      // æ¬¡ã®æ®µè½ã«ã„ã£ã¦ã‚‚ç·šã¯ç¶™ç¶šã™ã‚‹
       if (cells.size() <= tmp_f || !cells.at(tmp_f).frame.isEmpty()) return -1;
       // if (column.size() <= tmp_f || column.at(tmp_f) != cell) return false;
       //  tickmark breaks continuous line
@@ -1581,7 +1581,7 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
     return f;
   };
 
-  // 2ƒy[ƒW–ÚˆÈ~‚Ìæ“ªƒRƒ}‚ª‹óƒZƒ‹‚Ìê‡AƒtƒŒ[ƒ€‚ğ‚³‚©‚Ì‚Ú‚Á‚ÄŒp‘±ü‚Ì“ª‚ÌƒtƒŒ[ƒ€‚ğ•Ô‚·
+  // 2ãƒšãƒ¼ã‚¸ç›®ä»¥é™ã®å…ˆé ­ã‚³ãƒãŒç©ºã‚»ãƒ«ã®å ´åˆã€ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’ã•ã‹ã®ã¼ã£ã¦ç¶™ç¶šç·šã®é ­ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’è¿”ã™
   auto checkPrevContinuous = [&](const QVector<FrameData> cells, int f) {
     if (f == 0) return -1;
     // if (m_info.continuousLineMode == Line_Always)
@@ -1597,7 +1597,7 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
     return -1;
   };
 
-  const int maximumClLength = 9;  // Œ´‰æ—“‚ÌŒp‘±ü‚ÌÅ’·’·‚³
+  const int maximumClLength = 9;  // åŸç”»æ¬„ã®ç¶™ç¶šç·šã®æœ€é•·é•·ã•
 
   // draw soundtrack
   // drawSound(painter, framePage);
@@ -1609,10 +1609,10 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
   // draw dialogue
   // drawDialogue(painter, framePage);
 
-  // ƒŠƒs[ƒg—ñ‚ÌŠm”F
+  // ãƒªãƒ”ãƒ¼ãƒˆåˆ—ã®ç¢ºèª
   checkRepeatColumns();
 
-  // •\¦‰Â”\—ñ‚ª¬‚³‚¢•û‚É‡‚í‚¹‚é
+  // è¡¨ç¤ºå¯èƒ½åˆ—ãŒå°ã•ã„æ–¹ã«åˆã‚ã›ã‚‹
   int colsInPage = 1000;
   for (auto area : m_columns.keys())
     colsInPage = std::min(colsInPage, columnsInPage(area));
@@ -1620,7 +1620,7 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
   int startFrame = param(FrameLength) * framePage;
   int endFrame   = param(FrameLength) * (framePage + 1);
 
-  // —ñƒf[ƒ^‚Ì”‚¾‚¯•`‰æ‚·‚é
+  // åˆ—ãƒ‡ãƒ¼ã‚¿ã®æ•°ã ã‘æç”»ã™ã‚‹
   for (auto area : m_columns.keys()) {
     ColumnsData columns = m_columns.value(area);
     ExportArea dispArea =
@@ -1628,21 +1628,21 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
 
     int startColId = colsInPage * parallelPage;
 
-    // ƒeƒŒƒRî•ñ‚ğl—¶
+    // ãƒ†ãƒ¬ã‚³æƒ…å ±ã‚’è€ƒæ…®
     QList<TerekoInfo> terekoInfo =
         m_terekoColumns.value(area, QList<TerekoInfo>{});
-    // Œ³‚Ì—ñ‚ª‚Ç‚ÌˆÊ’u‚É•\¦‚³‚ê‚é‚©BƒeƒŒƒR‚ª–³‚¯‚ê‚Î0c,1c,2c‚Æ“ü‚é‚Í‚¸
+    // å…ƒã®åˆ—ãŒã©ã®ä½ç½®ã«è¡¨ç¤ºã•ã‚Œã‚‹ã‹ã€‚ãƒ†ãƒ¬ã‚³ãŒç„¡ã‘ã‚Œã°0â€¦,1â€¦,2â€¦ã¨å…¥ã‚‹ã¯ãš
     QList<QList<int>> occupiedColumns =
         getOccupiedColumns(area, startColId, colsInPage, startFrame);
-    // ª‚±‚ÌoccupiedColumns‚Ìî•ñ‚ğg‚Á‚ÄƒZƒ‹‚É‘‚«‚ŞII
+    // â†‘ã“ã®occupiedColumnsã®æƒ…å ±ã‚’ä½¿ã£ã¦ã‚»ãƒ«ã«æ›¸ãè¾¼ã‚€ï¼ï¼
 
     QMap<int, QList<RepeatInfo>> repeatColumnInfos;
-    // ƒŠƒs[ƒg•\¦‚ÍŒ´‰æ—“‚Ì‚İ
+    // ãƒªãƒ”ãƒ¼ãƒˆè¡¨ç¤ºã¯åŸç”»æ¬„ã®ã¿
     if (dispArea == Area_Actions)
       repeatColumnInfos =
           m_repeatColumns.value(area, QMap<int, QList<RepeatInfo>>());
 
-    // ƒRƒ}‚Ì“®‰æ”Ô†‚ÉF‚ğ•t‚¯‚é
+    // ã‚³ãƒã®å‹•ç”»ç•ªå·ã«è‰²ã‚’ä»˜ã‘ã‚‹
     DyedCellsData dyedCells = MyParams::instance()->dyedCells(dispArea);
 
     int c = 0, r;
@@ -1659,7 +1659,7 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
 
       FrameData prevCell;
 
-      //  1ƒy[ƒW–Ú‚Å‚ ‚ê‚Î-1‚ğ•Ô‚·B2‚Ø[ƒW–ÚˆÈ~‚Ìê‡A‘O‚ÌƒtƒŒ[ƒ€‚É‚³‚©‚Ì‚Ú‚Á‚ÄŒp‘±ü‚ÌŠJnƒtƒŒ[ƒ€‚ğ’T‚·
+      //  1ãƒšãƒ¼ã‚¸ç›®ã§ã‚ã‚Œã°-1ã‚’è¿”ã™ã€‚2ãºãƒ¼ã‚¸ç›®ä»¥é™ã®å ´åˆã€å‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã«ã•ã‹ã®ã¼ã£ã¦ç¶™ç¶šç·šã®é–‹å§‹ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’æ¢ã™
       int continuousLineStartFrame = checkPrevContinuous(cells, startFrame);
       if (continuousLineStartFrame != -1)
         prevCell = cells[continuousLineStartFrame];
@@ -1667,17 +1667,17 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
       r                  = 0;
       int topColumnIndex = c, prevColumnIndex = occupiedColumns[c][0];
 
-      // •`‰æƒtƒŒ[ƒ€ f –ˆ‚É
+      // æç”»ãƒ•ãƒ¬ãƒ¼ãƒ  f æ¯ã«
       for (int f = startFrame; r < param(FrameLength); r++, f++) {
         if (m_duration == 0) break;
         if (f >= cells.size()) break;
 
-        // •`‰æ‚·‚é—ñindex
+        // æç”»ã™ã‚‹åˆ—index
         int oc = occupiedColumns[c][r];
 
         if (r % 72 == 0) topColumnIndex = oc;
 
-        // ƒeƒŒƒR—ñ‚Å”ñ•\¦‚Ìê‡ continue
+        // ãƒ†ãƒ¬ã‚³åˆ—ã§éè¡¨ç¤ºã®å ´åˆ continue
         if (oc < 0) {
           prevColumnIndex = oc;
           continue;
@@ -1696,7 +1696,7 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
 
         FrameData cell = cells.at(f);
 
-        // “®‰æ”Ô†‚É’…F‚·‚é
+        // å‹•ç”»ç•ªå·ã«ç€è‰²ã™ã‚‹
         if (dyedCells.contains({oc + startColId, f})) {
           QColor color = dyedCells.value({oc + startColId, f});
           if (color == QColor(Qt::white)) color = QColor(Qt::transparent);
@@ -1705,13 +1705,13 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
           painter.setPen(QPen(Qt::black, painter.pen().widthF()));
 
         // repeat line
-        // Œ»İ‚ÌƒtƒŒ[ƒ€‚ªƒŠƒs[ƒgü/~ƒ‚Ì”ÍˆÍ‚©‚Ç‚¤‚©H
+        // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ãŒãƒªãƒ”ãƒ¼ãƒˆç·š/æ­¢ãƒ¡ã®ç¯„å›²ã‹ã©ã†ã‹ï¼Ÿ
         enum RepeatType { None, Repeat, Hold } currentRepeatType = None;
         // bool isInRepeat = false;
         int currentRepeatStartFrame = -1;
         for (auto repeatInfo : repeatInfos) {
           if (f >= repeatInfo.repeatEndFrame) continue;
-          // ŒJ‚è•Ô‚µ‚Ì1ƒRƒ}–Ú‚Í“®‰æ”Ô†‚ğ‘‚­Bü‚ª•`‚©‚ê‚é‚Ì‚ÍŸ‚ÌƒRƒ}‚©‚ç
+          // ç¹°ã‚Šè¿”ã—ã®1ã‚³ãƒç›®ã¯å‹•ç”»ç•ªå·ã‚’æ›¸ãã€‚ç·šãŒæã‹ã‚Œã‚‹ã®ã¯æ¬¡ã®ã‚³ãƒã‹ã‚‰
           int repeatStartFrame =
               repeatInfo.repeatChunkStartFrame + repeatInfo.repeatChunkLength;
           if (f < repeatStartFrame) continue;
@@ -1721,15 +1721,15 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
           currentRepeatStartFrame = repeatStartFrame;
           break;
         }
-        // ŒJ‚è•Ô‚µ‚Ì1ƒRƒ}–Ú‚Í“®‰æ”Ô†‚ğ‘‚­Bü‚ª•`‚©‚ê‚é‚Ì‚ÍŸ‚ÌƒRƒ}‚©‚ç
+        // ç¹°ã‚Šè¿”ã—ã®1ã‚³ãƒç›®ã¯å‹•ç”»ç•ªå·ã‚’æ›¸ãã€‚ç·šãŒæã‹ã‚Œã‚‹ã®ã¯æ¬¡ã®ã‚³ãƒã‹ã‚‰
         if (currentRepeatType != None && f != currentRepeatStartFrame) {
-          // ƒŠƒs[ƒgü‚ªmaximumClLength‚æ‚èæ‚É‚Í‰½‚à•`‚©‚È‚¢
-          // ~ƒ‚Ìü‚Í•`‚©‚È‚¢
+          // ãƒªãƒ”ãƒ¼ãƒˆç·šãŒmaximumClLengthã‚ˆã‚Šå…ˆã«ã¯ä½•ã‚‚æã‹ãªã„
+          // æ­¢ãƒ¡ã®ç·šã¯æã‹ãªã„
           if (currentRepeatType == Repeat &&
               f - currentRepeatStartFrame < maximumClLength)
             drawRepeatLine(painter, m_cellRects[dispArea][oc][r]);
 
-          // ƒeƒŒƒR‚Ìæ“ªƒtƒŒ[ƒ€‚Ìê‡‚Í—ñ–¼‚ğ•\¦‚·‚é
+          // ãƒ†ãƒ¬ã‚³ã®å…ˆé ­ãƒ•ãƒ¬ãƒ¼ãƒ ã®å ´åˆã¯åˆ—åã‚’è¡¨ç¤ºã™ã‚‹
           if (prevColumnIndex != oc)
             drawTerekoColumnLabel(painter, m_cellRects[dispArea][oc][r],
                                   columnName);
@@ -1743,9 +1743,9 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
                                cells.at(continuousLineStartFrame).frame ==
                                    XdtsFrameDataItem::SYMBOL_NULL_CELL);
           else {
-          }  // Œ´‰æ—“‚ÅŒp‘±ü‚ªmaximumClLength‚æ‚èæ‚É‚Í‰½‚à•`‚©‚È‚¢
+          }  // åŸç”»æ¬„ã§ç¶™ç¶šç·šãŒmaximumClLengthã‚ˆã‚Šå…ˆã«ã¯ä½•ã‚‚æã‹ãªã„
 
-          // ƒeƒŒƒR‚Ìæ“ªƒtƒŒ[ƒ€‚Ìê‡‚Í—ñ–¼‚ğ•\¦‚·‚é
+          // ãƒ†ãƒ¬ã‚³ã®å…ˆé ­ãƒ•ãƒ¬ãƒ¼ãƒ ã®å ´åˆã¯åˆ—åã‚’è¡¨ç¤ºã™ã‚‹
           if (prevColumnIndex != oc)
             drawTerekoColumnLabel(painter, m_cellRects[dispArea][oc][r],
                                   columnName);
@@ -1766,7 +1766,7 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
         }
         // draw cell
         else {
-          // ƒŠƒs[ƒg‚É“ü‚é1ƒRƒ}–Ú‚Ì•¶š‚ğÂ‚­‚·‚é
+          // ãƒªãƒ”ãƒ¼ãƒˆã«å…¥ã‚‹1ã‚³ãƒç›®ã®æ–‡å­—ã‚’é’ãã™ã‚‹
           if (currentRepeatStartFrame >= 2 && f == currentRepeatStartFrame) {
             painter.save();
             painter.setPen(Qt::blue);
@@ -1786,9 +1786,9 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
           drawEndMark(painter, m_cellRects[dispArea][oc][r]);
         }
 
-        // ƒeƒŒƒR‚Ì–îˆó
+        // ãƒ†ãƒ¬ã‚³ã®çŸ¢å°
         if (prevColumnIndex != oc && r % 72 != 0) {
-          // ‘¼‚ÌƒeƒŒƒR—ñ‚©‚çƒWƒƒƒ“ƒv‚µ‚Ä‚­‚éê‡AƒWƒƒƒ“ƒvŒ³‚ğ’²‚×‚é
+          // ä»–ã®ãƒ†ãƒ¬ã‚³åˆ—ã‹ã‚‰ã‚¸ãƒ£ãƒ³ãƒ—ã—ã¦ãã‚‹å ´åˆã€ã‚¸ãƒ£ãƒ³ãƒ—å…ƒã‚’èª¿ã¹ã‚‹
           if (prevColumnIndex == -1) {
             for (auto ti : terekoInfo) {
               if (ti.colIdSet.contains(colId)) {
@@ -1798,16 +1798,16 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
               }
             }
           }
-          // ‚»‚êˆÈŠO‚ÍƒeƒŒƒR—ñ‚Ì‚½‚ß‚É‚¸‚ê‚¿‚á‚Á‚½ê‡B
+          // ãã‚Œä»¥å¤–ã¯ãƒ†ãƒ¬ã‚³åˆ—ã®ãŸã‚ã«ãšã‚Œã¡ã‚ƒã£ãŸå ´åˆã€‚
           drawTerekoArrow(painter,
                           m_cellRects[dispArea][prevColumnIndex][r - 1],
                           m_cellRects[dispArea][oc][r]);
         }
 
         prevColumnIndex = oc;
-      }  // Ÿ‚Ì •`‰æƒtƒŒ[ƒ€ f ‚Ö
+      }  // æ¬¡ã® æç”»ãƒ•ãƒ¬ãƒ¼ãƒ  f ã¸
 
-      // u~ƒvuƒŠƒs[ƒgv•\¦B
+      // ã€Œæ­¢ãƒ¡ã€ã€Œãƒªãƒ”ãƒ¼ãƒˆã€è¡¨ç¤ºã€‚
       QFont font = painter.font();
       font.setPixelSize(param(RowHeight) - mm2px(1));
       painter.setFont(font);
@@ -1815,7 +1815,7 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
         int repeatStartFrame =
             repeatInfo.repeatChunkStartFrame + repeatInfo.repeatChunkLength;
 
-        // ƒXƒ^[ƒgƒtƒŒ[ƒ€‚ªŒ»İ‚Ìƒy[ƒW‚ÉŠÜ‚Ü‚ê‚Ä‚¢‚éê‡‚É•\¦
+        // ã‚¹ã‚¿ãƒ¼ãƒˆãƒ•ãƒ¬ãƒ¼ãƒ ãŒç¾åœ¨ã®ãƒšãƒ¼ã‚¸ã«å«ã¾ã‚Œã¦ã„ã‚‹å ´åˆã«è¡¨ç¤º
         if (repeatStartFrame < startFrame ||
             startFrame + param(FrameLength) <= repeatStartFrame)
           continue;
@@ -1844,8 +1844,8 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
     }
   }
 
-  // OL‚Ì‹L†
-  // ‘OOL
+  // OLã®è¨˜å·
+  // å‰OL
   if (m_info.startOverlapFrameLength > 0 &&
       startFrame < m_info.startOverlapFrameLength) {
     int r = 0;
@@ -1859,7 +1859,7 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
       drawOLMark(painter, m_cameraCellRects[r], topRatio, bottomRatio);
     }
   }
-  // ŒãOL
+  // å¾ŒOL
   if (m_info.endOverlapFrameLength > 0 &&
       m_duration - m_info.endOverlapFrameLength < endFrame) {
     int start = std::max(startFrame, m_duration - m_info.endOverlapFrameLength);
@@ -1913,9 +1913,9 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
       if (!dateTime_scenePath.isEmpty()) dateTime_scenePath += "\n";
       dateTime_scenePath += m_info.scenePathText;
     }
-    // “®‰æŒ‡”Ô  ¦ 1ƒy[ƒW–Ú‚Ì‚İ
+    // å‹•ç”»æ¬ ç•ª  â€» 1ãƒšãƒ¼ã‚¸ç›®ã®ã¿
     if (!m_skippedDrawingText.isEmpty() && framePage == 0) {
-      // “®‰æ—“‚É•\¦‚ª‚ ‚é‚Æ‚«
+      // å‹•ç”»æ¬„ã«è¡¨ç¤ºãŒã‚ã‚‹ã¨ã
       if (m_columns.keys().contains(Area_Cells) ||
           (m_columns.keys()[0] == Area_Unspecified &&
            m_info.exportAreas[0] == Area_Cells)) {
@@ -1926,7 +1926,7 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
     if (m_dataRects.contains(Data_DateTimeAndScenePath) &&
         !dateTime_scenePath.isEmpty()) {
       painter.save();
-      QFont font(QString::fromLocal8Bit("BIZ UDPƒSƒVƒbƒN"));
+      QFont font(QString::fromUtf8("BIZ UDPã‚´ã‚·ãƒƒã‚¯"));
       font.setPixelSize(m_p.bodylabelTextSize_Small);
       painter.setFont(font);
       painter.drawText(m_dataRects.value(Data_DateTimeAndScenePath),
@@ -1934,12 +1934,12 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
       painter.restore();
     }
 
-    // OL’·‚ğ‘‚«‚Ş
+    // OLé•·ã‚’æ›¸ãè¾¼ã‚€
     if (m_dataRects.contains(Data_OverlapLength) &&
         (m_info.startOverlapFrameLength > 0 ||
          m_info.endOverlapFrameLength > 0)) {
       painter.save();
-      QFont font(QString::fromLocal8Bit("BIZ UDPƒSƒVƒbƒN"));
+      QFont font(QString::fromUtf8("BIZ UDPã‚´ã‚·ãƒƒã‚¯"));
       font.setPixelSize(m_dataRects.value(Data_OverlapLength).height() -
                         mm2px(0.5));
       painter.setFont(font);
@@ -1962,7 +1962,7 @@ void XSheetPDFTemplate::drawXsheetContents(QPainter& painter, int framePage,
   }
   painter.restore();
 
-  // OLÚ‚ªŠï”ƒtƒŒ[ƒ€‚Ìê‡A‘OƒJƒbƒg‚ÌÚ‚ğ1ƒRƒ}‘‚â‚·‚±‚Æ‚É‚·‚é
+  // OLå°ºãŒå¥‡æ•°ãƒ•ãƒ¬ãƒ¼ãƒ ã®å ´åˆã€å‰ã‚«ãƒƒãƒˆã®å°ºã‚’1ã‚³ãƒå¢—ã‚„ã™ã“ã¨ã«ã™ã‚‹
   int sceneLength = m_duration - m_info.startOverlapFrameLength / 2 -
                     (m_info.endOverlapFrameLength + 1) / 2;
 
@@ -2007,8 +2007,8 @@ void XSheetPDFTemplate::initializePage(QPdfWriter& writer) {
   QPageLayout pageLayout;
   pageLayout.setUnits(QPageLayout::Millimeter);
   pageLayout.setPageSize(
-      QPageSize(m_p.documentPageSize));  // •’Ê‚ÌB4‚ÍISO B4(250x353mm)
-                                         // “ú–{‚ÌB4‚ÍJIS B4(257x364mm)
+      QPageSize(m_p.documentPageSize));  // æ™®é€šã®B4ã¯ISO B4(250x353mm)
+                                         // æ—¥æœ¬ã®B4ã¯JIS B4(257x364mm)
   pageLayout.setOrientation(QPageLayout::Portrait);
   pageLayout.setMargins(m_p.documentMargin);
   writer.setPageLayout(pageLayout);
@@ -2059,9 +2059,9 @@ int XSheetPDFTemplate::framePageCount() {
 }
 
 int XSheetPDFTemplate::parallelPageCount() {
-  // •\¦‰Â”\—ñ‚ª¬‚³‚¢•û‚É‡‚í‚¹‚é
+  // è¡¨ç¤ºå¯èƒ½åˆ—ãŒå°ã•ã„æ–¹ã«åˆã‚ã›ã‚‹
   int colsInPage = 1000;
-  // —ñ”‚ª‘½‚¢•û
+  // åˆ—æ•°ãŒå¤šã„æ–¹
   int colsInScene = 0;
   for (auto area : m_columns.keys()) {
     colsInPage  = std::min(colsInPage, columnsInPage(area));
@@ -2098,11 +2098,11 @@ QSize XSheetPDFTemplate::logoPixelSize() {
 
 void XSheetPDFTemplate::setLogoPixmap(QPixmap pm) { m_info.logoPixmap = pm; }
 
-// ƒeƒŒƒR—ñ‚Ì—L–³‚ÌŠm”F
-// ‡@ “¯‚¶ƒZƒ‹–¼‚Ì—ñ‚ª2‚ÂˆÈã‚ ‚èA‚©‚Â
-// ‡A ‚»‚ê‚ç‚Ì—ñ‚Å‘S‚Ä‚ÌƒtƒŒ[ƒ€‚É‚Â‚¢‚Äd•¡‚ª‚È‚¢
+// ãƒ†ãƒ¬ã‚³åˆ—ã®æœ‰ç„¡ã®ç¢ºèª
+// â‘  åŒã˜ã‚»ãƒ«åã®åˆ—ãŒ2ã¤ä»¥ä¸Šã‚ã‚Šã€ã‹ã¤
+// â‘¡ ãã‚Œã‚‰ã®åˆ—ã§å…¨ã¦ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã«ã¤ã„ã¦é‡è¤‡ãŒãªã„
 void XSheetPDFTemplate::checkTerekoColumns() {
-  // Še•\¦ƒGƒŠƒA‚É‚Â‚¢‚Ä
+  // å„è¡¨ç¤ºã‚¨ãƒªã‚¢ã«ã¤ã„ã¦
   for (auto area : m_columns.keys()) {
     ColumnsData data = m_columns[area];
     QMap<QString, QList<int>> levelNameColIds;
@@ -2119,20 +2119,20 @@ void XSheetPDFTemplate::checkTerekoColumns() {
     if (!hasDupName) continue;
 
     QList<TerekoInfo> occupiedColumnsList;
-    // ƒeƒŒƒR—ñ‚Ì•ªÍ
-    // Å‰‚É‘fŞ‚ª“ü‚Á‚Ä‚¢‚éƒtƒŒ[ƒ€‚ªåA‚»‚êˆÈŠO‚Í]‚Æ‚È‚é
+    // ãƒ†ãƒ¬ã‚³åˆ—ã®åˆ†æ
+    // æœ€åˆã«ç´ æãŒå…¥ã£ã¦ã„ã‚‹ãƒ•ãƒ¬ãƒ¼ãƒ ãŒä¸»ã€ãã‚Œä»¥å¤–ã¯å¾“ã¨ãªã‚‹
     for (auto levelName : levelNameColIds.keys()) {
       QList<int> cIds = levelNameColIds.value(levelName);
-      // •¡”—ñ‚É‚Ü‚½‚ª‚Á‚Ä‚¢‚é‚à‚Ì‚¾‚¯
+      // è¤‡æ•°åˆ—ã«ã¾ãŸãŒã£ã¦ã„ã‚‹ã‚‚ã®ã ã‘
       if (cIds.size() <= 1) continue;
 
-      // ‚Æ‚è‚ ‚¦‚¸Še—ñ‚ÌƒRƒ}‚Ì“à—e‚ğƒ_ƒ“ƒv‚·‚éiHoldƒRƒ}‚ğ“WŠJ‚·‚éj
+      // ã¨ã‚Šã‚ãˆãšå„åˆ—ã®ã‚³ãƒã®å†…å®¹ã‚’ãƒ€ãƒ³ãƒ—ã™ã‚‹ï¼ˆHoldã‚³ãƒã‚’å±•é–‹ã™ã‚‹ï¼‰
       QMap<int, QList<QString>> dumpedCells;
       for (auto cId : cIds) {
         QList<QString> dumpCells;
         for (auto cell : data[cId].cells) {
           if (cell.frame.isEmpty())
-            if (dumpCells.isEmpty())  // •ÛŒ¯
+            if (dumpCells.isEmpty())  // ä¿é™º
               dumpCells.append(XdtsFrameDataItem::SYMBOL_NULL_CELL);
             else
               dumpCells.append(dumpCells.last());
@@ -2146,25 +2146,25 @@ void XSheetPDFTemplate::checkTerekoColumns() {
       QSet<int> colIdSet;
       QList<int> occupiedColumns;
       int firstOccupiedColumn = -1;
-      // –ˆƒtƒŒ[ƒ€A‚O‚Ü‚½‚Í‚P‚Â‚Ì—ñ‚É‚¾‚¯ƒRƒ}‚ª“ü‚Á‚Ä‚¢‚é‚©‚Ç‚¤‚©‚ğ’²‚×‚é
+      // æ¯ãƒ•ãƒ¬ãƒ¼ãƒ ã€ï¼ã¾ãŸã¯ï¼‘ã¤ã®åˆ—ã«ã ã‘ã‚³ãƒãŒå…¥ã£ã¦ã„ã‚‹ã‹ã©ã†ã‹ã‚’èª¿ã¹ã‚‹
       for (int f = 0; f < m_longestDuration; f++) {
         int occupiedColumn = -1;
         for (auto cId : cIds) {
           QString cell;
-          if (dumpedCells[cId].size() > f)  // —ñ‚É‰½‚©‚ª‚ ‚éê‡
+          if (dumpedCells[cId].size() > f)  // åˆ—ã«ä½•ã‹ãŒã‚ã‚‹å ´åˆ
             cell = dumpedCells[cId][f];
-          else  // ‚±‚Ì—ñ‚Ìƒf[ƒ^”ÍˆÍ‚ğ‚Í‚İo‚µ‚½ƒtƒŒ[ƒ€‚Ìê‡A‹óƒRƒ}‚ğ“ü‚ê‚Ä‚¨‚­
+          else  // ã“ã®åˆ—ã®ãƒ‡ãƒ¼ã‚¿ç¯„å›²ã‚’ã¯ã¿å‡ºã—ãŸãƒ•ãƒ¬ãƒ¼ãƒ ã®å ´åˆã€ç©ºã‚³ãƒã‚’å…¥ã‚Œã¦ãŠã
             cell = XdtsFrameDataItem::SYMBOL_NULL_CELL;
 
-          // ‚±‚Ì—ñ‚Í’†g‚ª‚ ‚é
+          // ã“ã®åˆ—ã¯ä¸­èº«ãŒã‚ã‚‹
           if (cell != XdtsFrameDataItem::SYMBOL_NULL_CELL) {
-            // ‚·‚Å‚É‘¼‚Ì—ñ‚É’†g‚ª‚ ‚éê‡AƒeƒŒƒR¬—§‚¹‚¸I
+            // ã™ã§ã«ä»–ã®åˆ—ã«ä¸­èº«ãŒã‚ã‚‹å ´åˆã€ãƒ†ãƒ¬ã‚³æˆç«‹ã›ãšï¼
             if (occupiedColumn != -1) {
               isTereko = false;
               break;
             }
             occupiedColumn = cId;
-            // Å‰‚É’†g‚Ì“ü‚Á‚Ä‚¢‚é—ñ
+            // æœ€åˆã«ä¸­èº«ã®å…¥ã£ã¦ã„ã‚‹åˆ—
             if (firstOccupiedColumn == -1) firstOccupiedColumn = cId;
           }
           if (!isTereko) break;
@@ -2176,8 +2176,8 @@ void XSheetPDFTemplate::checkTerekoColumns() {
 
       if (!isTereko) continue;
 
-      // ‚±‚±‚ÅAoccupiedColumns‚ª-1‚ÌƒtƒŒ[ƒ€‚ğ‘S‚Ä–„‚ß‚éB
-      // ‚·‚È‚í‚¿A‘S‚Ä‚Ì—ñ‚Å‹óƒRƒ}‚Ìê‡‚É‚Ç‚±‚©‚Ì—ñ‚ÉŠ‘®‚³‚¹‚éB
+      // ã“ã“ã§ã€occupiedColumnsãŒ-1ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’å…¨ã¦åŸ‹ã‚ã‚‹ã€‚
+      // ã™ãªã‚ã¡ã€å…¨ã¦ã®åˆ—ã§ç©ºã‚³ãƒã®å ´åˆã«ã©ã“ã‹ã®åˆ—ã«æ‰€å±ã•ã›ã‚‹ã€‚
       int currentCol = firstOccupiedColumn;
       for (int i = 0; i < occupiedColumns.size(); i++) {
         if (occupiedColumns[i] == -1)
@@ -2231,7 +2231,7 @@ void modifyTerekoKeyFrames(const ExportArea area, QStringList currentColNames,
   renameDuplicatedColumnName(currentColNames);
   renameDuplicatedColumnName(savedColNames);
 
-  // columnIndex‚Ì•ÏŠ·‘Î‰•\‚ğì‚é
+  // columnIndexã®å¤‰æ›å¯¾å¿œè¡¨ã‚’ä½œã‚‹
   QList<QList<int>> convertTable;
   for (auto savedColName : savedColNames) {
     int indexInCurrent = currentColNames.indexOf(savedColName);
@@ -2250,7 +2250,7 @@ void modifyTerekoKeyFrames(const ExportArea area, QStringList currentColNames,
     }
   }
 
-  // ŠeƒL[ƒtƒŒ[ƒ€‚ğ•ÒW‚·‚é
+  // å„ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’ç·¨é›†ã™ã‚‹
   for (int frame : keyframes.keys()) {
     QList<int> oldKeyFrame = keyframes[frame];
     QList<int> newKeyFrame;
@@ -2267,7 +2267,7 @@ void modifyTerekoKeyFrames(const ExportArea area, QStringList currentColNames,
 }  // namespace
 
 void XSheetPDFTemplate::checkMixupColumnsKeyframes() {
-  // —ñ–¼‚Ìˆê——‚ğæ“¾
+  // åˆ—åã®ä¸€è¦§ã‚’å–å¾—
   QMap<ExportArea, QStringList> colNamesMap;
   for (auto area : m_columns.keys()) {
     ColumnsData columnsData = m_columns.value(area);
@@ -2278,8 +2278,8 @@ void XSheetPDFTemplate::checkMixupColumnsKeyframes() {
     colNamesMap.insert(area, colNames);
   }
 
-  // Œ»İ‚ÌƒL[ƒtƒŒ[ƒ€‚Æm_columns‚Éê’ê—‚ª‚ ‚é‚©‚ğƒ`ƒFƒbƒN‚·‚é
-  // m_columns‚ª•¡”‚ÅA“à—e‚ªˆá‚¤ê‡AƒL[ƒtƒŒ[ƒ€‚ğƒVƒFƒA‚µ‚Ä‚¢‚½‚çƒVƒFƒA‚ğ‰ğœ‚·‚é
+  // ç¾åœ¨ã®ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã¨m_columnsã«é½Ÿé½¬ãŒã‚ã‚‹ã‹ã‚’ãƒã‚§ãƒƒã‚¯ã™ã‚‹
+  // m_columnsãŒè¤‡æ•°ã§ã€å†…å®¹ãŒé•ã†å ´åˆã€ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’ã‚·ã‚§ã‚¢ã—ã¦ã„ãŸã‚‰ã‚·ã‚§ã‚¢ã‚’è§£é™¤ã™ã‚‹
   if (m_columns.size() == 2 &&
       colNamesMap.values()[0] != colNamesMap.values()[1] &&
       MyParams::instance()->isMixUpColumnsKeyframesShared()) {
@@ -2288,7 +2288,7 @@ void XSheetPDFTemplate::checkMixupColumnsKeyframes() {
 
   bool somethingChanged = false;
 
-  // ŠeƒGƒŠƒA‚Ì—ñ”‚ÆƒL[ƒtƒŒ[ƒ€‚Ì—ñ”‚ªˆê’v‚µ‚Ä‚¢‚é‚©Šm”F‚·‚é
+  // å„ã‚¨ãƒªã‚¢ã®åˆ—æ•°ã¨ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã®åˆ—æ•°ãŒä¸€è‡´ã—ã¦ã„ã‚‹ã‹ç¢ºèªã™ã‚‹
   for (auto area : colNamesMap.keys()) {
     QStringList currentColNames = colNamesMap[area];
 
@@ -2300,47 +2300,47 @@ void XSheetPDFTemplate::checkMixupColumnsKeyframes() {
         MyParams::instance()->mixUpColumnsKeyframes(_area);
     if (keyframes.isEmpty()) continue;
 
-    // ƒJƒ‰ƒ€–¼ˆê——‚ª•Û‚³‚ê‚Ä‚¢‚é‚©H
+    // ã‚«ãƒ©ãƒ åä¸€è¦§ãŒä¿æŒã•ã‚Œã¦ã„ã‚‹ã‹ï¼Ÿ
     QStringList savedColNames = MyParams::instance()->mixUpColumnsNames(_area);
-    // •Û‚³‚ê‚Ä‚¢‚éê‡
+    // ä¿æŒã•ã‚Œã¦ã„ã‚‹å ´åˆ
     if (!savedColNames.isEmpty()) {
-      // “à—e‚ªŒ»ó‚Éˆê’v‚µ‚Ä‚¢‚é‚©H
-      // ˆê’v‚µ‚Ä‚¢‚éê‡
+      // å†…å®¹ãŒç¾çŠ¶ã«ä¸€è‡´ã—ã¦ã„ã‚‹ã‹ï¼Ÿ
+      // ä¸€è‡´ã—ã¦ã„ã‚‹å ´åˆ
       if (savedColNames == currentColNames) {
-        // ‚»‚Ì‚Ü‚Ü‚ÅOK
+        // ãã®ã¾ã¾ã§OK
         continue;
       }
-      // ˆê’v‚µ‚Ä‚¢‚È‚¢ê‡
-      // ‘g‚İŠ·‚¦ƒe[ƒuƒ‹‚ğì‚Á‚ÄƒL[ƒtƒŒ[ƒ€‚ğ•ÒW‚·‚é
+      // ä¸€è‡´ã—ã¦ã„ãªã„å ´åˆ
+      // çµ„ã¿æ›ãˆãƒ†ãƒ¼ãƒ–ãƒ«ã‚’ä½œã£ã¦ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’ç·¨é›†ã™ã‚‹
       modifyTerekoKeyFrames(_area, currentColNames, savedColNames);
-      // Œ»ó‚ÌƒJƒ‰ƒ€–¼‚ğƒL[ƒv‚·‚é
+      // ç¾çŠ¶ã®ã‚«ãƒ©ãƒ åã‚’ã‚­ãƒ¼ãƒ—ã™ã‚‹
       MyParams::instance()->setMixUpColumnsNames(_area, currentColNames);
-      // ƒ_ƒCƒAƒƒO‚ào‚·
+      // ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚‚å‡ºã™
       somethingChanged = true;
     }
-    // •Û‚³‚ê‚Ä‚¢‚È‚¢ê‡
+    // ä¿æŒã•ã‚Œã¦ã„ãªã„å ´åˆ
     else {
-      // —ñ”‚ª“¯‚¶‚©H
+      // åˆ—æ•°ãŒåŒã˜ã‹ï¼Ÿ
       if (keyframes.begin().value().size() == currentColNames.size()) {
-        //// Œ»ó‚ÌƒJƒ‰ƒ€–¼‚ğƒL[ƒv‚·‚éBƒL[ƒtƒŒ[ƒ€‚Í‚»‚Ì‚Ü‚Ü‚ÅOK
+        //// ç¾çŠ¶ã®ã‚«ãƒ©ãƒ åã‚’ã‚­ãƒ¼ãƒ—ã™ã‚‹ã€‚ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã¯ãã®ã¾ã¾ã§OK
         MyParams::instance()->setMixUpColumnsNames(_area, currentColNames);
         continue;
       }
-      // ˆê’v‚µ‚Ä‚¢‚È‚¢ê‡
-      // “ª‚©‚çƒJƒ‰ƒ€–¼‚ğ“ü‚ê‚½‘g‚İŠ·‚¦ƒe[ƒuƒ‹‚ğì‚Á‚ÄƒL[ƒtƒŒ[ƒ€‚ğ•ÒW‚·‚é
+      // ä¸€è‡´ã—ã¦ã„ãªã„å ´åˆ
+      // é ­ã‹ã‚‰ã‚«ãƒ©ãƒ åã‚’å…¥ã‚ŒãŸçµ„ã¿æ›ãˆãƒ†ãƒ¼ãƒ–ãƒ«ã‚’ä½œã£ã¦ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’ç·¨é›†ã™ã‚‹
       modifyTerekoKeyFrames(_area, currentColNames);
-      // Œ»ó‚ÌƒJƒ‰ƒ€–¼‚ğƒL[ƒv‚·‚é
+      // ç¾çŠ¶ã®ã‚«ãƒ©ãƒ åã‚’ã‚­ãƒ¼ãƒ—ã™ã‚‹
       MyParams::instance()->setMixUpColumnsNames(_area, currentColNames);
-      // ƒ_ƒCƒAƒƒO‚ào‚·
+      // ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚‚å‡ºã™
       somethingChanged = true;
     }
 
     if (MyParams::instance()->isMixUpColumnsKeyframesShared()) break;
   }
 
-  // ˆá‚Á‚½‚çŒx‚ğo‚µ‚ÄƒL[ƒtƒŒ[ƒ€‚ğƒNƒŠƒA‚·‚é
-  // •Û‘¶‚³‚ê‚Ä‚¢‚éƒeƒŒƒR—ñƒL[ƒtƒŒ[ƒ€‚ªŒ»İ•\¦‚³‚ê‚Ä‚¢‚é—ñ‚Æˆê’v‚µ‚È‚¢‚½‚ßAƒeƒŒƒRƒL[ƒtƒŒ[ƒ€‚ª©“®“I‚É’²®‚³‚ê‚Ü‚µ‚½B
-  // ’²®‚ª³‚µ‚­s‚í‚ê‚½‚©‚Ç‚¤‚©AŠm”F‚ª•K—v‚©‚à‚µ‚ê‚Ü‚¹‚ñB
+  // é•ã£ãŸã‚‰è­¦å‘Šã‚’å‡ºã—ã¦ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’ã‚¯ãƒªã‚¢ã™ã‚‹
+  // ä¿å­˜ã•ã‚Œã¦ã„ã‚‹ãƒ†ãƒ¬ã‚³åˆ—ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ãŒç¾åœ¨è¡¨ç¤ºã•ã‚Œã¦ã„ã‚‹åˆ—ã¨ä¸€è‡´ã—ãªã„ãŸã‚ã€ãƒ†ãƒ¬ã‚³ã‚­ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ãŒè‡ªå‹•çš„ã«èª¿æ•´ã•ã‚Œã¾ã—ãŸã€‚
+  // èª¿æ•´ãŒæ­£ã—ãè¡Œã‚ã‚ŒãŸã‹ã©ã†ã‹ã€ç¢ºèªãŒå¿…è¦ã‹ã‚‚ã—ã‚Œã¾ã›ã‚“ã€‚
   if (somethingChanged) {
     MyParams::instance()->setFormatDirty(true);
     QMessageBox::warning(
@@ -2359,12 +2359,12 @@ void XSheetPDFTemplate::checkMixupColumnsKeyframes() {
 void XSheetPDFTemplate::checkRepeatColumns() {
   m_repeatColumns.clear();
 
-  // ƒŠƒs[ƒg”»’è‚³‚ê‚éÅ¬‚ÌŒJ‚è•Ô‚µ’·‚³
+  // ãƒªãƒ”ãƒ¼ãƒˆåˆ¤å®šã•ã‚Œã‚‹æœ€å°ã®ç¹°ã‚Šè¿”ã—é•·ã•
   int minimumRepeatLength = MyParams::instance()->minimumRepeatLength();
 
-  // Še•\¦ƒGƒŠƒA‚É‚Â‚¢‚Ä
+  // å„è¡¨ç¤ºã‚¨ãƒªã‚¢ã«ã¤ã„ã¦
   for (auto area : m_columns.keys()) {
-    // “®‰æ—“‚Å‚ÍƒŠƒs[ƒg•\‹L‚ğ‚µ‚È‚¢‚Ì‚ÅƒXƒLƒbƒv
+    // å‹•ç”»æ¬„ã§ã¯ãƒªãƒ”ãƒ¼ãƒˆè¡¨è¨˜ã‚’ã—ãªã„ã®ã§ã‚¹ã‚­ãƒƒãƒ—
     if (area == Area_Cells) continue;
 
     QMap<int, QList<RepeatInfo>> repeatColumnsInfo;
@@ -2372,11 +2372,11 @@ void XSheetPDFTemplate::checkRepeatColumns() {
     for (int cId = 0; cId < data.size(); cId++) {
       QList<RepeatInfo> repeatInfos;
 
-      // ‚Æ‚è‚ ‚¦‚¸ƒRƒ}‚Ì“à—e‚ğƒ_ƒ“ƒv‚·‚éiHoldƒRƒ}‚ğ“WŠJ‚·‚éj
+      // ã¨ã‚Šã‚ãˆãšã‚³ãƒã®å†…å®¹ã‚’ãƒ€ãƒ³ãƒ—ã™ã‚‹ï¼ˆHoldã‚³ãƒã‚’å±•é–‹ã™ã‚‹ï¼‰
       QList<QString> dumpCells;
       for (auto cell : data[cId].cells) {
         if (cell.frame.isEmpty()) {
-          if (dumpCells.isEmpty())  // •ÛŒ¯
+          if (dumpCells.isEmpty())  // ä¿é™º
             dumpCells.append(XdtsFrameDataItem::SYMBOL_NULL_CELL);
           else
             dumpCells.append(dumpCells.last());
@@ -2384,7 +2384,7 @@ void XSheetPDFTemplate::checkRepeatColumns() {
           dumpCells.append(cell.frame);
       }
 
-      //--- ~ƒ—ñ‚Ìƒ`ƒFƒbƒN ---
+      //--- æ­¢ãƒ¡åˆ—ã®ãƒã‚§ãƒƒã‚¯ ---
       bool isAllHoldFrame = true;
       QString firstCell   = dumpCells.first();
       for (auto cell : dumpCells) {
@@ -2396,26 +2396,26 @@ void XSheetPDFTemplate::checkRepeatColumns() {
       if (isAllHoldFrame) {
         if (firstCell !=
             XdtsFrameDataItem::
-                SYMBOL_NULL_CELL) {  // u~~ƒv‚Æ‚¢‚¤‘‚«•û‚Í‚µ‚È‚¢
+                SYMBOL_NULL_CELL) {  // ã€ŒÃ—æ­¢ãƒ¡ã€ã¨ã„ã†æ›¸ãæ–¹ã¯ã—ãªã„
           repeatInfos.append(
               {0, 1,
-               dumpCells.size()});  // repeatChunkLength‚ª1‚È‚Ì‚Í~ƒ‚Ìê‡‚Ì‚İ
+               dumpCells.size()});  // repeatChunkLengthãŒ1ãªã®ã¯æ­¢ãƒ¡ã®å ´åˆã®ã¿
           repeatColumnsInfo.insert(cId, repeatInfos);
         }
-        continue;  // Ÿ‚ÌcId‚Ö
+        continue;  // æ¬¡ã®cIdã¸
       }
-      //--- ~ƒ—ñ‚Ìƒ`ƒFƒbƒN‚±‚±‚Ü‚Å ---
+      //--- æ­¢ãƒ¡åˆ—ã®ãƒã‚§ãƒƒã‚¯ã“ã“ã¾ã§ ---
 
-      // ‚Ğ‚Æ‚Â‘O‚ÌƒŠƒs[ƒg–¾‚¯‚ÌƒtƒŒ[ƒ€‚ğ•Û‚µ‚Ä‚¨‚­
+      // ã²ã¨ã¤å‰ã®ãƒªãƒ”ãƒ¼ãƒˆæ˜ã‘ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’ä¿æŒã—ã¦ãŠã
       int previousRepeatEndFrame = 0;
 
-      // ƒ`ƒƒƒ“ƒN‚ÌŠJnƒtƒŒ[ƒ€ fn –ˆ‚É
+      // ãƒãƒ£ãƒ³ã‚¯ã®é–‹å§‹ãƒ•ãƒ¬ãƒ¼ãƒ  fn æ¯ã«
       for (int fn = 0; fn < dumpCells.count() - 4; fn++) {
-        // ƒ`ƒƒƒ“ƒN‚ÌŠJnƒtƒŒ[ƒ€‚ÍAHoldƒRƒ}‚Å‚Í‚È‚¢
+        // ãƒãƒ£ãƒ³ã‚¯ã®é–‹å§‹ãƒ•ãƒ¬ãƒ¼ãƒ ã¯ã€Holdã‚³ãƒã§ã¯ãªã„
         if (fn != 0 && data[cId].cells[fn].frame.isEmpty()) continue;
-        // ‚Ğ‚Æ‚Â‘O‚ÌƒŠƒs[ƒg–¾‚¯‚ÌƒtƒŒ[ƒ€`fn-1”Ô–Ú‚ÌƒRƒ}‚Éfn‚Æ“¯‚¶“®‰æ”Ô†‚ª‚ ‚Á‚½‚çA
-        // uÅ‰‚Ì”Ô†‚ªŒJ‚è•Ô‚µ‘ÎÛŠO‚Ìƒ^ƒCƒ~ƒ“ƒO‚É‚ ‚éê‡ƒŠƒs[ƒg•\‹L‚µ‚È‚¢v‚Ì
-        // ğŒ‚ğ–‚½‚·‚Ì‚ÅAcontinue‚µ‚Äfn‚ği‚ß‚é
+        // ã²ã¨ã¤å‰ã®ãƒªãƒ”ãƒ¼ãƒˆæ˜ã‘ã®ãƒ•ãƒ¬ãƒ¼ãƒ ï½fn-1ç•ªç›®ã®ã‚³ãƒã«fnã¨åŒã˜å‹•ç”»ç•ªå·ãŒã‚ã£ãŸã‚‰ã€
+        // ã€Œæœ€åˆã®ç•ªå·ãŒç¹°ã‚Šè¿”ã—å¯¾è±¡å¤–ã®ã‚¿ã‚¤ãƒŸãƒ³ã‚°ã«ã‚ã‚‹å ´åˆãƒªãƒ”ãƒ¼ãƒˆè¡¨è¨˜ã—ãªã„ã€ã®
+        // æ¡ä»¶ã‚’æº€ãŸã™ã®ã§ã€continueã—ã¦fnã‚’é€²ã‚ã‚‹
         QString fn_cell    = dumpCells[fn];
         bool foundSameCell = false;
         for (int tmpf = previousRepeatEndFrame; tmpf < fn; tmpf++) {
@@ -2426,8 +2426,8 @@ void XSheetPDFTemplate::checkRepeatColumns() {
         }
         if (foundSameCell) continue;
 
-        // ƒ`ƒƒƒ“ƒN‚ÌI—¹ƒtƒŒ[ƒ€ fm
-        //  ƒ`ƒƒƒ“ƒN“à‚ª‘S‚Ä“¯‚¶“®‰æ”Ô†‚Å‚Íƒ_ƒ‚È‚Ì‚ÅAfm‚Ì’TõŠJnˆÊ’u‚ÍAfn‚ÌŸ‚ÌHold‚Å‚È‚¢ƒRƒ}
+        // ãƒãƒ£ãƒ³ã‚¯ã®çµ‚äº†ãƒ•ãƒ¬ãƒ¼ãƒ  fm
+        //  ãƒãƒ£ãƒ³ã‚¯å†…ãŒå…¨ã¦åŒã˜å‹•ç”»ç•ªå·ã§ã¯ãƒ€ãƒ¡ãªã®ã§ã€fmã®æ¢ç´¢é–‹å§‹ä½ç½®ã¯ã€fnã®æ¬¡ã®Holdã§ãªã„ã‚³ãƒ
         int fmStart;
         bool foundFmStart = false;
         for (fmStart = fn + 1; fmStart < dumpCells.count() - 3; fmStart++) {
@@ -2437,69 +2437,69 @@ void XSheetPDFTemplate::checkRepeatColumns() {
         }
         if (!foundFmStart) continue;
 
-        // ƒ`ƒƒƒ“ƒN‚ÌI—¹ƒtƒŒ[ƒ€ fm –ˆ‚É
+        // ãƒãƒ£ãƒ³ã‚¯ã®çµ‚äº†ãƒ•ãƒ¬ãƒ¼ãƒ  fm æ¯ã«
         for (int fm = fmStart; fm < dumpCells.count() - 3; fm++) {
-          // fn‚Æfm‚ª“¯‚¶“®‰æ”Ô†‚Å‚ ‚Á‚½‚Æ‚«A‚±‚±‚©‚çæfm‚ği‚ß‚½ê‡‚Ìƒ`ƒƒƒ“ƒNŒó•â‚Í‘S‚Ä
-          // uÅ‰‚Ì”Ô†‚ªŒJ‚è•Ô‚µ‚Ì’†‚É2‰ñˆÈã“oê‚·‚éê‡ƒŠƒs[ƒg•\‹L‚µ‚È‚¢v‚Ì
-          // ğŒ‚ğ–‚½‚·‚Ì‚ÅAbreak‚µ‚Äfn‚ği‚ß‚é
+          // fnã¨fmãŒåŒã˜å‹•ç”»ç•ªå·ã§ã‚ã£ãŸã¨ãã€ã“ã“ã‹ã‚‰å…ˆfmã‚’é€²ã‚ãŸå ´åˆã®ãƒãƒ£ãƒ³ã‚¯å€™è£œã¯å…¨ã¦
+          // ã€Œæœ€åˆã®ç•ªå·ãŒç¹°ã‚Šè¿”ã—ã®ä¸­ã«2å›ä»¥ä¸Šç™»å ´ã™ã‚‹å ´åˆãƒªãƒ”ãƒ¼ãƒˆè¡¨è¨˜ã—ãªã„ã€ã®
+          // æ¡ä»¶ã‚’æº€ãŸã™ã®ã§ã€breakã—ã¦fnã‚’é€²ã‚ã‚‹
           if (dumpCells[fm] == fn_cell) break;
 
           bool repeatFound = false;
           int chunkLength  = fm - fn + 1;
 
-          // ‚±‚Ìƒ`ƒƒƒ“ƒN‚ªŒJ‚è•Ô‚µ‚É‚È‚Á‚Ä‚¢‚é‚©‚ğƒ`ƒFƒbƒN‚·‚é
-          // ƒŠƒs[ƒg–¾‚¯‚ÌƒRƒ}‚Í‚È‚É‚©”Ô†‚ª‘Å‚½‚ê‚Ä‚¢‚é•K—v‚ª‚ ‚éi’†Š„‹L†‚Å‚àƒ_ƒj‚Ì‚ÅA
-          // ŒJ‚è•Ô‚µ‚ğ–‚½‚µÅŒã‚É”Ô†‚ª‘Å‚½‚ê‚Ä‚¢‚éƒtƒŒ[ƒ€‚ğ‹L‰¯‚·‚é
+          // ã“ã®ãƒãƒ£ãƒ³ã‚¯ãŒç¹°ã‚Šè¿”ã—ã«ãªã£ã¦ã„ã‚‹ã‹ã‚’ãƒã‚§ãƒƒã‚¯ã™ã‚‹
+          // ãƒªãƒ”ãƒ¼ãƒˆæ˜ã‘ã®ã‚³ãƒã¯ãªã«ã‹ç•ªå·ãŒæ‰“ãŸã‚Œã¦ã„ã‚‹å¿…è¦ãŒã‚ã‚‹ï¼ˆä¸­å‰²è¨˜å·ã§ã‚‚ãƒ€ãƒ¡ï¼‰ã®ã§ã€
+          // ç¹°ã‚Šè¿”ã—ã‚’æº€ãŸã—æœ€å¾Œã«ç•ªå·ãŒæ‰“ãŸã‚Œã¦ã„ã‚‹ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’è¨˜æ†¶ã™ã‚‹
           int fl_lastNumbered = fm + 1;
-          // ƒ`ƒƒƒ“ƒNˆÈ~‚ÌƒtƒŒ[ƒ€
+          // ãƒãƒ£ãƒ³ã‚¯ä»¥é™ã®ãƒ•ãƒ¬ãƒ¼ãƒ 
           for (int fl = fm + 1; fl < dumpCells.count(); fl++) {
-            // ƒ`ƒƒƒ“ƒN“à‚Ì‘Î‰‚·‚éƒtƒŒ[ƒ€ˆÊ’u fk
+            // ãƒãƒ£ãƒ³ã‚¯å†…ã®å¯¾å¿œã™ã‚‹ãƒ•ãƒ¬ãƒ¼ãƒ ä½ç½® fk
             int fk = (fl - fn) % chunkLength + fn;
-            // fk‚Æfl‚Ì“®‰æ”Ô†‚ªˆê’vA‚Â‚Ü‚èŒJ‚è•Ô‚µ‚Ä‚¢‚éê‡A
+            // fkã¨flã®å‹•ç”»ç•ªå·ãŒä¸€è‡´ã€ã¤ã¾ã‚Šç¹°ã‚Šè¿”ã—ã¦ã„ã‚‹å ´åˆã€
             if (dumpCells[fk] == dumpCells[fl]) {
-              // fl‚ªÅŒã‚ÌƒtƒŒ[ƒ€‚Å‚È‚¢ê‡Acontinue‚µ‚Äfl‚ği‚ß‚é
+              // flãŒæœ€å¾Œã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§ãªã„å ´åˆã€continueã—ã¦flã‚’é€²ã‚ã‚‹
               if (fl < dumpCells.count() - 1) {
-                // ”Ô†‚ª‘Å‚½‚ê‚Ä‚¢‚éê‡Afl_lastNumbered‚ğXV
+                // ç•ªå·ãŒæ‰“ãŸã‚Œã¦ã„ã‚‹å ´åˆã€fl_lastNumberedã‚’æ›´æ–°
                 if (isNotEmptyOrSymbol(data[cId].cells[fl].frame))
                   fl_lastNumbered = fl;
                 continue;
               }
-              // ÅŒã‚ÌƒtƒŒ[ƒ€‚É’B‚µ‚Ä‚¢‚½‚çAƒŠƒs[ƒgI‚í‚è‚ÌƒtƒŒ[ƒ€‚Í
-              // ÅŒã‚ÌƒtƒŒ[ƒ€+1‚É‚·‚é
+              // æœ€å¾Œã®ãƒ•ãƒ¬ãƒ¼ãƒ ã«é”ã—ã¦ã„ãŸã‚‰ã€ãƒªãƒ”ãƒ¼ãƒˆçµ‚ã‚ã‚Šã®ãƒ•ãƒ¬ãƒ¼ãƒ ã¯
+              // æœ€å¾Œã®ãƒ•ãƒ¬ãƒ¼ãƒ +1ã«ã™ã‚‹
               else
                 fl_lastNumbered = fl + 1;
             }
-            // ˆê’v‚µ‚Ä‚¢‚È‚¢ê‡A‚È‚É‚©”Ô†‚ª‘Å‚½‚ê‚Ä‚¢‚é‚©‚ğŠm”F
+            // ä¸€è‡´ã—ã¦ã„ãªã„å ´åˆã€ãªã«ã‹ç•ªå·ãŒæ‰“ãŸã‚Œã¦ã„ã‚‹ã‹ã‚’ç¢ºèª
             else {
               if (isNotEmptyOrSymbol(data[cId].cells[fl].frame))
                 fl_lastNumbered = fl;
             }
-            // ŒJ‚è•Ô‚µ‚ğ–‚½‚µÅŒã‚É”Ô†‚ª‘Å‚½‚ê‚Ä‚¢‚éƒtƒŒ[ƒ€ fl_lastNumbered
-            // ‚ğ ƒŠƒs[ƒg–¾‚¯‚ÌƒtƒŒ[ƒ€‚Æ‚µA
-            // ŒJ‚è•Ô‚µ’·‚ª\•ª‚É’·‚¢‚©‚Ç‚¤‚©‚ğƒ`ƒFƒbƒN‚·‚é
+            // ç¹°ã‚Šè¿”ã—ã‚’æº€ãŸã—æœ€å¾Œã«ç•ªå·ãŒæ‰“ãŸã‚Œã¦ã„ã‚‹ãƒ•ãƒ¬ãƒ¼ãƒ  fl_lastNumbered
+            // ã‚’ ãƒªãƒ”ãƒ¼ãƒˆæ˜ã‘ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã¨ã—ã€
+            // ç¹°ã‚Šè¿”ã—é•·ãŒååˆ†ã«é•·ã„ã‹ã©ã†ã‹ã‚’ãƒã‚§ãƒƒã‚¯ã™ã‚‹
             int repeatLength = fl_lastNumbered - fn;
-            // ƒ`ƒƒƒ“ƒN‚ª2‰ñˆÈãŒJ‚è•Ô‚³‚ê‚Ä‚¢‚ÄA‚©‚Âè‡’lƒtƒŒ[ƒ€‚æ‚è‚à’·‚¢•K—v
+            // ãƒãƒ£ãƒ³ã‚¯ãŒ2å›ä»¥ä¸Šç¹°ã‚Šè¿”ã•ã‚Œã¦ã„ã¦ã€ã‹ã¤é–¾å€¤ãƒ•ãƒ¬ãƒ¼ãƒ ã‚ˆã‚Šã‚‚é•·ã„å¿…è¦
             if (repeatLength >= chunkLength * 2 &&
                 repeatLength >= minimumRepeatLength + chunkLength) {
-              // ƒŠƒs[ƒg”­Œ©IIî•ñ‚ğŠi”[‚·‚éB
+              // ãƒªãƒ”ãƒ¼ãƒˆç™ºè¦‹ï¼ï¼æƒ…å ±ã‚’æ ¼ç´ã™ã‚‹ã€‚
               repeatInfos.append({fn, chunkLength, fl_lastNumbered});
-              // ƒ`ƒƒƒ“ƒNŠJnˆÊ’u‚ğfl‚Ü‚Åi‚ß‚éBbreak‚µ‚ÄŸ‚Ì fn‚Ö
+              // ãƒãƒ£ãƒ³ã‚¯é–‹å§‹ä½ç½®ã‚’flã¾ã§é€²ã‚ã‚‹ã€‚breakã—ã¦æ¬¡ã® fnã¸
               repeatFound            = true;
               fn                     = fl_lastNumbered - 1;
               previousRepeatEndFrame = fl_lastNumbered;
               break;
             }
-            // ƒŠƒs[ƒg‚È‚ç‚¸Bbreak ‚µ‚ÄŸ‚Ìfm‚Éi‚Ş
+            // ãƒªãƒ”ãƒ¼ãƒˆãªã‚‰ãšã€‚break ã—ã¦æ¬¡ã®fmã«é€²ã‚€
             else
               break;
 
-          }  // ƒŠƒs[ƒgI—¹ƒtƒŒ[ƒ€ fl
+          }  // ãƒªãƒ”ãƒ¼ãƒˆçµ‚äº†ãƒ•ãƒ¬ãƒ¼ãƒ  fl
 
           if (repeatFound) break;
 
-        }  // ƒ`ƒƒƒ“ƒN‚ÌI—¹ƒtƒŒ[ƒ€ fm
+        }  // ãƒãƒ£ãƒ³ã‚¯ã®çµ‚äº†ãƒ•ãƒ¬ãƒ¼ãƒ  fm
 
-      }  // ƒ`ƒƒƒ“ƒN‚ÌŠJnƒtƒŒ[ƒ€ fn
+      }  // ãƒãƒ£ãƒ³ã‚¯ã®é–‹å§‹ãƒ•ãƒ¬ãƒ¼ãƒ  fn
 
       if (!repeatInfos.isEmpty()) repeatColumnsInfo.insert(cId, repeatInfos);
     }
@@ -2511,11 +2511,11 @@ void XSheetPDFTemplate::checkRepeatColumns() {
 void XSheetPDFTemplate::checkSkippedDrawings() {
   m_skippedDrawingText.clear();
   for (auto area : m_columns.keys()) {
-    // Œ´‰æ—“‚ÍƒXƒLƒbƒv
+    // åŸç”»æ¬„ã¯ã‚¹ã‚­ãƒƒãƒ—
     if (area == Area_Actions) continue;
 
     ColumnsData columnsData = m_columns.value(area);
-    // ƒZƒ‹–¼–ˆ‚ÉA”š‚ÌƒtƒŒ[ƒ€‚¾‚¯‚ğW‚ß‚é
+    // ã‚»ãƒ«åæ¯ã«ã€æ•°å­—ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã ã‘ã‚’é›†ã‚ã‚‹
     QMap<QString, QSet<int>> frameLists;
     for (auto columnData : columnsData) {
       QSet<int> frameNumbers;
@@ -2528,27 +2528,27 @@ void XSheetPDFTemplate::checkSkippedDrawings() {
 
       if (frameNumbers.isEmpty()) continue;
 
-      // V‚µ‚¢ƒZƒ‹–¼‚Ìê‡‚ÍƒŠƒXƒg‚ğV‚½‚É“o˜^
+      // æ–°ã—ã„ã‚»ãƒ«åã®å ´åˆã¯ãƒªã‚¹ãƒˆã‚’æ–°ãŸã«ç™»éŒ²
       if (!frameLists.contains(columnData.name))
         frameLists.insert(columnData.name, frameNumbers);
       else
         frameLists[columnData.name].unite(frameNumbers);
     }
 
-    // ŠeƒZƒ‹–¼‚É‚Â‚¢‚Ä
+    // å„ã‚»ãƒ«åã«ã¤ã„ã¦
     for (auto colName : frameLists.keys()) {
-      // ”Ô†‡‚Éƒ\[ƒg
+      // ç•ªå·é †ã«ã‚½ãƒ¼ãƒˆ
       QList<int> numbers = frameLists.value(colName).toList();
       std::sort(numbers.begin(), numbers.end());
-      // ”š‚ª1ŒÂˆÈ‰º‚È‚çcontinue
+      // æ•°å­—ãŒ1å€‹ä»¥ä¸‹ãªã‚‰continue
       if (numbers.isEmpty()) continue;
 
       QStringList skippedFrameChunks;
-      // Œ‡”Ô‚ğŒ©‚Â‚¯‚ÄƒeƒLƒXƒg‰»BŒ‡”Ô‚Ì˜A”Ôƒ`ƒƒƒ“ƒN‚ª3ƒRƒ}ˆÈã‚Ì‚Æ‚«‚Í"`"‚Å‚Â‚È‚®
+      // æ¬ ç•ªã‚’è¦‹ã¤ã‘ã¦ãƒ†ã‚­ã‚¹ãƒˆåŒ–ã€‚æ¬ ç•ªã®é€£ç•ªãƒãƒ£ãƒ³ã‚¯ãŒ3ã‚³ãƒä»¥ä¸Šã®ã¨ãã¯"ï½"ã§ã¤ãªã
       int prevNumber = 0;
       for (int i = 0; i < numbers.size(); i++) {
         int currentNumber = numbers[i];
-        // current‚Æprev‚Ì·‚ª2ˆÈã‚Ì
+        // currentã¨prevã®å·®ãŒ2ä»¥ä¸Šã®æ™‚
         if (currentNumber - prevNumber > 1) {
           if (currentNumber - prevNumber == 2)
             skippedFrameChunks.append(QString::number(prevNumber + 1));
@@ -2569,7 +2569,7 @@ void XSheetPDFTemplate::checkSkippedDrawings() {
             QString(" %1%2 ").arg(colName).arg(skippedFrameChunks.join(",")));
     }
 
-    // ‰½‚©Œ‡”Ô‚ªŒ©‚Â‚©‚Á‚½‚çAƒ^ƒCƒgƒ‹‚ğ“ü‚ê‚é
+    // ä½•ã‹æ¬ ç•ªãŒè¦‹ã¤ã‹ã£ãŸã‚‰ã€ã‚¿ã‚¤ãƒˆãƒ«ã‚’å…¥ã‚Œã‚‹
     if (!m_skippedDrawingText.isEmpty())
       m_skippedDrawingText.prepend(QObject::tr("Skipped Frames:"));
   }
@@ -2822,7 +2822,7 @@ void XsheetPdfPreviewPane::mouseMoveEvent(QMouseEvent* e) {
 void XsheetPdfPreviewPane::mouseReleaseEvent(QMouseEvent* e) {
   MyParams::instance()->setBusy(false);
   if (e->button() == Qt::MiddleButton) {
-    // •`‰æƒLƒƒƒ“ƒoƒX‚ğXV
+    // æç”»ã‚­ãƒ£ãƒ³ãƒã‚¹ã‚’æ›´æ–°
     updateCanvas();
   }
   if (m_isTablet) return;
@@ -2841,11 +2841,11 @@ void XsheetPdfPreviewPane::tabletEvent(QTabletEvent* event) {
   switch (event->type()) {
   case QEvent::TabletPress: {
     if (event->button() == Qt::LeftButton) {
-      // ‘‚­ƒ^ƒbƒ`‚·‚é‚Æm__mousePos‚ª‚Ğ‚Æ‚Â‘O‚Ìƒ^ƒbƒ`ˆÊ’u‚É‚È‚é‚±‚Æ‚ª‚ ‚é‚½‚ßAg‚í‚È‚¢‚±‚Æ‚É‚·‚é
+      // æ—©ãã‚¿ãƒƒãƒã™ã‚‹ã¨m__mousePosãŒã²ã¨ã¤å‰ã®ã‚¿ãƒƒãƒä½ç½®ã«ãªã‚‹ã“ã¨ãŒã‚ã‚‹ãŸã‚ã€ä½¿ã‚ãªã„ã“ã¨ã«ã™ã‚‹
       // m_mousePos = event->posF();
       // std::cout << "tablet left m_mousePos = " << m_mousePos.x() << ", " <<
       // m_mousePos.y() <<
-      // std::endl;//‚±‚±‚Ì’l‚ª‚½‚¾‚µ‚­XV‚³‚ê‚È‚¢‚æ‚¤‚¾HHH
+      // std::endl;//ã“ã“ã®å€¤ãŒãŸã ã—ãæ›´æ–°ã•ã‚Œãªã„ã‚ˆã†ã ï¼Ÿï¼Ÿï¼Ÿ
       MyParams::instance()->currentTool()->onPress(event->posF(),
                                                    event->modifiers());
       m_scribbling      = true;
@@ -2947,7 +2947,7 @@ QRect XsheetPdfPreviewPane::drawLine(const QPointF& _from, const QPointF& _to,
 
   // double brushSize = (isErase) ? 60. : 4.;
 
-  // ‰æ‘œã‚ÌˆÊ’u‚ğ“¾‚é
+  // ç”»åƒä¸Šã®ä½ç½®ã‚’å¾—ã‚‹
   // QPointF fromP = (QPointF(mapFromParent(fp)) + fFrac) / m_scaleFactor;
   // QPointF toP = (QPointF(mapFromParent(tp)) + tFrac) / m_scaleFactor;
   QPointF fromP = _from / m_scaleFactor;
